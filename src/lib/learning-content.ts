@@ -8,6 +8,7 @@ import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
 import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
+import { addTableFigures } from './learning-table-figures';
 import { visit } from 'unist-util-visit';
 import type { Root } from 'hast';
 
@@ -20,7 +21,7 @@ export async function getLearningContent(unitId: string): Promise<LearningConten
     const source = await fs.readFile(path.join(process.cwd(), 'content/learning/physics-math-for-ai', `${unitId}.${locale}.md`), 'utf8');
     const outline: LearningHeading[] = [];
     const file = await unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkRehype)
-      .use(rehypeSlug).use(rehypeKatex, { strict: 'error' })
+      .use(rehypeSlug).use(() => (tree: Root) => addTableFigures(tree, locale === 'ko')).use(rehypeKatex, { strict: 'error' })
       .use(() => (tree: Root) => {
         let equation = 0; let table = 0;
         visit(tree, 'element', node => {

@@ -258,6 +258,7 @@ import BookArt from './book-art';
 import dynamic from 'next/dynamic';
 import { isFirstStepId } from '@/lib/learning-first-steps';
 import ManuscriptScenes from './manuscript-scenes';
+import DomainVisualExample from './domain-visual-example';
 import ShearScene from './shear-scene';
 import CurriculumMap from './curriculum-map';
 import InteractiveLab from './interactive-lab';
@@ -306,7 +307,8 @@ export function InteractiveBookReader({ unit, html }: { unit: LearningUnit; html
     <div className="container ai-book-wrap"><nav className="ai-reader-top" aria-label={ko ? '교재 메뉴' : 'Book navigation'}><Link href={bookPath}><ArrowLeft size={17} aria-hidden="true" /><span>{interactiveBook.title[language]}</span></Link><span className="ai-preview-label">PREVIEW EDITION</span></nav>
       <header className="ai-reader-header"><span className="ai-eyebrow">{String(index + 1).padStart(2, '0')} / {unit.eyebrow}</span><div className="ai-prerequisite">{ko ? '먼저 알아두면 좋아요' : 'Helpful before you start'} · {unit.prerequisites[language]}</div>{unit.prerequisiteIds.length > 0 && <div className="ai-prerequisite-links">{unit.prerequisiteIds.map(id => { const prior = learningUnits.find(item => item.id === id)!; return <Link key={id} href={`${bookPath}${id}/`}>{prior.title[language]} →</Link>; })}</div>}</header>
       <details className="ai-unit-selector"><summary>{ko ? '과정 트리에서 다른 단원 찾기' : 'Find another lesson in the course tree'}</summary><CurriculumMap currentUnitId={unit.id} compact /></details>
-      <div className="ai-reading-tools"><span>{ko ? '이해하는 속도로 읽으세요.' : 'Read at the pace of understanding.'}</span><a href="#visual-intuition">{ko ? '개념도' : 'Concept diagram'}</a><a href="#theory">{ko ? '이론' : 'Theory'}</a><a href="#experiment">{ko ? '실험' : 'Experiment'}<ArrowDown size={13} aria-hidden="true" /></a><a href="#check">{ko ? '확인 문제' : 'Check understanding'}</a></div>
+      <div className="ai-reading-tools"><span>{ko ? '이해하는 속도로 읽으세요.' : 'Read at the pace of understanding.'}</span><a href="#visual-example">{ko ? '기초 예제' : 'Warm-up'}</a><a href="#visual-intuition">{ko ? '개념도' : 'Concept diagram'}</a><a href="#theory">{ko ? '이론' : 'Theory'}</a><a href="#experiment">{ko ? '실험' : 'Experiment'}<ArrowDown size={13} aria-hidden="true" /></a><a href="#check">{ko ? '확인 문제' : 'Check understanding'}</a></div>
+      <DomainVisualExample key={unit.id} unitId={unit.id} language={language}/>
       {isFirstStepId(unit.id) && <LearningFirstSteps key={unit.id} kind={unit.id} language={language} />}
       {unit.id === 'linear-transforms' && <ShearScene language={language}/>}
       <ConceptWalkthrough key={unit.id} kind={unit.id} />
