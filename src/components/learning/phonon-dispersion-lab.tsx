@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { phononDispersionGuide } from '@/data/phonon-dispersion-reader';
 import { calculatePhononModes } from '@/lib/learning-phonon-dispersion';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -66,9 +67,9 @@ export default function PhononDispersionLab() {
 
 export function PhononDispersionConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="phonon-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="phonon-concept-title">
     <h2 id="phonon-concept-title">{ko ? '한 셀에서 두 정상 모드' : 'Two normal modes from one cell'}</h2>
-    <p>{phononDispersionGuide.intuition[language]}</p><p className="ai-concept-equation">D(q)v = ω²v</p>
+    <p>{phononDispersionGuide.intuition[language]}</p><div className="ai-concept-equation"><LearningMath tex={String.raw`D(q)v=\omega^2v`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{phononDispersionGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '분산과 변위 확인' : 'Inspect dispersion and displacement'}</a>
   </section>;

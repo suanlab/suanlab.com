@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { discreteAdjointGuide } from '@/data/discrete-adjoint-reader';
 import { calculateDiscreteAdjoint } from '@/lib/learning-discrete-adjoint';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -54,10 +55,10 @@ export default function DiscreteAdjointLab() {
 
 export function DiscreteAdjointConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="discrete-adjoint-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="discrete-adjoint-concept-title">
     <h2 id="discrete-adjoint-concept-title">{ko ? '연쇄법칙을 역방향으로 적용하기' : 'Apply the chain rule backward'}</h2>
     <p>{discreteAdjointGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{discreteAdjointGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\frac{\partial J}{\partial u_n}=p_{n+1}+\gamma u_n`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{discreteAdjointGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '두 입력의 민감도 비교하기' : 'Compare the two input sensitivities'}</a>
   </section>;

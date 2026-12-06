@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { baselineBudgetsGuide } from '@/data/baseline-budgets-reader';
 import { calculateBaselineBudget } from '@/lib/learning-baseline-budgets';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -38,10 +39,10 @@ export default function BaselineBudgetsLab() {
 
 export function BaselineBudgetsConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="baseline-budgets-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="baseline-budgets-concept-title">
     <h2 id="baseline-budgets-concept-title">{ko ? '예산과 함께 보고하는 성능' : 'Performance reported with its budget'}</h2>
     <p>{baselineBudgetsGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{baselineBudgetsGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`0.3+\frac{0.4}{\sqrt b}=0.2+\frac{0.8}{\sqrt b}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{baselineBudgetsGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '같은 예산에서 비교하기' : 'Compare at a shared budget'}</a>
   </section>;

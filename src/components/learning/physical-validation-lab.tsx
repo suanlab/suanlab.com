@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { physicalValidationGuide } from '@/data/physical-validation-reader';
 import { calculatePhysicalValidation } from '@/lib/learning-physical-validation';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -59,10 +60,10 @@ export default function PhysicalValidationLab() {
 
 export function PhysicalValidationConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="physical-validation-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="physical-validation-concept-title">
     <h2 id="physical-validation-concept-title">{ko ? '교정한 장치를 새 입력으로 검증하기' : 'Validate a calibrated device on new inputs'}</h2>
     <p>{physicalValidationGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{physicalValidationGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`r=\widetilde y(x)-M_{\rm fit}\,x`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{physicalValidationGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '읽기 한계에 따른 잔차 비교하기' : 'Compare residuals across readout limits'}</a>
   </section>;

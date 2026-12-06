@@ -83,3 +83,24 @@ test('the reader supplies a bilingual interactive comparison in every registered
 test('independent lesson benchmarks reproduce each plotted sample', () => {
   execFileSync('python3', ['scripts/learning/check-worked-case-values.py']);
 });
+
+test('chapter opening uses the original localized description, including mathematical comparisons', async () => {
+  const { openingIllustration } = await import('../src/lib/learning-opening-illustration');
+  assert.deepEqual(openingIllustration('<p>&lt;img&gt;</p><img src="/a.svg" alt="a > b &amp; b &lt; c">'), {
+    src: '/a.svg', alt: 'a > b & b < c',
+  });
+  assert.equal(openingIllustration('<p>Only an equation</p>'), undefined);
+  assert.equal(openingIllustration('<img alt="" src="/empty.svg">'), undefined);
+});
+
+test('each lab-led chapter poses a bilingual question with a strictly typeset hand calculation', async () => {
+  const readings = (await import('../src/data/chapter-lab-readings.json')).default;
+  const { learningUnits } = await import('../src/data/interactive-book');
+  const registered = new Set<string>(learningUnits.map(u => u.id));
+  for (const [id, reading] of Object.entries(readings)) {
+    assert(registered.has(id), id);
+    assert.match(reading.question.ko, /[가-힣]/);
+    assert.doesNotMatch(reading.question.en + reading.explanation.en, /[가-힣]/);
+    renderToString(reading.tex, { strict: 'error', throwOnError: true });
+  }
+});

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { minkowskiPathGuide } from '@/data/minkowski-path-reader';
 import { compareMinkowskiPaths } from '@/lib/learning-minkowski-path';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -51,10 +52,10 @@ export default function MinkowskiPathLab() {
 
 export function MinkowskiPathConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="minkowski-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="minkowski-concept-title">
     <h2 id="minkowski-concept-title">{ko ? '간격의 부호와 시계의 경로' : 'The sign of an interval and the clock path'}</h2>
     <p>{minkowskiPathGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">s² = (Δct)² − (Δx)²</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`s^2=(c\,\Delta t)^2-(\Delta x)^2`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{minkowskiPathGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '경로별 시계 읽기 비교' : 'Compare clock readings by path'}</a>
   </section>;

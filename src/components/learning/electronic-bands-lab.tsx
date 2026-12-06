@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { electronicBandsGuide } from '@/data/electronic-bands-reader';
 import { calculateElectronicBands } from '@/lib/learning-electronic-bands';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -58,10 +59,10 @@ export default function ElectronicBandsLab() {
 
 export function ElectronicBandsConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="electronic-bands-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="electronic-bands-concept-title">
     <h2 id="electronic-bands-concept-title">{ko ? '두 가지와 하나의 간격' : 'Two branches and one gap'}</h2>
     <p>{electronicBandsGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{electronicBandsGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`E_g=2\sqrt{\Delta^2+(t_1-t_2)^2}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{electronicBandsGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '밴드 간격 조절하기' : 'Adjust the band gap'}</a>
   </section>;

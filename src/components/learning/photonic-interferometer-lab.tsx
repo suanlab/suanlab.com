@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { photonicInterferometerGuide } from '@/data/photonic-interferometer-reader';
 import { calculatePhotonicProduct } from '@/lib/learning-photonic-interferometer';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -56,10 +57,10 @@ export default function PhotonicInterferometerLab() {
 
 export function PhotonicInterferometerConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="photonic-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="photonic-concept-title">
     <h2 id="photonic-concept-title">{ko ? '광장에서 행렬 곱까지' : 'From optical fields to matrix products'}</h2>
     <p>{photonicInterferometerGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{photonicInterferometerGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`M=R(\theta)\operatorname{diag}(1,d)R(-\theta)`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{photonicInterferometerGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '진폭과 검출 파워 비교하기' : 'Compare amplitudes and detected powers'}</a>
   </section>;

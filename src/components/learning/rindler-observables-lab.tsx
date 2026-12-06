@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { rindlerObservablesGuide } from '@/data/rindler-observables-reader';
 import { calculateRindlerReadings } from '@/lib/learning-rindler-observables';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -55,10 +56,10 @@ export default function RindlerObservablesLab() {
 
 export function RindlerObservablesConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="rindler-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="rindler-concept-title">
     <h2 id="rindler-concept-title">{ko ? '좌표를 바꾸고 측정량을 읽기' : 'Change coordinates and read observables'}</h2>
     <p>{rindlerObservablesGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{rindlerObservablesGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`-dT^2+dX^2=-\rho^2 d\eta^2+d\rho^2`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{rindlerObservablesGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '두 시계 읽기 비교' : 'Compare both clock readings'}</a>
   </section>;

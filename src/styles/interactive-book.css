@@ -526,3 +526,24 @@
 .ai-table-figure { scroll-margin-top: 7rem; }
 
 .ai-worked-plot:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+.ai-chapter-opening, .ai-domain-review { scroll-margin-top: 7rem; }
+.ai-domain-review { margin-block: 1.5rem; border-block: 1px solid hsl(var(--border)); }
+.ai-domain-review > summary, .ai-opening-calculation > summary { padding: .75rem 0; cursor: pointer; }
+.ai-lab-opening { max-width: 56rem; margin: 1.5rem auto; }
+.ai-lab-opening > h2 { font-weight: 650; font-size: clamp(1.25rem, 2.5vw, 1.8rem); line-height: 1.45; }
+.ai-opening-calculation { margin: .75rem 0 1rem; padding-inline: 1rem; border-left: .2rem solid var(--learning-blue); background: hsl(var(--muted)); }
+.ai-opening-calculation p { padding: 0 0 1rem; }
+.ai-opening-preview { margin: 1rem auto; max-width: 55rem; }
+.ai-opening-preview img { height: auto; max-width: 100%; margin: .5rem auto; }
+.ai-chapter-concept:has(.ai-intuition :is(svg, img, canvas)) > .ai-opening-preview { display: none; }
+.ai-reader-columns.ai-reading-only { display: block; max-width: 56rem; margin-inline: auto; }
+.ai-object-lesson { max-width: 48rem; margin: 1.5rem auto; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid hsl(var(--border)); border-radius: var(--radius); }
+.ai-object-lesson h2 { font-size: 1.35rem; font-weight: 650; }
+.ai-object-lesson p { margin-block: .8rem; }
+.ai-object-graphic { width: min(100%, 30rem); display: block; margin: .5rem auto; }
+.ai-object-graphic text { fill: hsl(var(--foreground)); font-size: 14px; }
+.ai-object-control { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.ai-object-control input { width: min(18rem, 100%); accent-color: var(--learning-blue); }
+.ai-object-lesson output { display: block; margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) { .ai-counting-tile { transition: transform .45s ease, opacity .35s ease; } }

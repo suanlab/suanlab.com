@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { gaussianBayesianGuide } from '@/data/gaussian-bayesian-reader';
 import { calculateGaussianPosterior, gaussianDensity } from '@/lib/learning-gaussian-bayesian';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -54,10 +55,10 @@ export default function GaussianBayesianLab() {
 
 export function GaussianBayesianConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="gaussian-bayesian-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="gaussian-bayesian-concept-title">
     <h2 id="gaussian-bayesian-concept-title">{ko ? '정밀도와 사후 분포' : 'Precision and the posterior'}</h2>
     <p>{gaussianBayesianGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{gaussianBayesianGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`v^{-1}=v_0^{-1}+s^2/r`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{gaussianBayesianGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '관측의 정보량 바꾸기' : 'Vary the information in the observation'}</a>
   </section>;

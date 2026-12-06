@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { causalRelayGuide } from '@/data/causal-relay-reader';
 import { calculateCausalRelay } from '@/lib/learning-causal-relay';
 import { WavePlot, waveNumber, type Series } from './waves-plot';
@@ -57,10 +58,10 @@ export default function CausalRelayLab() {
 
 export function CausalRelayConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="relay-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="relay-concept-title">
     <h2 id="relay-concept-title">{ko ? '두 원뿔에서 동시에 허용되는 사건' : 'Events allowed by both cones'}</h2>
     <p>{causalRelayGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{causalRelayGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`[-t,t]\cap[b-(6-t),\,b+(6-t)]`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{causalRelayGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '교집합 찾기' : 'Find the intersection'}</a>
   </section>;

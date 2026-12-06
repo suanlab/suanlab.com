@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { einsteinFluidCurvatureGuide } from '@/data/einstein-fluid-curvature-reader';
 import { calculateEinsteinFluidCurvature } from '@/lib/learning-einstein-fluid-curvature';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -60,10 +61,10 @@ export default function EinsteinFluidCurvatureLab() {
 
 export function EinsteinFluidCurvatureConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="einstein-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="einstein-concept-title">
     <h2 id="einstein-concept-title">{ko ? '수축하기 전과 후의 곡률' : 'Curvature before and after contraction'}</h2>
     <p>{einsteinFluidCurvatureGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">R = −R₀₀ + 3Rᵢᵢ</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`R=-R_{00}+R_{11}+R_{22}+R_{33}=-R_{00}+3R_{11}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{einsteinFluidCurvatureGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '세 가지 원천 비교' : 'Compare three sources'}</a>
   </section>;

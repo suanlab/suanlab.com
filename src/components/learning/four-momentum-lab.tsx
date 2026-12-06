@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { fourMomentumGuide } from '@/data/four-momentum-reader';
 import { compareCollisionGeometry } from '@/lib/learning-four-momentum';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -57,10 +58,10 @@ export default function FourMomentumLab() {
 
 export function FourMomentumConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="four-momentum-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="four-momentum-concept-title">
     <h2 id="four-momentum-concept-title">{ko ? '충돌에 사용할 수 있는 에너지' : 'Energy available to the collision'}</h2>
     <p>{fourMomentumGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{fourMomentumGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`W=\sqrt{E_{\mathrm{tot}}^2-\lVert\mathbf p_{\mathrm{tot}}\rVert^2}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{fourMomentumGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '충돌 배치 비교하기' : 'Compare collision arrangements'}</a>
   </section>;

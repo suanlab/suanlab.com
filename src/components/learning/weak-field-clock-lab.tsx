@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { weakFieldClockGuide } from '@/data/weak-field-clock-reader';
 import { calculateWeakFieldClock } from '@/lib/learning-weak-field-clock';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -51,10 +52,10 @@ export default function WeakFieldClockLab() {
 
 export function WeakFieldClockConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="weak-field-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="weak-field-concept-title">
     <h2 id="weak-field-concept-title">{ko ? '근사의 차수와 정확도' : 'Order and accuracy of an approximation'}</h2>
     <p>{weakFieldClockGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{weakFieldClockGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\sqrt{1-3u}\approx 1-\tfrac32u`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{weakFieldClockGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '허용오차와 비교하기' : 'Compare with a tolerance'}</a>
   </section>;

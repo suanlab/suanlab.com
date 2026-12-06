@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { sensorIdentifiabilityGuide } from '@/data/sensor-identifiability-reader';
 import { calculateSensorIdentifiability } from '@/lib/learning-sensor-identifiability';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -55,10 +56,10 @@ export default function SensorIdentifiabilityLab() {
 
 export function SensorIdentifiabilityConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="sensor-identifiability-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="sensor-identifiability-concept-title">
     <h2 id="sensor-identifiability-concept-title">{ko ? '두 관측선이 만나는 곳' : 'Where the two observation lines meet'}</h2>
     <p>{sensorIdentifiabilityGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{sensorIdentifiabilityGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\operatorname{SD}(\hat b)=\frac{\sqrt{2}\,\sigma}{|1-r|}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{sensorIdentifiabilityGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '센서 방향을 바꾸기' : 'Change the sensor direction'}</a>
   </section>;

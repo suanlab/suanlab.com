@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { landauerErasureGuide } from '@/data/landauer-erasure-reader';
 import { calculateLandauerErasure } from '@/lib/learning-landauer-erasure';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -54,10 +55,10 @@ export default function LandauerErasureLab() {
 
 export function LandauerErasureConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="landauer-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="landauer-concept-title">
     <h2 id="landauer-concept-title">{ko ? '메모리 엔트로피에서 열 하한까지' : 'From memory entropy to a heat bound'}</h2>
     <p>{landauerErasureGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{landauerErasureGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`Q\ge k_B T\,[h(p)-h(\varepsilon)]`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{landauerErasureGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '초기 확률과 오차 바꾸기' : 'Vary the initial probability and error'}</a>
   </section>;

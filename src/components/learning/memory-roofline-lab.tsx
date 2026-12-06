@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { memoryRooflineGuide } from '@/data/memory-roofline-reader';
 import { calculateMemoryRoofline } from '@/lib/learning-memory-roofline';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -58,10 +59,10 @@ export default function MemoryRooflineLab() {
 
 export function MemoryRooflineConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="roofline-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="roofline-concept-title">
     <h2 id="roofline-concept-title">{ko ? '두 과정 중 더 오래 걸리는 시간' : 'The time required by the slower process'}</h2>
     <p>{memoryRooflineGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{memoryRooflineGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`t_{\min}=\max\!\left(\frac F P,\frac D B\right)`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{memoryRooflineGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '전송량을 바꿔 병목 확인하기' : 'Vary traffic and identify the bottleneck'}</a>
   </section>;

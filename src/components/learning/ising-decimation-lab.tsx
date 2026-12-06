@@ -77,7 +77,7 @@ export default function IsingDecimationLab() {
 export function IsingDecimationConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
   const [summed, setSummed] = useState(false);
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="decimation-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="decimation-concept-title">
     <h2 id="decimation-concept-title">{ko ? '두 결합에서 한 유효 결합으로' : 'From two bonds to one effective bond'}</h2>
     <p>{isingDecimationGuide.intuition[language]}</p>
     <label className="my-4 flex items-center gap-2">

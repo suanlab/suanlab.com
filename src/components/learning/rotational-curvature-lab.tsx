@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { rotationalCurvatureGuide } from '@/data/rotational-curvature-reader';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { calculateRotationalCurvature, type RotationalSurface } from '@/lib/learning-rotational-curvature';
 import { WavePlot, waveNumber } from './waves-plot';
 
@@ -65,10 +66,10 @@ export default function RotationalCurvatureLab() {
 
 export function RotationalCurvatureConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="rotational-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="rotational-concept-title">
     <h2 id="rotational-concept-title">{ko ? '움직이는 기저와 곡률' : 'A moving basis and curvature'}</h2>
     <p>{rotationalCurvatureGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">Γʳ<sub>θθ</sub> = −ff′,　K = −f″/f</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\Gamma^r_{\theta\theta}=-ff',\qquad K=-f''/f`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{rotationalCurvatureGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '세 곡면에서 벡터 옮기기' : 'Transport a vector on three surfaces'}</a>
   </section>;

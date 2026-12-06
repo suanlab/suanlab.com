@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { photodiodeBandwidthGuide } from '@/data/photodiode-bandwidth-reader';
 import { calculatePhotodiodeResponse, calculatePhotodiodeStep } from '@/lib/learning-photodiode-bandwidth';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -60,10 +61,10 @@ export default function PhotodiodeBandwidthLab() {
 
 export function PhotodiodeBandwidthConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="photodiode-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="photodiode-concept-title">
     <h2 id="photodiode-concept-title">{ko ? '이득과 응답 속도' : 'Gain and response speed'}</h2>
     <p>{photodiodeBandwidthGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{photodiodeBandwidthGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\tau=RC,\qquad f_c=\frac{1}{2\pi\tau}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{photodiodeBandwidthGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '회로의 시간 상수 바꾸기' : 'Change the circuit time constant'}</a>
   </section>;

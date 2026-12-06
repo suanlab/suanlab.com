@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { pairedSignTestGuide } from '@/data/paired-sign-test-reader';
 import { calculatePairedSignTail } from '@/lib/learning-paired-sign-test';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -44,10 +45,10 @@ export default function PairedSignTestLab() {
 
 export function PairedSignTestConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="paired-sign-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="paired-sign-concept-title">
     <h2 id="paired-sign-concept-title">{ko ? '독립 반복과 부호의 증거' : 'Independent repetitions and sign evidence'}</h2>
     <p>{pairedSignTestGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{pairedSignTestGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`p=\Pr(X\ge k),\quad X\sim\operatorname{Binomial}(n,1/2)`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{pairedSignTestGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '관측한 부호 수 바꾸기' : 'Vary the observed sign count'}</a>
   </section>;

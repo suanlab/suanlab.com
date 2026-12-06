@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { optimalSensorAllocationGuide } from '@/data/optimal-sensor-allocation-reader';
 import { calculateSensorAllocations } from '@/lib/learning-optimal-sensor-allocation';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -65,10 +66,10 @@ export default function OptimalSensorAllocationLab() {
 
 export function OptimalSensorAllocationConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="sensor-allocation-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="sensor-allocation-concept-title">
     <h2 id="sensor-allocation-concept-title">{ko ? '무엇을 최소화할까요?' : 'What should we minimize?'}</h2>
     <p>{optimalSensorAllocationGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{optimalSensorAllocationGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\operatorname{tr}(\Sigma)=V_a+V_b,\qquad \det(\Sigma)=V_a V_b`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{optimalSensorAllocationGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '두 기준의 최적 배분 비교하기' : 'Compare optimal allocations'}</a>
   </section>;

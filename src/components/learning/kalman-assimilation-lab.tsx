@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { kalmanAssimilationGuide } from '@/data/kalman-assimilation-reader';
 import { calculateKalmanAssimilation } from '@/lib/learning-kalman-assimilation';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -55,10 +56,10 @@ export default function KalmanAssimilationLab() {
 
 export function KalmanAssimilationConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="kalman-assimilation-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="kalman-assimilation-concept-title">
     <h2 id="kalman-assimilation-concept-title">{ko ? '관측이 예측을 교정하는 정도' : 'How much a reading corrects the forecast'}</h2>
     <p>{kalmanAssimilationGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{kalmanAssimilationGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`K=\frac{P^-}{P^-+r}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{kalmanAssimilationGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '관측 공백 확인하기' : 'Inspect a missing reading'}</a>
   </section>;

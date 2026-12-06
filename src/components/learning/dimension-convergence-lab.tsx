@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { dimensionConvergenceGuide } from '@/data/dimension-convergence-reader';
 import { calculateOscillatorConvergence } from '@/lib/learning-dimension-convergence';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -43,10 +44,10 @@ export default function DimensionConvergenceLab() {
 
 export function DimensionConvergenceConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="dimension-convergence-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="dimension-convergence-concept-title">
     <h2 id="dimension-convergence-concept-title">{ko ? '정확한 기준과 독립 검산' : 'An exact reference and an independent check'}</h2>
     <p>{dimensionConvergenceGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{dimensionConvergenceGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`x_{n+1}^2+p_{n+1}^2=(1+h^2)(x_n^2+p_n^2)`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{dimensionConvergenceGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '단계 수를 바꿔 수렴 확인하기' : 'Change the step count and check convergence'}</a>
   </section>;

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { uncertaintyPropagationGuide } from '@/data/uncertainty-propagation-reader';
 import { calculateCorrelatedVariance } from '@/lib/learning-uncertainty-propagation';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -49,10 +50,10 @@ export default function UncertaintyPropagationLab() {
 
 export function UncertaintyPropagationConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="uncertainty-propagation-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="uncertainty-propagation-concept-title">
     <h2 id="uncertainty-propagation-concept-title">{ko ? '함께 움직이는 측정 오차' : 'Measurement errors that move together'}</h2>
     <p>{uncertaintyPropagationGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{uncertaintyPropagationGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\operatorname{Var}(x_1\pm x_2)=\sigma_1^2+\sigma_2^2\pm2\rho\sigma_1\sigma_2`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{uncertaintyPropagationGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '상관과 오차 척도 조절하기' : 'Vary correlation and error scale'}</a>
   </section>;

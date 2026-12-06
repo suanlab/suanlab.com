@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { energyMeasurementGuide } from '@/data/energy-measurement-reader';
 import { calculatePairedEnergy } from '@/lib/learning-energy-measurement';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -56,10 +57,10 @@ export default function EnergyMeasurementLab() {
 
 export function EnergyMeasurementConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="energy-measurement-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="energy-measurement-concept-title">
     <h2 id="energy-measurement-concept-title">{ko ? '차이를 먼저 계산하는 실험' : 'An experiment that starts with paired differences'}</h2>
     <p>{energyMeasurementGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{energyMeasurementGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\mathrm{SE}=\frac{s_d}{\sqrt n}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{energyMeasurementGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '공통 오프셋과 교정 오차 조절하기' : 'Adjust the shared offset and calibration'}</a>
   </section>;

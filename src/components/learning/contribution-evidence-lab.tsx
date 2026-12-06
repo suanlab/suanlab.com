@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { contributionEvidenceGuide } from '@/data/contribution-evidence-reader';
 import { calculateContributionEvidence } from '@/lib/learning-contribution-evidence';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -41,10 +42,10 @@ export default function ContributionEvidenceLab() {
 
 export function ContributionEvidenceConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="contribution-evidence-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="contribution-evidence-concept-title">
     <h2 id="contribution-evidence-concept-title">{ko ? '주장에 맞는 비교 고르기' : 'Choose a comparison that tests the claim'}</h2>
     <p>{contributionEvidenceGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{contributionEvidenceGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\Delta_{\rm context}=L_{\rm base}-L_{\rm physics}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{contributionEvidenceGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '조건을 맞춰 개선량 비교하기' : 'Compare gains under matched conditions'}</a>
   </section>;

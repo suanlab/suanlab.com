@@ -1,0 +1,56 @@
+// Run after the static build. Ignore navigation icons and glyphs inside KaTeX.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { parse } = require('parse5');
+const readings = require('../../src/data/chapter-lab-readings.json');
+const root = 'out/book/online/physics-math-for-ai';
+
+const attr = (n, key) => n.attrs?.find(a => a.name === key)?.value;
+const hasClass = (n, name) => (attr(n, 'class') || '').split(/\s+/).includes(name);
+function* elements(n) {
+  if (n.tagName) yield n;
+  for (const child of n.childNodes || []) if (child.tagName) yield* elements(child);
+}
+function isPicture(n) {
+  if (n.tagName === 'img' || n.tagName === 'canvas') return true;
+  if (n.tagName !== 'svg' || hasClass(n, 'lucide')) return false;
+  for (let parent = n.parentNode; parent; parent = parent.parentNode) {
+    if (hasClass(parent, 'katex')) return false;
+  }
+  return Boolean(attr(n, 'viewBox'));
+}
+
+const totals = { units: 0, inlineLabs: 0, illustratedWhileLoading: 0 };
+for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const id = entry.name;
+  const html = fs.readFileSync(path.join(root, id, 'index.html'), 'utf8');
+  const nodes = Array.from(elements(parse(html.split('<script>self.__next_f')[0])));
+  const opening = nodes.find(n => attr(n, 'data-opening-unit') === id);
+  assert(opening, id + ': no lesson opening');
+  const domain = nodes.find(n => hasClass(n, 'ai-domain-review'));
+  assert(domain && nodes.indexOf(opening) < nodes.indexOf(domain), id + ': shared example comes first');
+  const contents = [...elements(opening)];
+  const preview = contents.find(n => hasClass(n, 'ai-opening-preview'));
+  const concept = contents.find(n => attr(n, 'id') === 'visual-intuition');
+  assert(concept, id);
+  const hasConceptPicture = [...elements(concept)].some(isPicture);
+  if (!hasConceptPicture) {
+    const image = preview && [...elements(preview)].find(n => n.tagName === 'img');
+    assert(image && attr(image, 'alt')?.trim() && fs.existsSync(path.join('out', attr(image, 'src'))), id + ': missing opening illustration');
+    totals.illustratedWhileLoading++;
+  }
+  assert(contents.some(n => ['button', 'select', 'input'].includes(n.tagName)), id + ': missing control');
+  const experiments = nodes.filter(n => attr(n, 'id') === 'experiment');
+  assert.equal(experiments.length, 1, id + ': experiment anchor');
+  if (Object.hasOwn(readings, id)) {
+    assert([...elements(concept)].includes(experiments[0]), id + ': live lab outside the opening');
+    assert(contents.some(n => hasClass(n, 'ai-opening-calculation')), id + ': no worked calculation');
+    totals.inlineLabs++;
+  }
+  totals.units++;
+}
+assert.equal(totals.inlineLabs, Object.keys(readings).length);
+assert.equal(totals.units, fs.readFileSync('docs/online-learning/physics-math-for-ai/visual-content-audit.csv', 'utf8').trim().split('\n').length - 1);
+console.log(totals);

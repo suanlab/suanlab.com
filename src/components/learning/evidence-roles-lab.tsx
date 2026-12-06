@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { evidenceRolesGuide } from '@/data/evidence-roles-reader';
 import { calculateHoeffdingEvidence } from '@/lib/learning-evidence-roles';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -46,10 +47,10 @@ export default function EvidenceRolesLab() {
 
 export function EvidenceRolesConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="evidence-roles-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="evidence-roles-concept-title">
     <h2 id="evidence-roles-concept-title">{ko ? '가정과 함께 전달하는 보장' : 'A guarantee stated with its assumptions'}</h2>
     <p>{evidenceRolesGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{evidenceRolesGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\Pr\bigl(\exists j:|\hat R_j-R_j|\ge\varepsilon\bigr)\le2M e^{-2m\varepsilon^2}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{evidenceRolesGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '보장할 후보 수 바꾸기' : 'Change the number of models covered'}</a>
   </section>;

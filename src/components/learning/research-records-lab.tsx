@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { researchRecordsGuide } from '@/data/research-records-reader';
 import { calculateResearchRecordSummary } from '@/lib/learning-research-records';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -39,10 +40,10 @@ export default function ResearchRecordsLab() {
 
 export function ResearchRecordsConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="research-records-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="research-records-concept-title">
     <h2 id="research-records-concept-title">{ko ? '결과에서 근거로 돌아가는 경로' : 'A path from the result back to its evidence'}</h2>
     <p>{researchRecordsGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{researchRecordsGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\bar L_S=\frac{1}{|S|}\sum_{i\in S}L_i,\quad |S|>0`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{researchRecordsGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '선택 기준과 결과 요약 비교하기' : 'Compare selection and reported summaries'}</a>
   </section>;

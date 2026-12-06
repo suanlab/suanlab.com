@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { tikhonovNoiseGainGuide } from '@/data/tikhonov-noise-gain-reader';
 import { calculateTikhonovMode } from '@/lib/learning-tikhonov-noise-gain';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -58,10 +59,10 @@ export default function TikhonovNoiseGainLab() {
 
 export function TikhonovNoiseGainConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="tikhonov-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="tikhonov-concept-title">
     <h2 id="tikhonov-concept-title">{ko ? '정규화가 신호와 잡음을 줄이는 방식' : 'How regularization shrinks signal and noise'}</h2>
     <p>{tikhonovNoiseGainGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{tikhonovNoiseGainGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`g=\frac{s}{s^2+\lambda}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{tikhonovNoiseGainGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '벌점을 바꿔 오차 비교하기' : 'Change the penalty and compare errors'}</a>
   </section>;

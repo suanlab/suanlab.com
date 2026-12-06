@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { schwarzschildRedshiftGuide } from '@/data/schwarzschild-redshift-reader';
 import { calculateSchwarzschildRedshift } from '@/lib/learning-schwarzschild-redshift';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -52,10 +53,10 @@ export default function SchwarzschildRedshiftLab() {
 
 export function SchwarzschildRedshiftConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="redshift-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="redshift-concept-title">
     <h2 id="redshift-concept-title">{ko ? '주파수는 누가 재는가' : 'Who measures the frequency'}</h2>
     <p>{schwarzschildRedshiftGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{schwarzschildRedshiftGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\frac{\omega_o}{\omega_e}=\sqrt{\frac{f_e}{f_o}}\sqrt{\frac{1+\beta}{1-\beta}}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{schwarzschildRedshiftGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '주파수비 비교하기' : 'Compare frequency ratios'}</a>
   </section>;

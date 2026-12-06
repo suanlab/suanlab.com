@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { dynamicsResidualsGuide } from '@/data/dynamics-residuals-reader';
 import { calculateDynamicsResidual } from '@/lib/learning-dynamics-residuals';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -52,10 +53,10 @@ export default function DynamicsResidualsLab() {
 
 export function DynamicsResidualsConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="dynamics-residuals-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="dynamics-residuals-concept-title">
     <h2 id="dynamics-residuals-concept-title">{ko ? '점의 오차와 기울기의 오차' : 'Errors in values and in dynamics'}</h2>
     <p>{dynamicsResidualsGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{dynamicsResidualsGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`x_b(t)=e^{-t}+b\sin(\pi t)`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{dynamicsResidualsGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '두 잔차 비교하기' : 'Compare both residuals'}</a>
   </section>;

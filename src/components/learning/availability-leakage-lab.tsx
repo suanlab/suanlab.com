@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { availabilityLeakageGuide } from '@/data/availability-leakage-reader';
 import { calculateAvailabilityLeakage } from '@/lib/learning-availability-leakage';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -45,10 +46,10 @@ export default function AvailabilityLeakageLab() {
 
 export function AvailabilityLeakageConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="availability-leakage-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="availability-leakage-concept-title">
     <h2 id="availability-leakage-concept-title">{ko ? '판단할 때 알 수 있었던 것' : 'What was known at the time of the decision'}</h2>
     <p>{availabilityLeakageGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{availabilityLeakageGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`Y=0.8F+0.6N`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{availabilityLeakageGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '가용 정보와 누출된 정보 비교하기' : 'Compare available and leaked information'}</a>
   </section>;

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { illPosednessGuide } from '@/data/ill-posedness-reader';
 import { calculateSingularModeInverse } from '@/lib/learning-ill-posedness';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -64,10 +65,10 @@ export default function IllPosednessLab() {
 
 export function IllPosednessConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="ill-posedness-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="ill-posedness-concept-title">
     <h2 id="ill-posedness-concept-title">{ko ? '존재성, 유일성, 안정성' : 'Existence, uniqueness, and stability'}</h2>
     <p>{illPosednessGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{illPosednessGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`A=\operatorname{diag}(1,s),\qquad \kappa_2(A)=\frac1s`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{illPosednessGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '특잇값과 관측 오차 바꾸기' : 'Vary the singular value and observation error'}</a>
   </section>;

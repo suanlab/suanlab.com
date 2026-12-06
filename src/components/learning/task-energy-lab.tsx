@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { taskEnergyGuide } from '@/data/task-energy-reader';
 import { calculateTaskEnergy } from '@/lib/learning-task-energy';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -55,10 +56,10 @@ export default function TaskEnergyLab() {
 
 export function TaskEnergyConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="task-energy-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="task-energy-concept-title">
     <h2 id="task-energy-concept-title">{ko ? '전력 그래프의 넓이' : 'Area under a power graph'}</h2>
     <p>{taskEnergyGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{taskEnergyGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`E\approx\sum_i\frac{P_i+P_{i+1}}2\,\Delta t_i`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{taskEnergyGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '에너지와 유휴 기준 비교하기' : 'Compare energy and idle baselines'}</a>
   </section>;

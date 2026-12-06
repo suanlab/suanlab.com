@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { heavyModeMatchingGuide } from '@/data/heavy-mode-matching-reader';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { calculateHeavyModeMatching, type HeavyModeInput } from '@/lib/learning-heavy-mode-matching';
 import { WavePlot, waveNumber } from './waves-plot';
 
@@ -71,10 +72,10 @@ export default function HeavyModeMatchingLab() {
 
 export function HeavyModeMatchingConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="heavy-mode-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="heavy-mode-concept-title">
     <h2 id="heavy-mode-concept-title">{ko ? '두 좌표에서 한 유효 좌표로' : 'From two coordinates to one effective coordinate'}</h2>
     <p>{heavyModeMatchingGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">Qₗ = Q₁₁ − Q₁₂²/Q₂₂</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`Q_{\ell}=Q_{11}-\frac{Q_{12}^2}{Q_{22}}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{heavyModeMatchingGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '저주파 근사의 범위 확인하기' : 'Inspect the range of the low-frequency approximation'}</a>
   </section>;

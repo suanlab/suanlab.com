@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { aggregationProofGuide } from '@/data/aggregation-proof-reader';
 import { calculateAggregationEffects } from '@/lib/learning-aggregation-proof';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -45,10 +46,10 @@ export default function AggregationProofLab() {
 
 export function AggregationProofConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="aggregation-proof-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="aggregation-proof-concept-title">
     <h2 id="aggregation-proof-concept-title">{ko ? '가정이 결론을 바꾸는 예' : 'How assumptions change a conclusion'}</h2>
     <p>{aggregationProofGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{aggregationProofGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\bar d_{\rm weighted}-\bar d=\frac{\operatorname{Cov}(n,d)}{\bar n}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{aggregationProofGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '횟수 가중치 바꾸기' : 'Change the observation weights'}</a>
   </section>;

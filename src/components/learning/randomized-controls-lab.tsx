@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { randomizedControlsGuide } from '@/data/randomized-controls-reader';
 import { calculateRandomizedControls } from '@/lib/learning-randomized-controls';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -50,10 +51,10 @@ export default function RandomizedControlsLab() {
 
 export function RandomizedControlsConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="randomized-controls-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="randomized-controls-concept-title">
     <h2 id="randomized-controls-concept-title">{ko ? '원인을 겨냥하는 대조' : 'A control targeting the proposed mechanism'}</h2>
     <p>{randomizedControlsGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{randomizedControlsGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\mathrm{MSE}_{\rm frozen}=2c^2+0.01`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{randomizedControlsGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '교란과 재학습의 효과 비교하기' : 'Compare perturbation and refitting'}</a>
   </section>;

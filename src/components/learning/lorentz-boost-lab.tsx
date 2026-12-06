@@ -61,7 +61,7 @@ export default function LorentzBoostLab() {
 export function LorentzBoostConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
   const [beta, setBeta] = useState(.6);
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="lorentz-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="lorentz-concept-title">
     <h2 id="lorentz-concept-title">{ko ? '움직이는 좌표계의 원점' : 'Origin of the moving frame'}</h2>
     <p>{lorentzBoostGuide.intuition[language]}</p>
     <label>β = {beta}

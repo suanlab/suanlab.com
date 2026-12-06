@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { greatCircleGeodesicGuide } from '@/data/great-circle-geodesic-reader';
 import { greatCircleGeodesic, polarStraightLine } from '@/lib/learning-great-circle-geodesic';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -56,10 +57,10 @@ export default function GreatCircleGeodesicLab() {
 
 export function GreatCircleGeodesicConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="great-circle-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="great-circle-concept-title">
     <h2 id="great-circle-concept-title">{ko ? '측지선의 국소 조건' : 'The local geodesic condition'}</h2>
     <p>{greatCircleGeodesicGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">∇Ẋ Ẋ = 0</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\nabla_{\dot X}\dot X=0`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{greatCircleGeodesicGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '두 호의 길이 비교' : 'Compare both arc lengths'}</a>
   </section>;

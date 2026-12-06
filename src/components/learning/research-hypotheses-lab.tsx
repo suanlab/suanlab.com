@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { researchHypothesesGuide } from '@/data/research-hypotheses-reader';
 import { calculateResearchEffect } from '@/lib/learning-research-hypotheses';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -52,10 +53,10 @@ export default function ResearchHypothesesLab() {
 
 export function ResearchHypothesesConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="research-hypotheses-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="research-hypotheses-concept-title">
     <h2 id="research-hypotheses-concept-title">{ko ? '검증 가능한 개선 주장' : 'A testable improvement claim'}</h2>
     <p>{researchHypothesesGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{researchHypothesesGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`d_i=L_{B,i}-L_{C,i}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{researchHypothesesGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '점추정과 실용 기준 비교하기' : 'Compare estimates and practical thresholds'}</a>
   </section>;

@@ -71,7 +71,7 @@ export default function SlowFastMemoryLab() {
 export function SlowFastMemoryConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
   const [hidden, setHidden] = useState(0);
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="slow-fast-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="slow-fast-concept-title">
     <h2 id="slow-fast-concept-title">{ko ? '같은 느린 값에서 다른 기울기' : 'Different slopes at the same slow value'}</h2>
     <p>{slowFastMemoryGuide.intuition[language]}</p>
     <label>{ko ? '숨은 초기값' : 'Hidden initial value'} y₀

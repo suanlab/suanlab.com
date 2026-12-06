@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { coolingInverseGuide } from '@/data/cooling-inverse-reader';
 import { fitOneCoolingReading, fitTwoCoolingReadings, predictCooling } from '@/lib/learning-cooling-inverse';
 import { WavePlot, waveNumber, type Mark, type Series } from './waves-plot';
@@ -66,10 +67,10 @@ export default function CoolingInverseLab() {
 
 export function CoolingInverseConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="cooling-inverse-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="cooling-inverse-concept-title">
     <h2 id="cooling-inverse-concept-title">{ko ? '같은 관측을 설명하는 곡선들' : 'Curves explaining the same reading'}</h2>
     <p>{coolingInverseGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{coolingInverseGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`k=\frac{\ln(y_1/y_2)}{t_2-t_1}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{coolingInverseGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '관측을 추가해 보기' : 'Add an observation'}</a>
   </section>;

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
 import { isingCriticalityGuide } from '@/data/ising-criticality-reader';
 import type { IsingSweepReply } from '@/lib/learning-ising-cylinder.worker';
+import { LearningMath } from './learning-math';
 import { WavePlot } from './waves-plot';
 
 const colors = ['blue', 'orange', 'green', 'neutral'];
@@ -105,13 +106,29 @@ export default function IsingCriticalityLab() {
 
 export function IsingCriticalityConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="ising-concept-title">
+  const [length, setLength] = useState(4);
+  const spacing = 144 / (length - 1);
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="ising-concept-title">
     <h2 id="ising-concept-title">{ko ? '이징 원통의 경계' : 'Ising cylinder boundaries'}</h2>
     <p>{isingCriticalityGuide.intuition[language]}</p>
     <figure className="my-4 rounded border border-border p-4">
-      <div className="text-center font-mono text-xl leading-relaxed" aria-hidden="true">
-        ↻ ● ─ ● ─ ● ↺<br/>│　　│　　│<br/>↻ ● ─ ● ─ ● ↺<br/>│　　│　　│<br/>↻ ● ─ ● ─ ● ↺
-      </div>
+      <label>{ko ? '한 변의 스핀 수' : 'Sites per side'}{' '}
+        <select value={length} onChange={event => setLength(Number(event.target.value))}>
+          {[3, 4, 6, 8].map(n => <option key={n} value={n}>{n}</option>)}
+        </select>
+      </label>
+      <svg className="ai-object-graphic" viewBox="0 0 220 212" role="img"
+        aria-label={ko ? `한 행당 ${length}개, 총 ${length ** 2}개 스핀. 파란 곡선은 행의 양 끝을 잇습니다.` : `${length} sites per row, ${length ** 2} sites total. Blue arcs join the ends of each row.`}>
+        {Array.from({ length }, (_, i) => {
+          const p = 38 + i * spacing;
+          return <g key={i}>
+            <path d={`M38 ${p}H182 M${p} 38V182`} stroke="var(--learning-neutral)" fill="none" />
+            <path d={`M38 ${p}Q110 ${p - spacing} 182 ${p}`} stroke="var(--learning-blue)" strokeDasharray="3 3" fill="none" />
+            {Array.from({ length }, (_, j) => <circle key={j} cx={38 + j * spacing} cy={p} r="3" fill="var(--learning-orange)"/>)}
+          </g>;
+        })}
+      </svg>
+      <output aria-live="polite"><LearningMath tex={`N=${length}^2=${length ** 2}`}/></output>
       <figcaption>{isingCriticalityGuide.steps[0].explanation[language]}</figcaption>
     </figure>
     <a href="#experiment">{ko ? '크기별 곡선 비교하기' : 'Compare curves by size'}</a>

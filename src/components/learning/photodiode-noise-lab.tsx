@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { photodiodeNoiseGuide } from '@/data/photodiode-noise-reader';
 import { calculatePhotodiodeNoise } from '@/lib/learning-photodiode-noise';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -56,10 +57,10 @@ export default function PhotodiodeNoiseLab() {
 
 export function PhotodiodeNoiseConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="photodiode-noise-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="photodiode-noise-concept-title">
     <h2 id="photodiode-noise-concept-title">{ko ? '잡음 밀도에서 분산까지' : 'From noise density to variance'}</h2>
     <p>{photodiodeNoiseGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{photodiodeNoiseGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`B_{\rm eq}=\tfrac{\pi}{2}f_c=\frac1{4RC}`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{photodiodeNoiseGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '잡음 성분 비교하기' : 'Compare noise contributions'}</a>
   </section>;

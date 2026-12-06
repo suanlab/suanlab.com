@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/components/language-provider';
+import { LearningMath } from './learning-math';
 import { modelDiscrepancyGuide } from '@/data/model-discrepancy-reader';
 import { calculateModelDiscrepancy } from '@/lib/learning-model-discrepancy';
 import { WavePlot, waveNumber } from './waves-plot';
@@ -51,10 +52,10 @@ export default function ModelDiscrepancyLab() {
 
 export function ModelDiscrepancyConcept({ language }: { language: 'ko' | 'en' }) {
   const ko = language === 'ko';
-  return <section className="ai-intuition" id="visual-intuition" aria-labelledby="model-discrepancy-concept-title">
+  return <section className="ai-intuition" id="reference-intuition" aria-labelledby="model-discrepancy-concept-title">
     <h2 id="model-discrepancy-concept-title">{ko ? '생략한 물리 효과와 추정값' : 'Omitted physics and fitted parameters'}</h2>
     <p>{modelDiscrepancyGuide.intuition[language]}</p>
-    <p className="ai-concept-equation">{modelDiscrepancyGuide.steps[0].formula}</p>
+    <div className="ai-concept-equation"><LearningMath tex={String.raw`\hat k=-\ln y(1)`} display label={ko ? '개념 수식' : 'Concept equation'} /></div>
     <p>{modelDiscrepancyGuide.steps[0].explanation[language]}</p>
     <a href="#experiment">{ko ? '교정점 밖에서 모형 비교하기' : 'Compare the models beyond calibration'}</a>
   </section>;
