@@ -1,6 +1,6 @@
 # Colab 강의와 AI를 위한 물리와 수학 제작 계획
 
-[교재 전체 시각화 점검과 영역별 기초 예제](physics-math-for-ai/visual-content-review.md) · [650개 단원별 한영 점검표](physics-math-for-ai/visual-content-audit.csv)
+[교재 전체 시각화 점검과 단원별 비교 실험](physics-math-for-ai/visual-content-review.md) · [650개 단원별 한영 점검표](physics-math-for-ai/visual-content-audit.csv)
 
 2026-11-21 학습 경험 개편: 650개 단원 나열을 7개 과정·51개 영역의 트리로 바꾸고, 검색·펼침 저장·현재 위치·학습 표시·이어 읽기를 연결했다. 내적·투영, 경사하강, Bayes 갱신, 양자 간섭 네 단원에 한영 쉬운 도입·단계별 조작 그림·LaTeX·풀이 예제 8개를 추가했다. [전체 개편 계획](physics-math-for-ai/pedagogy-redesign-plan.json), [650단원·1,300원고 현황](physics-math-for-ai/pedagogy-redesign-inventory.json), [검증 근거](physics-math-for-ai/pedagogy-tree-evidence.json)를 따른다. 관련 863검사·추가 12검사·린트·빌드·타입·출력과 화면 40조건·수식/그림 80상태·모션 4흐름·저장 실패 대안을 검증했다. 기존 원고는 보존했다. 이번 네 도입은 시범이며 전체 원고 재구성과 본문·기존 UI의 LaTeX 통일은 진행 중이다. 새 기준으로 전체 개편 완료를 확인한 단원은 아직 0개이며, 기존 연구 대조 45영역·447주제 및 양자 22/34 집계와 구별한다.
 

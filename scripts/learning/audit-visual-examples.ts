@@ -12,6 +12,7 @@ import { learningUnits, learningGuides } from '../../src/data/interactive-book';
 import { learningLocation } from '../../src/data/learning-paths';
 import { curriculumDomains } from '../../src/data/learning-curriculum';
 import { domainVisualExamples, domainExample } from '../../src/data/domain-visual-examples';
+import { workedCaseFor } from '../../src/data/learning-worked-cases';
 import { addTableFigures } from '../../src/lib/learning-table-figures';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkRehype);
@@ -72,13 +73,21 @@ async function audit() {
   }
   const output = 'docs/online-learning/physics-math-for-ai';
   const fields = ['sections','equations','tables','charts','images'] as const;
-  const header = ['unit','domain','concept_steps','guided_experiments','same_chart_value_text','ko_first_visual_or_equation','en_first_visual_or_equation', ...['ko','en'].flatMap(lang=>fields.map(f=>lang+'_'+f))];
-  const csv = rows.map(r=>[r.id,r.domain,r.steps,r.experiments,JSON.stringify(r.ko.chartValues) === JSON.stringify(r.en.chartValues),r.ko.firstVisualOrEquation,r.en.firstVisualOrEquation,...[r.ko,r.en].flatMap(lang=>fields.map(f=>lang[f]))].join(','));
+  const header = ['unit','domain','concept_steps','guided_experiments','same_chart_value_text','ko_first_visual_or_equation','en_first_visual_or_equation', ...['ko','en'].flatMap(lang=>fields.map(f=>lang+'_'+f)), 'reader_comparison', 'ko_reader_first_visual_or_equation', 'en_reader_first_visual_or_equation'];
+  const csv = rows.map(r => {
+    const worked = workedCaseFor(r.id);
+    assert(worked || (r.ko.charts && r.en.charts), 'Missing bilingual comparison: ' + r.id);
+    const sameValues = JSON.stringify(r.ko.chartValues) === JSON.stringify(r.en.chartValues);
+    return [r.id, r.domain, r.steps, r.experiments, sameValues, r.ko.firstVisualOrEquation, r.en.firstVisualOrEquation,
+      ...[r.ko, r.en].flatMap(lang => fields.map(f => lang[f])), worked ? 'worked_case' : 'table_rows',
+      ...[r.ko, r.en].map(lang => worked ? 'worked_case' : lang.firstVisualOrEquation)].join(',');
+  });
   await writeFile(output+'/visual-content-audit.csv',[header.join(','),...csv,''].join('\n'));
   const summarize = (list: typeof rows) => ({
     units:list.length, chartsBoth:list.filter(r=>r.en.charts && r.ko.charts).length,
     imagesBoth:list.filter(r=>r.en.images && r.ko.images).length,
-    noChartOrImage:list.filter(r=>!r.ko.charts && !r.en.charts && !r.ko.images && !r.en.images).length,
+    workedCases:list.filter(r=>workedCaseFor(r.id)).length,
+    manuscriptsWithoutChartOrImage:list.filter(r=>!r.ko.charts && !r.en.charts && !r.ko.images && !r.en.images).length,
     asymmetricCharts:list.filter(r=>r.ko.charts!==r.en.charts).length,
     koTables:list.reduce((n,r)=>n+r.ko.charts,0), enTables:list.reduce((n,r)=>n+r.en.charts,0),
   });

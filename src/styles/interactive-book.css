@@ -484,3 +484,45 @@
   .ai-domain-grid figure text { font-size: 17px; }
   .ai-domain-grid .ai-sample-past text { visibility: hidden; }
 }
+
+.ai-unit-manuscript .ai-worked-figure {
+  margin: 1.25rem 0 2rem;
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--background));
+}
+.ai-worked-figure figcaption { font-size: 1.05rem; font-weight: 600; line-height: 1.65; }
+.ai-worked-plot { display: block; width: 100%; max-height: 14rem; color: hsl(var(--foreground)); cursor: crosshair; }
+.ai-worked-plot text { fill: currentColor; font: 12px system-ui, sans-serif; }
+.ai-worked-axis, .ai-worked-stem { fill: none; stroke: hsl(var(--muted-foreground)); }
+.ai-worked-stem { stroke-dasharray: 3 3; }
+.ai-worked-dot { fill: hsl(var(--muted-foreground)); }
+.ai-worked-reference { fill: none; stroke: hsl(var(--foreground)); stroke-width: 2; }
+.ai-worked-selected { fill: var(--learning-blue); }
+.ai-worked-axes { font-size: .875rem; color: hsl(var(--muted-foreground)); margin-top: .8rem; }
+.ai-worked-x { text-align: right; margin: 0 0 .8rem; }
+.ai-worked-controls, .ai-worked-legend { display: flex; gap: .5rem .8rem; flex-wrap: wrap; align-items: center; margin-bottom: .8rem; }
+.ai-worked-controls button, .ai-compare-button {
+  border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: .35rem .65rem;
+  min-height: 2.75rem; background: hsl(var(--background)); color: hsl(var(--foreground));
+}
+.ai-worked-controls button[aria-pressed=true] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.ai-pair-delta { display: block; padding: .65rem; overflow-x: auto; background: hsl(var(--muted)); }
+.ai-worked-rule { margin-top: .65rem; }
+.ai-worked-rule summary { cursor: pointer; }
+.ai-pair-dialog { width: min(32rem, 94vw); }
+.ai-pair-dialog h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.1rem; overflow-wrap: anywhere; }
+.ai-pair-row label { display: grid; gap: .25rem; }
+.ai-pair-row select { color: inherit; background: hsl(var(--background)); padding: .5rem; width: 100%; border: 1px solid hsl(var(--border)); }
+.ai-pair-reading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin: .35rem 0 1rem; }
+.ai-pair-dialog > button { margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-worked-selected, .ai-worked-reference { transition: cx .25s ease-out, cy .25s ease-out; }
+  .ai-pair-reading .ai-chart-bar { transition: left .25s ease-out, width .25s ease-out; }
+}
+
+.ai-first-chart { margin-bottom: 1rem; }
+.ai-table-figure { scroll-margin-top: 7rem; }
+
+.ai-worked-plot:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { site } from '@/config/site';
 import { bookPath, learningUnits } from '@/data/interactive-book';
+import { workedCaseFor } from '@/data/learning-worked-cases';
 import { getLearningContent } from '@/lib/learning-content';
 import { InteractiveBookReader } from '@/components/learning/interactive-book';
 interface Props { params: { unit: string }; }
@@ -15,5 +16,5 @@ export function generateMetadata({ params }: Props): Metadata {
 export default async function LearningUnitPage({ params }: Props) {
   const unit = learningUnits.find(item => item.id === params.unit);
   if (!unit) notFound();
-  return <InteractiveBookReader key={unit.id} unit={unit} html={await getLearningContent(unit.id)} />;
+  return <InteractiveBookReader key={unit.id} unit={unit} workedCase={workedCaseFor(unit.id)} html={await getLearningContent(unit.id)} />;
 }

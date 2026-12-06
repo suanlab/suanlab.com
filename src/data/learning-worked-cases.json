@@ -1,0 +1,1598 @@
+{
+  "propositions-implications": {
+    "ko": {"story": "전제가 참인 규칙을 세 번 시험합니다. 결론이 거짓인 횟수가 늘면 규칙을 만족한 횟수는 줄어듭니다.", "input": "거짓 결론", "output": "성립 횟수"},
+    "en": {"story": "Test an implication three times with a true premise. Count how often it holds as more conclusions turn out false.", "input": "False conclusions", "output": "Passing trials"},
+    "tex": "y=3-x",
+    "points": [["0", "3"], ["1", "2"], ["2", "1"], ["3", "0"]]
+  },
+  "quantifiers-counterexamples": {
+    "ko": {"story": "전체 학생이 통과했다는 주장을 시험하세요. 탈락자가 한 명만 있어도 참값이 바뀝니다.", "input": "탈락자", "output": "참이면 1"},
+    "en": {"story": "Test the claim that every student passed. Even one failing student changes its truth value.", "input": "Failing students", "output": "Truth value"},
+    "tex": "y=\\mathbf1_{x=0}",
+    "points": [["0", "1"], ["1", "0"], ["2", "0"]]
+  },
+  "sets-functions": {
+    "ko": {"story": "서로 다른 정수에서 나머지를 읽습니다. 입력을 늘려도 두 나머지가 이미 나오면 상의 크기는 멈춥니다.", "input": "입력 원소 수", "output": "서로 다른 출력"},
+    "en": {"story": "Map consecutive integers starting at zero to their parity. Once both remainders appear the image stops growing.", "input": "Domain size", "output": "Distinct outputs"},
+    "tex": "y=\\min(x,2)",
+    "points": [["1", "1"], ["2", "2"], ["3", "2"], ["4", "2"]]
+  },
+  "relations-orders": {
+    "ko": {"story": "세 원소가 작은 순서대로 한 줄에 있습니다. 각 위치 이하에 있는 원소를 자신까지 세어 보세요.", "input": "위치", "output": "아래 집합 크기"},
+    "en": {"story": "Order three elements in a chain. Count the elements at or below each position, including itself.", "input": "Position", "output": "Down-set size"},
+    "tex": "y=x",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "proof-strategies": {
+    "ko": {"story": "연속한 두 정수의 곱을 2로 나눈 나머지를 비교하세요. 어느 쪽이 짝수인지는 달라도 나머지는 같습니다.", "input": "첫 정수", "output": "나머지"},
+    "en": {"story": "Compare the parity of products of consecutive integers. One factor is even in every pair.", "input": "First integer", "output": "Remainder"},
+    "tex": "y=x(x+1)\\bmod 2",
+    "points": [["1", "0"], ["2", "0"], ["3", "0"], ["4", "0"]]
+  },
+  "mathematical-induction": {
+    "ko": {"story": "삼각형으로 구슬을 쌓습니다. 새 줄의 구슬 수와 누적 개수를 비교하면 귀납 단계가 보입니다.", "input": "줄 수", "output": "구슬 수"},
+    "en": {"story": "Stack rows of beads into a triangle. The increase in the total equals the size of the new row.", "input": "Rows", "output": "Beads"},
+    "tex": "y=x(x+1)/2",
+    "points": [["1", "1"], ["2", "3"], ["3", "6"], ["4", "10"]]
+  },
+  "numbers-ratios-units": {
+    "ko": {"story": "같은 속도로 60초를 달립니다. 초당 이동 거리를 바꾸면 분당 얼마나 갈까요?", "input": "속력 (m/s)", "output": "거리 (m)"},
+    "en": {"story": "Travel at constant speed for sixty seconds. Compare distances for different speeds in metres per second.", "input": "Speed (m/s)", "output": "Distance (m)"},
+    "tex": "y=60x",
+    "points": [["1", "60"], ["2", "120"], ["3", "180"]]
+  },
+  "real-complex-numbers": {
+    "ko": {"story": "복소수에 켤레를 곱하면 허수 부분이 사라집니다. 허수 성분의 부호를 뒤집어 비교하세요.", "input": "허수 성분", "output": "곱"},
+    "en": {"story": "Multiply a complex number by its conjugate. Reverse the imaginary part and compare the real products.", "input": "Imaginary part", "output": "Product"},
+    "tex": "y=(2+ix)(2-ix)=4+x^2",
+    "points": [["-1", "5"], ["0", "4"], ["1", "5"], ["2", "8"]]
+  },
+  "equations-inequalities": {
+    "ko": {"story": "상자 세 개의 합이 예산 9 안에 드는지 봅니다. 남은 예산의 부호가 가능 여부를 알려줍니다.", "input": "상자 가격", "output": "남는 예산"},
+    "en": {"story": "Buy three boxes with a budget of nine. The sign of the remaining budget tells you whether a price is feasible.", "input": "Box price", "output": "Budget left"},
+    "tex": "y=9-3x",
+    "points": [["2", "3"], ["3", "0"], ["4", "-3"]]
+  },
+  "polynomial-rational-functions": {
+    "ko": {"story": "분모가 작아질 때 역수의 크기를 비교하세요. 0에 가까운 두 입력이 큰 출력 차이를 만듭니다.", "input": "분모", "output": "역수"},
+    "en": {"story": "Compare reciprocals as the denominator shrinks. Nearby positive inputs near zero can produce a large output difference.", "input": "Denominator", "output": "Reciprocal"},
+    "tex": "y=1/x",
+    "points": [["1/8", "8"], ["1/4", "4"], ["1/2", "2"], ["1", "1"]]
+  },
+  "exponentials-logarithms": {
+    "ko": {"story": "세포가 한 번 분열할 때마다 개수가 두 배가 됩니다. 개수에서 지난 분열 횟수를 거꾸로 읽으세요.", "input": "세포 수", "output": "분열 횟수"},
+    "en": {"story": "Each division doubles a population starting from one cell. Work backward from its size to the number of divisions.", "input": "Cell count", "output": "Doublings"},
+    "tex": "y=\\log_2 x",
+    "points": [["1", "0"], ["2", "1"], ["4", "2"], ["8", "3"]]
+  },
+  "trigonometry-coordinates": {
+    "ko": {"story": "단위원의 점을 반 바퀴씩 회전시키세요. 가로 좌표가 어느 쪽에 오는지 예측해 보세요.", "input": "반 바퀴 수", "output": "가로 좌표"},
+    "en": {"story": "Start at the rightmost point of a unit circle. Predict the horizontal coordinate after each half turn.", "input": "Half turns", "output": "Horizontal coordinate"},
+    "tex": "y=\\cos(\\pi x)",
+    "points": [["0", "1"], ["1", "-1"], ["2", "1"], ["3", "-1"]]
+  },
+  "composition-inverse-functions": {
+    "ko": {"story": "온도계가 원래 값의 두 배에 3을 더해 표시합니다. 표시값에서 원래 값을 복원하세요.", "input": "표시값", "output": "원래 값"},
+    "en": {"story": "A gauge doubles the true reading and adds three. Recover the true value from the displayed one.", "input": "Display", "output": "Original reading"},
+    "tex": "y=(x-3)/2",
+    "points": [["3", "0"], ["5", "1"], ["7", "2"]]
+  },
+  "sequences-series": {
+    "ko": {"story": "남은 길이의 절반씩 걸어갑니다. 한 걸음의 길이는 줄어도 누적 거리는 1에 가까워집니다.", "input": "걸음 수", "output": "누적 거리"},
+    "en": {"story": "Walk halfway across the remaining gap on each step. The total approaches one even as each step shrinks.", "input": "Steps", "output": "Total distance"},
+    "tex": "y=1-2^{-x}",
+    "points": [["1", "1/2"], ["2", "3/4"], ["3", "7/8"], ["4", "15/16"]]
+  },
+  "asymptotic-growth": {
+    "ko": {"story": "선형 비용에 고정 준비 비용 10을 더합니다. 입력 한 개당 평균 비용에서 준비 비용의 영향이 줄어듭니다.", "input": "입력 수", "output": "입력당 비용"},
+    "en": {"story": "Add a setup cost of ten to a linear workload. Increasing the batch size spreads the setup cost over more inputs.", "input": "Inputs", "output": "Cost per input"},
+    "tex": "y=(x+10)/x",
+    "points": [["1", "11"], ["2", "6"], ["5", "3"], ["10", "2"]]
+  },
+  "binomial-inclusion-exclusion": {
+    "ko": {"story": "각각 네 명인 두 동아리의 명단을 합칩니다. 양쪽에 속한 사람은 한 번만 세야 합니다.", "input": "겹치는 인원", "output": "합집합 크기"},
+    "en": {"story": "Merge two clubs of four people each. Members on both lists should count once.", "input": "Shared members", "output": "Union size"},
+    "tex": "y=4+4-x",
+    "points": [["0", "8"], ["1", "7"], ["2", "6"], ["4", "4"]]
+  },
+  "recurrences-generating-functions": {
+    "ko": {"story": "한 칸 또는 두 칸씩 계단을 오릅니다. 마지막 걸음이 어느 크기인지에 따라 두 이전 경우를 더합니다.", "input": "계단 수", "output": "경로 수"},
+    "en": {"story": "Climb stairs one or two at a time. Splitting by the final step adds the counts for the two preceding heights.", "input": "Stairs", "output": "Paths"},
+    "tex": "a_0=a_1=1,\\quad a_n=a_{n-1}+a_{n-2}",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "5"]]
+  },
+  "graphs-trees-dags": {
+    "ko": {"story": "나무에 새 꼭짓점을 하나씩 붙입니다. 순환 없이 연결하려면 꼭짓점을 더할 때 간선은 몇 개 필요할까요?", "input": "꼭짓점", "output": "간선"},
+    "en": {"story": "Grow a connected tree one vertex at a time. How many edges does each new vertex add without making a cycle?", "input": "Vertices", "output": "Edges"},
+    "tex": "y=x-1",
+    "points": [["1", "0"], ["2", "1"], ["3", "2"], ["4", "3"]]
+  },
+  "paths-cycles-connectivity": {
+    "ko": {"story": "일렬로 연결된 네 정점에서 간선을 하나씩 끊습니다. 우회 경로가 없어 연결 성분이 매번 하나 늘어납니다.", "input": "끊은 간선", "output": "연결 성분"},
+    "en": {"story": "Cut edges from a path of four vertices. With no route around a cut, each cut adds a connected component.", "input": "Cut edges", "output": "Components"},
+    "tex": "y=1+x",
+    "points": [["0", "1"], ["1", "2"], ["2", "3"], ["3", "4"]]
+  },
+  "boolean-algebra": {
+    "ko": {"story": "두 스위치 중 정확히 하나만 켜졌을 때 불이 들어옵니다. 켜진 개수와 출력의 관계를 보세요.", "input": "켜진 수", "output": "출력"},
+    "en": {"story": "An XOR lamp lights when exactly one of two switches is on. Compare the output as the number of active switches changes.", "input": "Active switches", "output": "Output"},
+    "tex": "y=x\\bmod 2",
+    "points": [["0", "0"], ["1", "1"], ["2", "0"]]
+  },
+  "automata-formal-languages": {
+    "ko": {"story": "문자 1을 볼 때마다 두 상태 사이를 오가는 기계를 따라가세요. 마지막 상태가 홀수 개의 1을 기억합니다.", "input": "읽은 1의 수", "output": "상태 번호"},
+    "en": {"story": "Toggle between states zero and one on each input one. The final state records whether the count of ones is odd.", "input": "Ones read", "output": "State number"},
+    "tex": "y=x\\bmod 2",
+    "points": [["0", "0"], ["1", "1"], ["2", "0"], ["3", "1"]]
+  },
+  "posets-lattices": {
+    "ko": {"story": "세 원소 집합에서 일부 원소를 필수로 정합니다. 그 원소를 모두 포함하는 부분집합은 몇 개일까요?", "input": "필수 원소", "output": "가능한 상위 집합"},
+    "en": {"story": "Require certain elements of a three-element set. Count supersets by freely choosing the remaining elements.", "input": "Required elements", "output": "Supersets"},
+    "tex": "y=2^{3-x}",
+    "points": [["0", "8"], ["1", "4"], ["2", "2"], ["3", "1"]]
+  },
+  "finite-state-transitions": {
+    "ko": {"story": "매 단계 절반이 대기 상태에서 완료 상태로 갑니다. 완료 상태는 떠나지 않을 때 대기 확률을 따라가세요.", "input": "단계", "output": "대기 확률"},
+    "en": {"story": "Half the waiting mass moves to a permanent done state each step. Start with everyone waiting and track what remains.", "input": "Step", "output": "Waiting probability"},
+    "tex": "y=2^{-x}",
+    "points": [["0", "1"], ["1", "1/2"], ["2", "1/4"], ["3", "1/8"]]
+  },
+  "inner-products": {
+    "ko": {"story": "가로축 방향 센서가 화살표를 읽습니다. 세로 성분을 2에 고정하고 가로 성분만 바꾸세요.", "input": "가로 성분", "output": "내적"},
+    "en": {"story": "A horizontal sensor reads an arrow. Hold its vertical component at two and change its horizontal component.", "input": "Horizontal component", "output": "Dot product"},
+    "tex": "y=(x,2)\\cdot(1,0)=x",
+    "points": [["-1", "-1"], ["0", "0"], ["1", "1"], ["2", "2"]]
+  },
+  "eigenvalues": {
+    "ko": {"story": "같은 고유방향에 변환을 반복합니다. 고유값이 2이면 처음 길이 1이 어떻게 바뀔까요?", "input": "적용 횟수", "output": "길이"},
+    "en": {"story": "Repeat a map on an eigenvector of length one. An eigenvalue of two doubles its length on every application.", "input": "Applications", "output": "Length"},
+    "tex": "y=2^x",
+    "points": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"]]
+  },
+  "chain-rule": {
+    "ko": {"story": "입력을 두 배로 한 뒤 제곱합니다. 두 단계의 국소 기울기를 곱해 전체 민감도를 구하세요.", "input": "입력", "output": "전체 기울기"},
+    "en": {"story": "Double an input and then square it. Multiply the two local slopes to get the sensitivity of the composition.", "input": "Input", "output": "Composite slope"},
+    "tex": "y=2(2x)\\cdot 2=8x",
+    "points": [["0", "0"], ["1", "8"], ["2", "16"]]
+  },
+  "vector-spaces-rank": {
+    "ko": {"story": "첫 열은 가로 방향이고 두 번째 열은 세로 성분을 가집니다. 세로 성분이 0이면 한 방향이 사라집니다.", "input": "세로 성분", "output": "랭크"},
+    "en": {"story": "Fix the first column along the horizontal axis. The second column supplies a new direction only when its vertical component is nonzero.", "input": "Vertical component", "output": "Rank"},
+    "tex": "y=\\operatorname{rank}\\begin{pmatrix}1&1\\\\0&x\\end{pmatrix}",
+    "points": [["-1", "2"], ["0", "1"], ["1", "2"]]
+  },
+  "determinants-traces": {
+    "ko": {"story": "직사각형을 가로로 두 배, 세로로 서로 다른 배율만큼 늘립니다. 음의 배율은 방향도 뒤집습니다.", "input": "세로 배율", "output": "부호 있는 넓이 배율"},
+    "en": {"story": "Double the width of a rectangle and vary the vertical scale. Negative scaling reverses orientation as well.", "input": "Vertical scale", "output": "Signed area factor"},
+    "tex": "y=\\det\\operatorname{diag}(2,x)=2x",
+    "points": [["-1", "-2"], ["0", "0"], ["1", "2"], ["2", "4"]]
+  },
+  "positive-semidefinite-matrices": {
+    "ko": {"story": "대각 성분이 1과 0인 행렬에서 두 번째 좌표를 1에 둡니다. 0이 아닌 벡터도 에너지가 0일 수 있습니다.", "input": "첫 좌표", "output": "이차형식"},
+    "en": {"story": "For a diagonal matrix with entries one and zero, fix the second coordinate at one. A nonzero vector can still have zero energy.", "input": "First coordinate", "output": "Quadratic form"},
+    "tex": "y=(x,1)\\operatorname{diag}(1,0)(x,1)^T=x^2",
+    "points": [["-2", "4"], ["-1", "1"], ["0", "0"], ["1", "1"]]
+  },
+  "quadratic-forms-orders": {
+    "ko": {"story": "대각 성분이 1과 3인 행렬을 스칼라 상한으로 덮습니다. 차 행렬의 최소 고유값이 음수이면 상한이 너무 작습니다.", "input": "상한 후보", "output": "최소 여유"},
+    "en": {"story": "Bound a matrix with diagonal entries one and three by a scalar times the identity. A negative minimum slack eigenvalue means the bound fails.", "input": "Proposed bound", "output": "Minimum slack"},
+    "tex": "y=\\lambda_{\\min}(xI-\\operatorname{diag}(1,3))=x-3",
+    "points": [["2", "-1"], ["3", "0"], ["4", "1"]]
+  },
+  "kronecker-products": {
+    "ko": {"story": "2차원 항등행렬과 크기가 다른 항등행렬을 크로네커 곱합니다. 좌표는 두 지표의 쌍으로 세어집니다.", "input": "두 번째 차원", "output": "출력 차원"},
+    "en": {"story": "Take the Kronecker product of a two-dimensional identity with another identity. Count coordinates as pairs of indices.", "input": "Second dimension", "output": "Output dimension"},
+    "tex": "I_2\\otimes I_x=I_{2x}",
+    "points": [["1", "2"], ["2", "4"], ["3", "6"]]
+  },
+  "limits-continuity-completeness": {
+    "ko": {"story": "구멍이 있는 분수식을 1 근처에서 읽습니다. 그 점에서는 정의되지 않아도 주변 값은 2에 가까워집니다.", "input": "입력", "output": "함숫값"},
+    "en": {"story": "Sample a rational expression near its hole at one. Nearby values approach two even though the expression is undefined at one.", "input": "Input", "output": "Function value"},
+    "tex": "y=(x^2-1)/(x-1)=x+1,\\quad x\\ne1",
+    "points": [["0.9", "1.9"], ["0.99", "1.99"], ["1.01", "2.01"], ["1.1", "2.1"]]
+  },
+  "differentiability-mean-value": {
+    "ko": {"story": "절댓값 함수의 원점에서 왼쪽과 오른쪽 차분을 비교하세요. 두 기울기가 만나지 않습니다.", "input": "변위", "output": "차분 기울기"},
+    "en": {"story": "Compare left and right difference quotients for absolute value at zero. The slopes stay apart.", "input": "Displacement", "output": "Secant slope"},
+    "tex": "y=\\lvert x\\rvert/x",
+    "points": [["-1", "-1"], ["-0.1", "-1"], ["0.1", "1"], ["1", "1"]]
+  },
+  "integration-fundamental-theorem": {
+    "ko": {"story": "속력이 시간에 따라 두 배 기울기로 늘어납니다. 속도 그래프 아래 삼각형의 넓이가 이동 거리입니다.", "input": "시간", "output": "거리"},
+    "en": {"story": "Speed rises linearly from zero with slope two. The triangle under the speed curve gives distance travelled.", "input": "Time", "output": "Distance"},
+    "tex": "y=\\int_0^x 2t\\,dt=x^2",
+    "points": [["0", "0"], ["1", "1"], ["2", "4"], ["3", "9"]]
+  },
+  "taylor-remainders": {
+    "ko": {"story": "선형 근사에서 제곱항을 버립니다. 기준점에서 거리가 두 배면 버린 항은 네 배입니다.", "input": "변위", "output": "근사 오차"},
+    "en": {"story": "Drop the quadratic term in a linear approximation. Doubling the displacement quadruples the discarded term.", "input": "Displacement", "output": "Approximation error"},
+    "tex": "y=(1+x)^2-(1+2x)=x^2",
+    "points": [["0", "0"], ["0.25", "1/16"], ["0.5", "1/4"], ["1", "1"]]
+  },
+  "series-convergence-tests": {
+    "ko": {"story": "절반씩 작아지는 급수의 처음 몇 항만 더합니다. 빠뜨린 꼬리의 크기를 확인하세요.", "input": "더한 항 수", "output": "남은 합"},
+    "en": {"story": "Sum the first terms of a series starting at one half and halving each time. Compare the omitted tails.", "input": "Terms included", "output": "Tail sum"},
+    "tex": "y=1-\\sum_{k=1}^{x}2^{-k}=2^{-x}",
+    "points": [["1", "1/2"], ["2", "1/4"], ["3", "1/8"], ["4", "1/16"]]
+  },
+  "pointwise-uniform-convergence": {
+    "ko": {"story": "닫힌 단위구간에서 입력의 거듭제곱을 봅니다. 입력 0.5를 고정한 오차는 줄지만 1 바로 왼쪽에서는 여전히 1에 가까울 수 있습니다.", "input": "지수", "output": "입력 0.5의 오차"},
+    "en": {"story": "Raise inputs in the closed unit interval to successive powers. Error shrinks at one half, yet just below one it can stay close to one.", "input": "Exponent", "output": "Error at one half"},
+    "tex": "y=(1/2)^x",
+    "points": [["1", "1/2"], ["2", "1/4"], ["3", "1/8"], ["4", "1/16"]]
+  },
+  "compactness-extreme-values": {
+    "ko": {"story": "닫힌 구간에서 증가 함수가 끝점에 도달하는 경우를 봅니다. 구간의 끝을 옮기면 최댓값도 함께 움직입니다.", "input": "오른쪽 끝", "output": "최댓값"},
+    "en": {"story": "Maximize the identity on a closed interval starting at zero. Moving the included right endpoint moves the attained maximum.", "input": "Right endpoint", "output": "Maximum"},
+    "tex": "y=\\max_{0\\le t\\le x}t=x",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "convexity-first-order": {
+    "ko": {"story": "제곱 함수의 1에서 그은 접선과 실제 함수 사이를 비교합니다. 볼록 함수는 접선 아래로 내려가지 않습니다.", "input": "입력", "output": "접선 위 높이"},
+    "en": {"story": "Compare the square function with its tangent at one. Convexity keeps the function on or above that line.", "input": "Input", "output": "Height above tangent"},
+    "tex": "y=x^2-(2x-1)",
+    "points": [["0", "1"], ["1", "0"], ["2", "1"], ["3", "4"]]
+  },
+  "implicit-inverse-functions": {
+    "ko": {"story": "제곱을 되돌리는 양의 제곱근을 봅니다. 출력값이 커질수록 같은 입력 변화에 덜 민감해집니다.", "input": "제곱값", "output": "역함수 기울기"},
+    "en": {"story": "Invert the square on the positive branch. Larger roots respond less to the same small change in the squared input.", "input": "Squared input", "output": "Inverse slope"},
+    "tex": "y=1/(2\\sqrt{x})",
+    "points": [["1", "1/2"], ["4", "1/4"], ["9", "1/6"]]
+  },
+  "vector-fields-divergence-curl": {
+    "ko": {"story": "평면에서 물이 두 축 방향으로 같은 비율로 퍼집니다. 각 축의 증가율을 합하면 국소 발산입니다.", "input": "축별 증가율", "output": "발산"},
+    "en": {"story": "A planar flow spreads along both axes at the same rate. Adding the two directional rates gives local divergence.", "input": "Rate per axis", "output": "Divergence"},
+    "tex": "F=(xu,xv),\\quad y=\\nabla\\cdot F=2x",
+    "points": [["-1", "-2"], ["0", "0"], ["1", "2"], ["2", "4"]]
+  },
+  "line-surface-volume-integrals": {
+    "ko": {"story": "높이 1에서 폭 1인 직사각형을 옆으로 늘립니다. 상수 함수를 면적분할 때 넓이가 곧 적분값입니다.", "input": "가로 길이", "output": "면적분"},
+    "en": {"story": "Stretch a unit-height rectangle horizontally. Integrating one over the surface measures its area.", "input": "Width", "output": "Surface integral"},
+    "tex": "y=\\int_0^x\\int_0^1 1\\,dv\\,du=x",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "gauss-stokes-theorems": {
+    "ko": {"story": "한 변의 길이가 1인 정육면체에서 발산이 일정합니다. 내부의 총 원천과 경계를 나가는 순흐름이 같습니다.", "input": "일정한 발산", "output": "순유출"},
+    "en": {"story": "Use a unit cube with constant divergence. Total source inside equals net outward boundary flux.", "input": "Constant divergence", "output": "Net outward flux"},
+    "tex": "y=\\int_V x\\,dV=x",
+    "points": [["-1", "-1"], ["0", "0"], ["1", "1"], ["2", "2"]]
+  },
+  "complex-polar-maps": {
+    "ko": {"story": "단위원의 점을 90도씩 돌립니다. 허수축 위로 올라갔다 내려오는 성분을 읽으세요.", "input": "회전 횟수", "output": "허수 성분"},
+    "en": {"story": "Turn a unit phasor by quarter turns. Read its height on the imaginary axis.", "input": "Quarter turns", "output": "Imaginary part"},
+    "tex": "y=\\Im(i^x)",
+    "points": [["0", "0"], ["1", "1"], ["2", "0"], ["3", "-1"]]
+  },
+  "complex-contour-integrals": {
+    "ko": {"story": "원점을 감싸는 원을 반시계 방향으로 여러 번 돕니다. 정규화한 적분은 감은 횟수를 셉니다.", "input": "회전 수", "output": "정규화 적분"},
+    "en": {"story": "Traverse a circle around zero counterclockwise. The normalized contour integral counts the turns.", "input": "Turns", "output": "Normalized integral"},
+    "tex": "y=\\frac{1}{2\\pi i}\\oint\\frac{dz}{z}=x",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "analytic-functions-singularities": {
+    "ko": {"story": "단순극에 양의 실수축을 따라 다가가세요. 거리를 절반으로 줄이면 함수 크기가 두 배가 됩니다.", "input": "극까지 거리", "output": "함수 크기"},
+    "en": {"story": "Approach a simple pole on the positive real axis. Halving the distance doubles the magnitude.", "input": "Distance to pole", "output": "Magnitude"},
+    "tex": "y=\\lvert1/x\\rvert",
+    "points": [["1/4", "4"], ["1/2", "2"], ["1", "1"]]
+  },
+  "analytic-continuation-branches": {
+    "ko": {"story": "1에서 시작한 제곱근을 원점 주위로 연속해서 이어갑니다. 한 바퀴 후의 부호를 비교하세요.", "input": "감은 횟수", "output": "돌아온 값"},
+    "en": {"story": "Continue the square root starting at one around the origin. Compare the sign after each complete turn.", "input": "Windings", "output": "Continued value"},
+    "tex": "y=e^{i\\pi x}=(-1)^x",
+    "points": [["0", "1"], ["1", "-1"], ["2", "1"], ["3", "-1"]]
+  },
+  "complex-linear-algebra": {
+    "ko": {"story": "복소 벡터의 길이를 구할 때 켤레를 취합니다. 허수 성분도 길이의 제곱에 양수로 기여합니다.", "input": "허수 계수", "output": "길이 제곱"},
+    "en": {"story": "Use conjugation to measure a complex vector. An imaginary component contributes positively to squared length.", "input": "Imaginary coefficient", "output": "Squared norm"},
+    "tex": "v=(1,ix),\\quad y=v^*v=1+x^2",
+    "points": [["0", "1"], ["1", "2"], ["2", "5"]]
+  },
+  "wirtinger-gradients": {
+    "ko": {"story": "복소 손실의 켤레 변수 미분을 실수축에서 관찰하세요. 제곱 크기 손실은 그 위치 자체를 돌려줍니다.", "input": "실수 위치", "output": "켤레 변수 미분"},
+    "en": {"story": "Read the conjugate-variable derivative of squared magnitude on the real axis. It returns the position itself.", "input": "Real position", "output": "Conjugate derivative"},
+    "tex": "L=z\\bar z,\\quad \\partial_{\\bar z}L=z=x",
+    "points": [["-1", "-1"], ["0", "0"], ["1", "1"]]
+  },
+  "complex-signals-phase": {
+    "ko": {"story": "같은 크기의 두 파동을 합합니다. 위상을 반 바퀴 바꾸면 보강이 상쇄로 바뀝니다.", "input": "상대 위상 (반 바퀴)", "output": "합성 세기"},
+    "en": {"story": "Add two unit phasors. Half a turn changes reinforcement into cancellation.", "input": "Phase (half turns)", "output": "Combined intensity"},
+    "tex": "y=\\lvert1+e^{i\\pi x}\\rvert^2",
+    "points": [["0", "4"], ["0.5", "2"], ["1", "0"], ["1.5", "2"]]
+  },
+  "tensor-order-shapes": {
+    "ko": {"story": "세로 2칸, 가로 3칸인 배열에 채널 축을 더합니다. 채널마다 여섯 칸이 생깁니다.", "input": "채널 수", "output": "원소 수"},
+    "en": {"story": "Give a two-by-three array a channel axis. Each channel adds six entries.", "input": "Channels", "output": "Entries"},
+    "tex": "y=2\\cdot3\\cdot x",
+    "points": [["1", "6"], ["2", "12"], ["3", "18"]]
+  },
+  "tensor-indices-contractions": {
+    "ko": {"story": "두 좌표에서 같은 지표끼리 곱하고 더합니다. 두 번째 가중치만 바꿔 합이 어떻게 변하는지 보세요.", "input": "둘째 가중치", "output": "수축 결과"},
+    "en": {"story": "Multiply corresponding coordinates and sum. Change the second weight to see which part of the contraction moves.", "input": "Second weight", "output": "Contraction"},
+    "tex": "y=(2,3)\\cdot(1,x)=2+3x",
+    "points": [["0", "2"], ["1", "5"], ["2", "8"]]
+  },
+  "multilinear-maps": {
+    "ko": {"story": "곱셈은 한 인수를 고정하면 선형입니다. 두 인수를 함께 키우면 결과는 제곱으로 커집니다.", "input": "공통 배율", "output": "곱"},
+    "en": {"story": "Multiplication is linear in either input with the other fixed. Scale both together and watch the quadratic growth.", "input": "Common scale", "output": "Product"},
+    "tex": "y=(2x)(3x)=6x^2",
+    "points": [["0", "0"], ["1", "6"], ["2", "24"]]
+  },
+  "broadcasting-semantics": {
+    "ko": {"story": "두 행에 같은 편향값을 더합니다. 브로드캐스팅한 편향이 전체 합에는 두 번 들어갑니다.", "input": "편향", "output": "행 합"},
+    "en": {"story": "Add the same bias to two rows. The broadcast bias enters their total twice.", "input": "Bias", "output": "Row total"},
+    "tex": "y=(1+x)+(3+x)",
+    "points": [["0", "4"], ["1", "6"], ["2", "8"]]
+  },
+  "tensor-cp-tucker": {
+    "ko": {"story": "세 축의 길이가 같은 랭크 1 텐서를 세 벡터로 저장합니다. 축 길이를 늘려 필요한 계수 수를 확인하세요.", "input": "축 길이", "output": "저장 계수"},
+    "en": {"story": "Store a rank-one cubic tensor as three vectors, absorbing the scale into one vector. Count the stored coefficients.", "input": "Axis length", "output": "Stored coefficients"},
+    "tex": "y=3x",
+    "points": [["2", "6"], ["3", "9"], ["4", "12"]]
+  },
+  "tensor-networks-contraction": {
+    "ko": {"story": "두 행렬 사이에서 공유하는 지표만 합합니다. 출력 원소 하나에 필요한 곱의 수는 공유 축 길이와 같습니다.", "input": "공유 축 길이", "output": "원소당 곱"},
+    "en": {"story": "Contract the shared index between two matrices. One output entry needs one product per shared-index value.", "input": "Bond dimension", "output": "Products per entry"},
+    "tex": "C_{ij}=\\sum_{k=1}^x A_{ik}B_{kj},\\quad y=x",
+    "points": [["2", "2"], ["3", "3"], ["4", "4"]]
+  },
+  "tensor-storage-cost": {
+    "ko": {"story": "세 축의 길이를 함께 키우면 조밀 텐서의 저장량이 빠르게 커집니다. 한 변을 두 배로 바꿔 보세요.", "input": "축 길이", "output": "저장 원소"},
+    "en": {"story": "Increase all three axis lengths of a dense tensor together. Compare storage when an edge doubles.", "input": "Axis length", "output": "Stored entries"},
+    "tex": "y=x^3",
+    "points": [["1", "1"], ["2", "8"], ["4", "64"]]
+  },
+  "groups-rings-fields": {
+    "ko": {"story": "5로 나눈 나머지에서 3을 더합니다. 수가 경계를 넘으면 다시 처음으로 돌아옵니다.", "input": "입력 잔여류", "output": "출력 잔여류"},
+    "en": {"story": "Add three in arithmetic modulo five. Crossing the boundary wraps the result around.", "input": "Input residue", "output": "Output residue"},
+    "tex": "y=(x+3)\\bmod 5",
+    "points": [["0", "3"], ["1", "4"], ["2", "0"], ["3", "1"]]
+  },
+  "homomorphisms-isomorphisms": {
+    "ko": {"story": "정수를 짝수와 홀수로 보내는 사상을 봅니다. 짝수를 더해도 상이 달라지지 않습니다.", "input": "정수", "output": "상"},
+    "en": {"story": "Map integers to parity. Inputs differing by an even number have the same image.", "input": "Integer", "output": "Image"},
+    "tex": "y=x\\bmod 2",
+    "points": [["1", "1"], ["2", "0"], ["3", "1"], ["4", "0"]]
+  },
+  "subgroups-quotients": {
+    "ko": {"story": "6으로 나눈 덧셈에서 2를 계속 더합니다. 생성된 부분군에는 세 원소만 나타납니다.", "input": "덧셈 횟수", "output": "잔여류"},
+    "en": {"story": "Repeatedly add two modulo six. Only three residues occur in the generated subgroup.", "input": "Additions", "output": "Residue"},
+    "tex": "y=2x\\bmod 6",
+    "points": [["0", "0"], ["1", "2"], ["2", "4"], ["3", "0"]]
+  },
+  "polynomials-finite-fields": {
+    "ko": {"story": "5원소 체에서 제곱해 보세요. 서로 다른 입력이 같은 제곱으로 갈 수 있습니다.", "input": "잔여류", "output": "제곱 잔여류"},
+    "en": {"story": "Square elements in the field of five residues. Distinct inputs can share a square.", "input": "Residue", "output": "Squared residue"},
+    "tex": "y=x^2\\bmod 5",
+    "points": [["1", "1"], ["2", "4"], ["3", "4"], ["4", "1"]]
+  },
+  "modules-linear-actions": {
+    "ko": {"story": "4로 나눈 덧셈에서 원소 2를 정수배합니다. 0이 아닌 스칼라도 이 원소를 0으로 보냅니다.", "input": "정수 스칼라", "output": "결과 잔여류"},
+    "en": {"story": "Multiply the residue two modulo four by integers. A nonzero scalar can annihilate this element.", "input": "Integer scalar", "output": "Result residue"},
+    "tex": "y=2x\\bmod4",
+    "points": [["0", "0"], ["1", "2"], ["2", "0"], ["3", "2"]]
+  },
+  "algebraic-symmetries": {
+    "ko": {"story": "좌우 반사에서 좌표의 제곱은 그대로입니다. 서로 반대인 입력을 기준으로 고정해 비교하세요.", "input": "좌표", "output": "불변 특성"},
+    "en": {"story": "Reflect a coordinate across zero. Compare opposite inputs to see that the squared feature is invariant.", "input": "Coordinate", "output": "Invariant feature"},
+    "tex": "y=x^2",
+    "points": [["-2", "4"], ["-1", "1"], ["1", "1"], ["2", "4"]]
+  },
+  "polynomial-systems": {
+    "ko": {"story": "두 근을 가진 다항식에 후보값을 대입합니다. 잔차가 0인 후보가 해입니다.", "input": "후보", "output": "잔차"},
+    "en": {"story": "Substitute candidates into a polynomial with two roots. Zero residual identifies a solution.", "input": "Candidate", "output": "Residual"},
+    "tex": "y=(x-1)(x-3)",
+    "points": [["0", "3"], ["1", "0"], ["2", "-1"], ["3", "0"]]
+  },
+  "probability-spaces-events": {
+    "ko": {"story": "공정한 주사위에서 눈이 기준값 이하인 사건을 만듭니다. 포함되는 면 하나마다 같은 확률이 추가됩니다.", "input": "기준 눈", "output": "사건 확률"},
+    "en": {"story": "Roll a fair die and ask if the face is at most a threshold. Each included face adds equal probability.", "input": "Threshold", "output": "Event probability"},
+    "tex": "y=x/6",
+    "points": [["1", "1/6"], ["2", "1/3"], ["3", "1/2"], ["6", "1"]]
+  },
+  "conditional-probability-independence": {
+    "ko": {"story": "짝수 눈이 나왔음을 안 뒤 주사위의 가능한 눈은 세 개입니다. 기준값 이하인 짝수만 다시 세세요.", "input": "기준 눈", "output": "조건부 확률"},
+    "en": {"story": "Condition a fair die on an even result. Count only the even faces below or at the threshold among the three possibilities.", "input": "Threshold", "output": "Conditional probability"},
+    "tex": "y=\\lfloor x/2\\rfloor/3",
+    "points": [["1", "0"], ["2", "1/3"], ["4", "2/3"], ["6", "1"]]
+  },
+  "probability-distributions": {
+    "ko": {"story": "공정한 동전 두 개의 앞면 수는 가운데 값이 더 흔합니다. 그 값을 만드는 순서가 둘이기 때문입니다.", "input": "앞면 수", "output": "확률 질량"},
+    "en": {"story": "Count heads in two independent fair tosses. One head is most likely because two ordered outcomes produce it.", "input": "Heads", "output": "Probability mass"},
+    "tex": "y=\\binom2x/4",
+    "points": [["0", "1/4"], ["1", "1/2"], ["2", "1/4"]]
+  },
+  "mass-density-cdf": {
+    "ko": {"story": "0부터 2까지 균일한 위치에서 왼쪽 누적 확률을 읽습니다. 일정한 밀도가 구간 길이만큼 쌓입니다.", "input": "위치", "output": "누적 확률"},
+    "en": {"story": "For a uniform position from zero to two, read the probability accumulated from the left. Constant density accumulates with interval length.", "input": "Position", "output": "Cumulative probability"},
+    "tex": "y=x/2,\\quad 0\\le x\\le2",
+    "points": [["0", "0"], ["0.5", "1/4"], ["1", "1/2"], ["2", "1"]]
+  },
+  "expectation-variance": {
+    "ko": {"story": "공정한 부호에 크기를 곱해 평균 0인 신호를 만듭니다. 크기가 두 배가 되면 분산은 네 배가 됩니다.", "input": "크기", "output": "분산"},
+    "en": {"story": "Give a signal a fair random sign and a fixed magnitude. Doubling its magnitude quadruples the variance around zero.", "input": "Magnitude", "output": "Variance"},
+    "tex": "Y\\in\\{-x,x\\},\\quad y=\\operatorname{Var}(Y)=x^2",
+    "points": [["1", "1"], ["2", "4"], ["3", "9"]]
+  },
+  "joint-marginal-conditional": {
+    "ko": {"story": "두 번의 공정한 동전 던지기에서 첫 동전이 앞면인 경우만 봅니다. 남는 두 행에서 앞면 합계를 읽으세요.", "input": "앞면 합계", "output": "조건부 질량"},
+    "en": {"story": "Keep only outcomes with heads on the first of two fair tosses. Read the total number of heads in the remaining two rows.", "input": "Total heads", "output": "Conditional mass"},
+    "tex": "y=P(H=x\\mid H_1=1)",
+    "points": [["0", "0"], ["1", "1/2"], ["2", "1/2"]]
+  },
+  "reparameterization-gradients": {
+    "ko": {"story": "잡음 표본을 2로 고정한 채 스케일을 바꿉니다. 같은 잡음을 써야 매개변수에 따른 움직임이 보입니다.", "input": "스케일", "output": "표본"},
+    "en": {"story": "Hold a noise draw at two and change the scale. Reusing the draw isolates the parameter response.", "input": "Scale", "output": "Sample"},
+    "tex": "y=1+2x",
+    "points": [["0", "1"], ["0.5", "2"], ["1", "3"], ["2", "5"]]
+  },
+  "sigma-algebras-measures": {
+    "ko": {"story": "네 개의 상자를 균일하게 고릅니다. 서로 겹치지 않는 한 칸 사건을 합치면 측도는 더해집니다.", "input": "포함한 상자", "output": "측도"},
+    "en": {"story": "Choose uniformly among four boxes. The measures of disjoint single-box events add.", "input": "Included boxes", "output": "Measure"},
+    "tex": "y=x/4",
+    "points": [["0", "0"], ["1", "1/4"], ["2", "1/2"], ["4", "1"]]
+  },
+  "lebesgue-simple-functions": {
+    "ko": {"story": "절반 길이 구간에서만 높이가 있는 계단 함수를 적분합니다. 직사각형 넓이가 적분값입니다.", "input": "높이", "output": "적분"},
+    "en": {"story": "Integrate a step function supported on an interval of length one half. Its integral is the area of a rectangle.", "input": "Height", "output": "Integral"},
+    "tex": "y=x/2",
+    "points": [["0", "0"], ["1", "1/2"], ["2", "1"], ["3", "3/2"]]
+  },
+  "almost-sure-null-sets": {
+    "ko": {"story": "단위구간의 한 점에서만 함수값을 바꿉니다. 균일 분포에서는 그 점의 확률이 0이어서 평균이 유지됩니다.", "input": "한 점의 값", "output": "평균"},
+    "en": {"story": "Change a function at just one point of the unit interval. Under a uniform law that point has zero probability, so the mean stays fixed.", "input": "Value at one point", "output": "Mean"},
+    "tex": "f(t)=x\\mathbf1_{t=1/2},\\quad y=\\int_0^1f(t)\\,dt",
+    "points": [["0", "0"], ["1", "0"], ["10", "0"]]
+  },
+  "fubini-tonelli-series": {
+    "ko": {"story": "모든 항이 1인 직사각형 배열을 행부터 더해 보세요. 유한합에서는 열부터 더해도 전체가 같습니다.", "input": "행 수", "output": "합계"},
+    "en": {"story": "Sum a rectangular array of ones row first. Summing column first gives the same finite total.", "input": "Rows", "output": "Total"},
+    "tex": "y=\\sum_{i=1}^x\\sum_{j=1}^3 1=3x",
+    "points": [["1", "3"], ["2", "6"], ["3", "9"]]
+  },
+  "probability-measures-expectations": {
+    "ko": {"story": "확률이 서로 다른 두 결과 중 하나만 보상을 줍니다. 보상의 크기와 평균을 구별하세요.", "input": "성공 확률", "output": "보상 평균"},
+    "en": {"story": "Only one of two outcomes pays a reward. Distinguish the payoff from its probability-weighted mean.", "input": "Success probability", "output": "Expected reward"},
+    "tex": "y=4x",
+    "points": [["1/4", "1"], ["1/2", "2"], ["3/4", "3"]]
+  },
+  "interchanging-probability-integrals": {
+    "ko": {"story": "균일한 단위구간에서 위치가 문턱을 넘을 확률을 읽습니다. 이 꼬리확률 아래 넓이는 평균 위치입니다.", "input": "문턱", "output": "꼬리확률"},
+    "en": {"story": "For a uniform unit-interval draw, read the chance of exceeding a threshold. Area under this survival curve gives mean position.", "input": "Threshold", "output": "Tail probability"},
+    "tex": "y=P(U>x)=1-x",
+    "points": [["0", "1"], ["1/4", "3/4"], ["1/2", "1/2"], ["1", "0"]]
+  },
+  "samples-parameters-estimators": {
+    "ko": {"story": "두 측정값 중 하나를 4에 고정합니다. 다른 하나가 2만큼 움직일 때 표본평균의 이동량을 보세요.", "input": "둘째 측정", "output": "표본평균"},
+    "en": {"story": "Fix one of two measurements at four. Compare how far the sample mean moves when the other reading moves by two.", "input": "Second reading", "output": "Sample mean"},
+    "tex": "y=(4+x)/2",
+    "points": [["2", "3"], ["4", "4"], ["6", "5"]]
+  },
+  "bias-variance-consistency": {
+    "ko": {"story": "편향이 1인 추정량에서 분산을 줄입니다. 평균제곱오차에는 끝까지 편향의 제곱이 남습니다.", "input": "분산", "output": "평균제곱오차"},
+    "en": {"story": "Reduce the variance of an estimator with bias one. Squared bias remains in its mean squared error.", "input": "Variance", "output": "Mean squared error"},
+    "tex": "y=1^2+x",
+    "points": [["0", "1"], ["1", "2"], ["2", "3"]]
+  },
+  "statistical-estimation": {
+    "ko": {"story": "평균을 독립 표본으로 추정합니다. 모집단 표준편차가 2이면 표본 수를 네 배로 할 때 표준오차가 절반입니다.", "input": "표본 수", "output": "표준오차"},
+    "en": {"story": "Estimate a mean from independent draws with standard deviation two. Quadrupling sample size halves the standard error.", "input": "Sample size", "output": "Standard error"},
+    "tex": "y=2/\\sqrt{x}",
+    "points": [["1", "2"], ["4", "1"], ["16", "1/2"]]
+  },
+  "likelihood-mle-map": {
+    "ko": {"story": "네 번의 동전 던지기에서 앞면 횟수만 바꿉니다. 우도를 최대화하는 앞면 확률은 관측 비율입니다.", "input": "앞면 수", "output": "최대우도 추정"},
+    "en": {"story": "Change the head count in four tosses. The probability maximizing the Bernoulli likelihood is the observed fraction.", "input": "Heads", "output": "MLE"},
+    "tex": "y=x/4",
+    "points": [["0", "0"], ["1", "1/4"], ["2", "1/2"], ["4", "1"]]
+  },
+  "exponential-families-sufficiency": {
+    "ko": {"story": "앞면 확률이 2/3인 동전의 세 번 던진 순서 있는 기록을 봅니다. 앞면 수가 같으면 기록의 확률도 같습니다.", "input": "앞면 수", "output": "해당 기록 확률"},
+    "en": {"story": "Consider one ordered record of three tosses with head probability two thirds. Its probability depends only on the head count.", "input": "Heads", "output": "Probability of that record"},
+    "tex": "y=(2/3)^x(1/3)^{3-x}",
+    "points": [["0", "1/27"], ["1", "2/27"], ["2", "4/27"], ["3", "8/27"]]
+  },
+  "regression-residuals-diagnostics": {
+    "ko": {"story": "관측값 3에 대해 예측만 바꿉니다. 예측이 관측을 지나면 잔차의 부호가 뒤집힙니다.", "input": "예측", "output": "잔차"},
+    "en": {"story": "Hold an observation at three and vary the prediction. The residual changes sign as the prediction crosses the observation.", "input": "Prediction", "output": "Residual"},
+    "tex": "y=3-x",
+    "points": [["1", "2"], ["2", "1"], ["3", "0"], ["4", "-1"]]
+  },
+  "power-multiple-comparisons": {
+    "ko": {"story": "참인 귀무가설을 여러 개 검사합니다. 각 검정의 오탐 확률이 0.05이면 오탐 개수의 기댓값은 더해집니다.", "input": "검정 수", "output": "기대 오탐"},
+    "en": {"story": "Test several true null hypotheses. With false-positive probability 0.05 per test, expected false-positive counts add.", "input": "Tests", "output": "Expected false positives"},
+    "tex": "y=0.05x",
+    "points": [["1", "0.05"], ["10", "0.5"], ["20", "1"]]
+  },
+  "bayesian-inference": {
+    "ko": {"story": "사전 오즈가 1인 두 가설에서 같은 우도비 2의 증거를 독립적으로 더합니다. 오즈가 매번 두 배가 됩니다.", "input": "관측 수", "output": "사후 오즈"},
+    "en": {"story": "Start with even odds. Each conditionally independent observation with likelihood ratio two doubles the posterior odds.", "input": "Observations", "output": "Posterior odds"},
+    "tex": "y=2^x",
+    "points": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"]]
+  },
+  "conjugate-posterior-predictive": {
+    "ko": {"story": "균일한 베타 사전분포로 시작해 앞면만 관측합니다. 다음 동전의 앞면 예측은 서서히 1에 가까워집니다.", "input": "관측한 앞면", "output": "다음 앞면 확률"},
+    "en": {"story": "Start with a uniform beta prior and observe only heads. Predictive head probability gradually approaches one.", "input": "Observed heads", "output": "Predictive probability"},
+    "tex": "y=(1+x)/(2+x)",
+    "points": [["0", "1/2"], ["1", "2/3"], ["2", "3/4"], ["3", "4/5"]]
+  },
+  "latent-mixtures-em": {
+    "ko": {"story": "혼합 성분 둘의 사전 비중이 같습니다. 한 성분의 우도가 다른 성분의 몇 배인지에 따라 책임도가 달라집니다.", "input": "우도비", "output": "책임도"},
+    "en": {"story": "Two mixture components have equal prior weight. Change the likelihood ratio and inspect the first component's responsibility.", "input": "Likelihood ratio", "output": "Responsibility"},
+    "tex": "y=x/(1+x)",
+    "points": [["1", "1/2"], ["2", "2/3"], ["3", "3/4"]]
+  },
+  "laplace-posterior-approximation": {
+    "ko": {"story": "봉우리 근처의 음의 로그밀도를 포물선으로 맞춥니다. 곡률이 클수록 라플라스 근사의 분산은 작습니다.", "input": "곡률", "output": "근사 분산"},
+    "en": {"story": "Fit a parabola to negative log density near its minimum. Larger curvature gives a narrower Laplace approximation.", "input": "Curvature", "output": "Approximate variance"},
+    "tex": "y=1/x",
+    "points": [["1", "1"], ["2", "1/2"], ["4", "1/4"]]
+  },
+  "bayesian-model-comparison": {
+    "ko": {"story": "두 모형의 사전 오즈를 2로 고정합니다. 베이즈 인자를 바꾸면 사후 오즈가 어느 쪽에 기우는지 보세요.", "input": "베이즈 인자", "output": "사후 오즈"},
+    "en": {"story": "Fix prior model odds at two. Change the Bayes factor and see which model the posterior odds favour.", "input": "Bayes factor", "output": "Posterior odds"},
+    "tex": "y=2x",
+    "points": [["1/4", "1/2"], ["1/2", "1"], ["1", "2"], ["2", "4"]]
+  },
+  "predictive-uncertainty-calibration": {
+    "ko": {"story": "항상 확률 0.75를 예측한 네 사례에서 실제 성공 수를 바꿉니다. 예측과 관측 빈도의 차이를 읽으세요.", "input": "성공 수", "output": "관측 빈도 빼기 예측"},
+    "en": {"story": "Four cases all receive forecast probability 0.75. Vary the observed successes and compare forecast with empirical frequency.", "input": "Successes", "output": "Frequency minus forecast"},
+    "tex": "y=x/4-3/4",
+    "points": [["1", "-1/2"], ["2", "-1/4"], ["3", "0"], ["4", "1/4"]]
+  },
+  "information-theory": {
+    "ko": {"story": "같은 확률인 메시지 중 하나를 가리키려면 몇 비트가 필요할까요? 후보가 두 배면 한 비트가 추가됩니다.", "input": "후보", "output": "비트"},
+    "en": {"story": "Identify one of several equally likely messages. Doubling the candidate count costs one extra bit.", "input": "Candidates", "output": "Bits"},
+    "tex": "y=\\log_2 x",
+    "points": [["2", "1"], ["4", "2"], ["8", "3"], ["16", "4"]]
+  },
+  "conditional-entropy-mutual-information": {
+    "ko": {"story": "네 개의 균등한 후보에서 답을 들은 뒤 남는 후보 수도 균등하다고 둡니다. 남은 불확실성이 줄면 얻은 정보가 늘어납니다.", "input": "답마다 남은 후보", "output": "얻은 정보 (비트)"},
+    "en": {"story": "Start with four equiprobable candidates. A balanced partition leaves equally likely survivors per answer. Fewer survivors mean more information gained.", "input": "Survivors per answer", "output": "Information gained (bits)"},
+    "tex": "y=2-\\log_2 x",
+    "points": [["1", "2"], ["2", "1"], ["4", "0"]]
+  },
+  "cross-entropy-kl": {
+    "ko": {"story": "항상 같은 정답인 자료에서 그 정답에 낮은 확률을 주면 로그 손실이 커집니다.", "input": "정답에 준 확률", "output": "교차 엔트로피 (비트)"},
+    "en": {"story": "For data with a single certain outcome, assigning it lower probability increases cross entropy.", "input": "Assigned probability", "output": "Cross entropy (bits)"},
+    "tex": "y=-\\log_2 x",
+    "points": [["1/8", "3"], ["1/4", "2"], ["1/2", "1"], ["1", "0"]]
+  },
+  "jensen-information-inequalities": {
+    "ko": {"story": "평균 0인 두 대칭값을 제곱한 뒤 평균냅니다. 퍼질수록 평균을 먼저 제곱한 값과 멀어집니다.", "input": "평균까지 거리", "output": "옌센 간격"},
+    "en": {"story": "Square two equally likely values symmetric about zero. Greater spread widens the gap from squaring the mean.", "input": "Distance from mean", "output": "Jensen gap"},
+    "tex": "y=(x^2+(-x)^2)/2-0^2",
+    "points": [["0", "0"], ["1", "1"], ["2", "4"], ["3", "9"]]
+  },
+  "fano-error-bounds": {
+    "ko": {"story": "기호가 5개일 때 오답이면 남은 후보가 최대 4개입니다. 파노 상계에서 이 선택 비용에 오답 확률을 곱한 항을 보세요.", "input": "오답 확률", "output": "선택 항 (비트)"},
+    "en": {"story": "Among five symbols an error leaves at most four alternatives. Inspect the error-weighted alternative-choice term in Fano's bound.", "input": "Error probability", "output": "Choice term (bits)"},
+    "tex": "y=x\\log_2(5-1)=2x",
+    "points": [["0", "0"], ["1/4", "1/2"], ["1/2", "1"], ["1", "2"]]
+  },
+  "information-units-normalization": {
+    "ko": {"story": "독립인 공정 비트 묶음의 정보량을 바이트로 바꿉니다. 정보 내용은 같고 눈금만 달라집니다.", "input": "비트", "output": "바이트"},
+    "en": {"story": "Express the entropy of independent fair bits in bytes. Only the measuring unit changes.", "input": "Bits", "output": "Bytes"},
+    "tex": "y=x/8",
+    "points": [["4", "1/2"], ["8", "1"], ["16", "2"], ["32", "4"]]
+  },
+  "regularization": {
+    "ko": {"story": "관측값 4에 계수를 맞추되 큰 계수에 제곱 벌점을 줍니다. 벌점을 키우면 해가 0 쪽으로 움직입니다.", "input": "벌점 강도", "output": "최적 계수"},
+    "en": {"story": "Fit a coefficient to four with a squared penalty. Stronger regularization shrinks the optimum toward zero.", "input": "Penalty", "output": "Optimal coefficient"},
+    "tex": "y=\\arg\\min_w[(w-4)^2+xw^2]=4/(1+x)",
+    "points": [["0", "4"], ["1", "2"], ["3", "1"]]
+  },
+  "concentration-finite-averages": {
+    "ko": {"story": "분산 1인 독립 관측의 평균을 냅니다. 관측 수를 늘려 평균의 분산을 비교하세요.", "input": "표본 수", "output": "평균 분산"},
+    "en": {"story": "Average independent unit-variance observations. Compare the variance of the average as sample size grows.", "input": "Sample size", "output": "Variance of mean"},
+    "tex": "y=1/x",
+    "points": [["1", "1"], ["2", "1/2"], ["4", "1/4"], ["8", "1/8"]]
+  },
+  "sub-gaussian-tail-bounds": {
+    "ko": {"story": "단위 분산 대용값의 중심화된 준가우시안 변수에서 꼬리 상계의 지수를 봅니다. 문턱이 두 배면 감쇠 지수는 네 배입니다.", "input": "문턱", "output": "감쇠 지수"},
+    "en": {"story": "For a centred sub-Gaussian with unit variance proxy, inspect the decay exponent in the one-sided tail bound. Doubling the threshold quadruples the exponent.", "input": "Threshold", "output": "Decay exponent"},
+    "tex": "P(X\\ge x)\\le e^{-y},\\quad y=x^2/2",
+    "points": [["1", "1/2"], ["2", "2"], ["3", "9/2"]]
+  },
+  "hoeffding-bernstein-bounds": {
+    "ko": {"story": "0과 1 사이의 독립 관측에서 평균이 기댓값을 0.5 이상 웃돌 확률의 회프딩 상계를 봅니다. 표본 수가 지수에 들어갑니다.", "input": "표본 수", "output": "감쇠 지수"},
+    "en": {"story": "For independent observations in the unit interval, bound an upward mean deviation of one half. Sample size enters the Hoeffding exponent.", "input": "Sample size", "output": "Decay exponent"},
+    "tex": "y=2x(1/2)^2",
+    "points": [["2", "1"], ["4", "2"], ["8", "4"]]
+  },
+  "high-dimensional-geometry": {
+    "ko": {"story": "단위 정육면체의 대각선을 고차원으로 늘립니다. 각 축의 한 칸이 거리 제곱에 1씩 더해집니다.", "input": "차원", "output": "대각선 길이 제곱"},
+    "en": {"story": "Extend the diagonal of a unit cube to more dimensions. Each coordinate adds one to squared distance.", "input": "Dimension", "output": "Squared diagonal"},
+    "tex": "y=x",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]]
+  },
+  "gaussian-width-geometry": {
+    "ko": {"story": "가우시안 폭을 계산하는 한 방향 표본을 고정합니다. 대칭 구간의 반지름이 커지면 가능한 최대 내적도 커집니다.", "input": "구간 반지름", "output": "표본 최대 내적"},
+    "en": {"story": "Fix one direction draw at two in a Gaussian-width calculation. Widening a symmetric interval increases its maximum dot product for this draw.", "input": "Interval radius", "output": "Sample supremum"},
+    "tex": "y=\\max_{|t|\\le x}2t=2x",
+    "points": [["0", "0"], ["1", "2"], ["2", "4"], ["3", "6"]]
+  },
+  "curse-effective-dimension": {
+    "ko": {"story": "축마다 네 점씩 놓는 격자를 만듭니다. 축 하나가 늘 때마다 전체 표본 수는 네 배가 됩니다.", "input": "축 수", "output": "격자점"},
+    "en": {"story": "Place four points on each coordinate axis. Every additional axis quadruples the full grid size.", "input": "Axes", "output": "Grid points"},
+    "tex": "y=4^x",
+    "points": [["1", "4"], ["2", "16"], ["3", "64"]]
+  },
+  "bayesian-markov-factorization": {
+    "ko": {"story": "부모 사건 확률이 0.5인 베이지안 네트워크에서 자식의 조건부 확률을 바꿉니다. 두 사건의 결합 확률을 구하세요.", "input": "조건부 확률", "output": "결합 확률"},
+    "en": {"story": "Fix a parent-event probability at one half in a Bayesian network. Change the child probability given the parent and read their joint probability.", "input": "Conditional probability", "output": "Joint probability"},
+    "tex": "y=x/2",
+    "points": [["1/4", "1/8"], ["1/2", "1/4"], ["1", "1/2"]]
+  },
+  "factor-graphs-products": {
+    "ko": {"story": "한 이진 변수의 두 상태 가중치를 1과 입력값으로 둡니다. 정규화하면 두 번째 상태가 차지하는 비중을 얻습니다.", "input": "두 번째 가중치", "output": "둘째 상태 확률"},
+    "en": {"story": "Give the two states of a binary variable factor products one and x. Normalize to get the second state's share.", "input": "Second weight", "output": "Second-state probability"},
+    "tex": "y=x/(1+x)",
+    "points": [["1", "1/2"], ["2", "2/3"], ["3", "3/4"]]
+  },
+  "variable-elimination-orders": {
+    "ko": {"story": "소거 중간표에 남은 이진 변수 수를 바꿉니다. 순서를 잘못 골라 변수 하나를 더 남기면 표가 두 배가 됩니다.", "input": "남은 변수", "output": "표 칸 수"},
+    "en": {"story": "Vary the number of binary variables in an intermediate elimination factor. Keeping one extra variable doubles its table.", "input": "Remaining variables", "output": "Table entries"},
+    "tex": "y=2^x",
+    "points": [["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"]]
+  },
+  "tree-belief-propagation": {
+    "ko": {"story": "나무의 루트에서 두 자식 메시지를 곱합니다. 한 자식의 우도비를 2로 고정하고 다른 자식의 비를 바꿉니다.", "input": "둘째 메시지 비", "output": "루트 오즈"},
+    "en": {"story": "At a tree root multiply two incoming likelihood ratios. Fix one ratio at two and vary the other, starting with even prior odds.", "input": "Second message ratio", "output": "Root odds"},
+    "tex": "y=2x",
+    "points": [["1/2", "1"], ["1", "2"], ["2", "4"]]
+  },
+  "hmm-forward-backward": {
+    "ko": {"story": "은닉 상태의 전방 가중치를 고정한 뒤 미래 관측에서 온 후방 가중치를 바꿉니다. 두 상태에서 가중치 곱을 정규화합니다.", "input": "후방 비", "output": "첫 상태 평활 확률"},
+    "en": {"story": "Fix equal forward weights for two hidden states. Vary the backward likelihood ratio from future observations and normalize the products.", "input": "Backward ratio", "output": "Smoothed first-state probability"},
+    "tex": "y=x/(1+x)",
+    "points": [["1/3", "1/4"], ["1", "1/2"], ["3", "3/4"]]
+  },
+  "binary-channel-capacity": {
+    "ko": {"story": "지워졌다는 사실을 수신자가 아는 이진 소거 채널입니다. 지워지지 않은 사용 횟수만큼 정보가 남습니다.", "input": "소거 확률", "output": "용량 (비트)"},
+    "en": {"story": "In a binary erasure channel the receiver knows which symbols vanished. Capacity per use equals the surviving fraction.", "input": "Erasure probability", "output": "Capacity (bits per use)"},
+    "tex": "y=1-x",
+    "points": [["0", "1"], ["1/4", "3/4"], ["1/2", "1/2"], ["1", "0"]]
+  },
+  "repetition-error-correction": {
+    "ko": {"story": "한 비트를 세 번 보내고 다수결합니다. 뒤집힌 복사본이 두 개가 되면 해독 결과가 틀립니다.", "input": "뒤집힌 수", "output": "오류이면 1"},
+    "en": {"story": "Send one bit three times and decode by majority. Two flipped copies are enough to break the vote.", "input": "Flipped copies", "output": "Error indicator"},
+    "tex": "y=\\mathbf1_{x\\ge2}",
+    "points": [["0", "0"], ["1", "0"], ["2", "1"], ["3", "1"]]
+  },
+  "budgeted-description-search": {
+    "ko": {"story": "길이가 정해진 이진 설명을 전부 시험합니다. 길이 제한을 한 칸 늘리는 데 드는 탐색량을 비교하세요.", "input": "설명 길이", "output": "후보 수"},
+    "en": {"story": "Try every binary description of exactly the selected length. Compare how the search cost grows with the length budget.", "input": "Description length", "output": "Candidates"},
+    "tex": "y=2^x",
+    "points": [["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"]]
+  },
+  "bounded-compact-operators": {
+    "ko": {"story": "대각 연산자가 고주파 좌표를 갈수록 줄입니다. 각 단위 기저벡터가 얼마나 작아지는지 보세요.", "input": "기저 번호", "output": "출력 노름"},
+    "en": {"story": "A diagonal operator increasingly suppresses higher coordinates. Compare the output norm for successive unit basis inputs.", "input": "Basis index", "output": "Output norm"},
+    "tex": "Te_x=e_x/x,\\quad y=1/x",
+    "points": [["1", "1"], ["2", "1/2"], ["4", "1/4"], ["8", "1/8"]]
+  },
+  "distributions-test-functions": {
+    "ko": {"story": "디랙 델타를 위치가 다른 곳에 놓고 시험함수의 값을 읽습니다. 뾰족한 봉우리의 높이를 계산할 필요가 없습니다.", "input": "델타 위치", "output": "시험함수에 대한 작용"},
+    "en": {"story": "Move a Dirac point mass and read a test function that equals the square on the sampled interval. Its action is point evaluation.", "input": "Point-mass location", "output": "Action on test function"},
+    "tex": "y=\\langle\\delta_x,\\phi\\rangle=\\phi(x)=x^2",
+    "points": [["-1", "1"], ["0", "0"], ["1", "1"], ["2", "4"]]
+  },
+  "weak-derivatives-sobolev": {
+    "ko": {"story": "절댓값 함수의 약도함수는 원점 양쪽에서 다른 부호를 가집니다. 한 점을 제외한 각 위치의 값을 비교하세요.", "input": "위치", "output": "기울기"},
+    "en": {"story": "The weak derivative of absolute value has opposite signs on either side of zero. Sample away from the single exceptional point.", "input": "Position", "output": "Slope"},
+    "tex": "y=\\operatorname{sgn}(x)",
+    "points": [["-2", "-1"], ["-1", "-1"], ["1", "1"], ["2", "1"]]
+  },
+  "integral-kernel-operators": {
+    "ko": {"story": "커널이 일정하면 입력의 세부 위치는 사라지고 평균만 남습니다. 단위구간에 상수 신호를 넣으세요.", "input": "입력 높이", "output": "출력값"},
+    "en": {"story": "A constant kernel keeps only an integral over the input. Feed it constant signals on the unit interval.", "input": "Input height", "output": "Output value"},
+    "tex": "y=\\int_0^1 2x\\,dt=2x",
+    "points": [["0", "0"], ["1", "2"], ["2", "4"]]
+  },
+  "polynomial-spline-approximation": {
+    "ko": {"story": "0과 1에서 제곱 함수를 직선으로 보간합니다. 두 끝에서는 맞고 가운데에서는 직선이 위로 지나갑니다.", "input": "위치", "output": "보간 오차"},
+    "en": {"story": "Interpolate the square by a straight line through its values at zero and one. The endpoints agree while the line sits above the middle.", "input": "Position", "output": "Interpolant minus truth"},
+    "tex": "y=x-x^2",
+    "points": [["0", "0"], ["1/4", "3/16"], ["1/2", "1/4"], ["1", "0"]]
+  },
+  "rkhs-mercer-features": {
+    "ko": {"story": "상수와 일차항을 특성으로 쓰면 내적만으로 커널을 계산합니다. 한쪽 입력을 2로 고정하세요.", "input": "둘째 입력", "output": "커널 값"},
+    "en": {"story": "Use constant and linear features. Fix one input at two and read the kernel from a feature dot product.", "input": "Second input", "output": "Kernel value"},
+    "tex": "y=(1,2)\\cdot(1,x)=1+2x",
+    "points": [["-1", "-1"], ["0", "1"], ["1", "3"], ["2", "5"]]
+  },
+  "kernel-ridge-regression": {
+    "ko": {"story": "커널값이 1인 훈련점 하나의 관측값은 6입니다. 규제를 늘려 이 점의 적합값을 비교하세요.", "input": "규제 강도", "output": "적합값"},
+    "en": {"story": "A single training point has unit kernel value and observed response six. Increase the ridge penalty and compare its fitted response.", "input": "Penalty", "output": "Fitted response"},
+    "tex": "y=6/(1+x)",
+    "points": [["0", "6"], ["1", "3"], ["2", "2"], ["5", "1"]]
+  },
+  "gaussian-process-posteriors": {
+    "ko": {"story": "사전분산이 1인 한 점을 관측합니다. 관측 잡음분산이 작을수록 그 점의 사후분산도 작아집니다.", "input": "잡음분산", "output": "사후분산"},
+    "en": {"story": "Observe one point with prior variance one. Smaller measurement noise variance reduces posterior uncertainty at that point.", "input": "Noise variance", "output": "Posterior variance"},
+    "tex": "y=1-1/(1+x)",
+    "points": [["0", "0"], ["1", "1/2"], ["3", "3/4"]]
+  },
+  "random-feature-kernel-approximation": {
+    "ko": {"story": "무작위 특성의 내적 추정치들을 독립적으로 평균냅니다. 각 추정치의 분산이 1일 때 평균의 흔들림을 비교하세요.", "input": "특성 수", "output": "평균의 분산"},
+    "en": {"story": "Average independent random-feature estimates of a kernel entry. Give each estimate unit variance and compare the variability of the mean.", "input": "Feature samples", "output": "Variance of mean"},
+    "tex": "y=1/x",
+    "points": [["1", "1"], ["2", "1/2"], ["4", "1/4"], ["8", "1/8"]]
+  },
+  "convolution-boundary-theorem": {
+    "ko": {"story": "상수 신호의 왼쪽 경계에 두 점 이동평균을 적용합니다. 경계 밖에 넣는 값에 따라 첫 출력이 달라집니다.", "input": "경계 밖 값", "output": "첫 출력"},
+    "en": {"story": "Apply a two-tap average at the left edge of an all-ones signal. Vary the padding value and compare the first output.", "input": "Padding value", "output": "First output"},
+    "tex": "y=(x+1)/2",
+    "points": [["-1", "0"], ["0", "1/2"], ["1", "1"]]
+  },
+  "sampling-aliasing": {
+    "ko": {"story": "정수 시각마다 코사인을 샘플링합니다. 샘플링 주파수의 정수배만큼 주파수가 달라도 같은 값을 읽을 수 있습니다.", "input": "주파수 (주기/표본)", "output": "첫 시각의 값"},
+    "en": {"story": "Sample a cosine at integer times. Frequencies separated by whole sampling rates can give identical readings.", "input": "Frequency (cycles per sample)", "output": "Value at time one"},
+    "tex": "y=\\cos(2\\pi x)",
+    "points": [["0", "1"], ["1/2", "-1"], ["1", "1"], ["3/2", "-1"]]
+  },
+  "fir-frequency-response": {
+    "ko": {"story": "현재와 직전 샘플을 평균내는 필터에 코사인을 넣습니다. 빠르게 부호가 바뀌면 두 값이 상쇄됩니다.", "input": "각주파수 ($\\pi$ 단위)", "output": "이득 제곱"},
+    "en": {"story": "Feed a cosine into a two-tap moving average. Rapid sign reversals cancel when adjacent samples are added.", "input": "Frequency (units of $\\pi$)", "output": "Squared gain"},
+    "tex": "y=\\lvert(1+e^{-i\\pi x})/2\\rvert^2",
+    "points": [["0", "1"], ["1/2", "1/2"], ["1", "0"]]
+  },
+  "inverse-filtering-regularization": {
+    "ko": {"story": "전달 이득이 0.5인 모드의 역필터에 규제를 더합니다. 작은 잡음이 복원값에 전달되는 비율을 보세요.", "input": "규제 강도", "output": "복원 이득"},
+    "en": {"story": "Regularize the inverse of a mode with gain one half. Compare the gain from measurement noise to the recovered value.", "input": "Penalty", "output": "Recovery gain"},
+    "tex": "y=0.5/(0.25+x)",
+    "points": [["0", "2"], ["1/4", "1"], ["3/4", "1/2"]]
+  },
+  "circle-metrics-geodesics": {
+    "ko": {"story": "둘레가 8인 원에서 출발점으로부터 짧은 길을 택합니다. 반 바퀴를 지나면 반대 방향이 더 짧습니다.", "input": "정방향 거리", "output": "측지 거리"},
+    "en": {"story": "On a circle of circumference eight, choose the shorter route from the start. Beyond half a turn the other way is shorter.", "input": "Forward distance", "output": "Geodesic distance"},
+    "tex": "y=\\min(x,8-x)",
+    "points": [["0", "0"], ["2", "2"], ["4", "4"], ["6", "2"]]
+  },
+  "sphere-connection-holonomy": {
+    "ko": {"story": "단위 구면에서 측지선 삼각형을 따라 평행이동합니다. 양의 방향으로 감싼 넓이가 회전각이 됩니다.", "input": "넓이 (스테라디안)", "output": "회전각 (라디안)"},
+    "en": {"story": "Parallel transport around a positively oriented geodesic triangle on the unit sphere. Enclosed spherical area gives the holonomy angle modulo a full turn.", "input": "Area (steradians)", "output": "Angle (radians)"},
+    "tex": "y=x\\pmod{2\\pi}",
+    "points": [["1/4", "1/4"], ["1/2", "1/2"], ["1", "1"]]
+  },
+  "differential-forms-stokes": {
+    "ko": {"story": "평면의 직사각형을 양의 방향으로 돕니다. 일정한 회전 밀도 2가 넓이만큼 쌓여 경계 순환이 됩니다.", "input": "넓이", "output": "순환"},
+    "en": {"story": "Walk around a positively oriented planar rectangle. Constant curl density two accumulates over its area to give boundary circulation.", "input": "Area", "output": "Circulation"},
+    "tex": "y=\\oint_{\\partial S}2u\\,dv=2x",
+    "points": [["1", "2"], ["2", "4"], ["3", "6"]]
+  },
+  "rips-homology-persistence": {
+    "ko": {"story": "직선 위 0, 1, 3에 점을 놓고 거리 문턱 이하의 쌍을 잇습니다. 문턱이 커질수록 연결 성분이 합쳐집니다.", "input": "거리 문턱", "output": "연결 성분"},
+    "en": {"story": "Place points at zero, one and three on a line. Join pairs at or below a distance threshold and count the remaining components.", "input": "Distance threshold", "output": "Components"},
+    "tex": "y=\\beta_0(\\mathrm{Rips}_x)",
+    "points": [["0", "3"], ["1", "2"], ["2", "1"], ["3", "1"]]
+  },
+  "coordinate-invariant-metrics": {
+    "ko": {"story": "같은 길이를 다른 좌표 단위로 표시합니다. 좌표 변화량을 두 배로 쓰면 계량 계수를 보정해야 합니다.", "input": "좌표 배율", "output": "계량 계수"},
+    "en": {"story": "Represent a physical displacement in rescaled coordinates. Doubling the coordinate scale requires compensating in the metric.", "input": "Coordinate scale", "output": "Metric component"},
+    "tex": "u=xt,\\quad ds^2=du^2/x^2,\\quad y=x^{-2}",
+    "points": [["1", "1"], ["2", "1/4"], ["4", "1/16"]]
+  },
+  "invariance-equivariance-maps": {
+    "ko": {"story": "부호 반사에 대해 절댓값 특성을 비교합니다. 입력 부호를 뒤집어도 특징값은 같습니다.", "input": "입력", "output": "특성"},
+    "en": {"story": "Reflect an input across zero and compare its absolute-value feature. Opposite inputs share a feature value.", "input": "Input", "output": "Feature"},
+    "tex": "y=\\lvert x\\rvert",
+    "points": [["-2", "2"], ["-1", "1"], ["1", "1"], ["2", "2"]]
+  },
+  "lie-brackets-commutators": {
+    "ko": {"story": "평면 벡터장 중 하나는 가로로 일정하고 다른 하나는 가로 위치에 비례해 세로로 흐릅니다. 비가환성의 크기를 바꾸세요.", "input": "세로장 기울기", "output": "괄호의 세로 성분"},
+    "en": {"story": "Take one field constant to the right and a second vertical field proportional to horizontal position. Change its slope and inspect the bracket.", "input": "Vertical-field slope", "output": "Vertical bracket component"},
+    "tex": "[\\partial_u,xu\\partial_v]=x\\partial_v",
+    "points": [["-1", "-1"], ["0", "0"], ["1", "1"], ["2", "2"]]
+  },
+  "rigid-rotation-translation": {
+    "ko": {"story": "원점에서 오른쪽으로 이동한 뒤 90도 회전합니다. 순서를 바꾸면 같은 이동이 다른 축에 남습니다.", "input": "이동 길이", "output": "최종 세로 좌표"},
+    "en": {"story": "Translate the origin right and then rotate by a quarter turn counterclockwise. Reversing the order would leave the translation along the horizontal axis.", "input": "Translation length", "output": "Final height"},
+    "tex": "R_{\\pi/2}(x,0)=(0,x)",
+    "points": [["0", "0"], ["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "local-gauge-transport": {
+    "ko": {"story": "한 링크의 위상에 양 끝의 국소 위상 차를 더합니다. 한 끝만 바꾼 좌표 표현에서 링크각을 읽으세요.", "input": "프레임 차 (라디안)", "output": "표현된 각"},
+    "en": {"story": "Change the phase frame at one end of a link. With the stated plus-sign convention its coordinate angle shifts by the frame difference.", "input": "Frame difference (radians)", "output": "Coordinate angle"},
+    "tex": "U'=e^{ix}U,\\quad U=1,\\quad y=x",
+    "points": [["-1", "-1"], ["0", "0"], ["1", "1"]]
+  },
+  "reynolds-symmetry-constraints": {
+    "ko": {"story": "선형항과 상수항을 가진 함수에서 반사한 두 출력을 평균냅니다. 홀수 항이 지워지는 값을 확인하세요.", "input": "입력", "output": "대칭 평균"},
+    "en": {"story": "Average the outputs at reflected inputs for a linear-plus-constant function. The odd part cancels.", "input": "Input", "output": "Symmetrized output"},
+    "tex": "y=((2+x)+(2-x))/2",
+    "points": [["-2", "2"], ["0", "2"], ["2", "2"]]
+  },
+  "constrained-first-order-optimality": {
+    "ko": {"story": "음수가 될 수 없는 계수로 관측값을 근사합니다. 목표가 음수면 제곱 오차의 최소점은 경계입니다.", "input": "목표", "output": "최적 계수"},
+    "en": {"story": "Fit a nonnegative coefficient to an observation under squared loss. Negative targets put the optimum on the boundary.", "input": "Target", "output": "Optimum"},
+    "tex": "y=\\max(0,x)",
+    "points": [["-2", "0"], ["-1", "0"], ["0", "0"], ["2", "2"]]
+  },
+  "lasso-ridge-regularization": {
+    "ko": {"story": "양의 관측값 3에 연성 문턱을 적용합니다. L1 벌점이 관측값에 닿으면 계수가 정확히 0이 됩니다.", "input": "문턱", "output": "계수"},
+    "en": {"story": "Soft-threshold a positive observation of three. Once the L1 penalty reaches three the coefficient becomes exactly zero.", "input": "Threshold", "output": "Coefficient"},
+    "tex": "y=\\max(3-x,0)",
+    "points": [["0", "3"], ["1", "2"], ["3", "0"], ["4", "0"]]
+  },
+  "stochastic-optimization": {
+    "ko": {"story": "서로 반대인 두 표본 기울기 1과 −1을 평균냅니다. 배치 안에서 양의 표본이 차지하는 비율을 바꾸세요.", "input": "양의 비율", "output": "배치 기울기"},
+    "en": {"story": "Average gradients of plus one and minus one. Vary the fraction of positive samples in the batch.", "input": "Positive fraction", "output": "Batch gradient"},
+    "tex": "y=x-(1-x)",
+    "points": [["0", "-1"], ["1/4", "-1/2"], ["1/2", "0"], ["1", "1"]]
+  },
+  "smoothness-learning-rate": {
+    "ko": {"story": "제곱 손실에서 위치 1로 시작해 한 걸음 이동합니다. 학습률이 커지면 최솟값을 지나 반대편에 도착합니다.", "input": "학습률", "output": "새 위치"},
+    "en": {"story": "Take one gradient step from one on squared loss. Increasing the rate can carry the update past the minimum.", "input": "Learning rate", "output": "New position"},
+    "tex": "L(w)=w^2,\\quad y=1-2x",
+    "points": [["0", "1"], ["1/4", "1/2"], ["1/2", "0"], ["1", "-1"]]
+  },
+  "momentum-adaptive-updates": {
+    "ko": {"story": "이전 속도 2와 새 기울기 1을 합치는 모멘텀 갱신입니다. 기억 계수가 클수록 이전 속도가 더 남습니다.", "input": "기억 계수", "output": "누적 속도"},
+    "en": {"story": "Combine previous velocity two with gradient one in a momentum accumulator. Increase retention to keep more of the earlier velocity.", "input": "Retention", "output": "Accumulator"},
+    "tex": "y=2x+1",
+    "points": [["0", "1"], ["1/2", "2"], ["3/4", "5/2"]]
+  },
+  "saddles-flat-plateaus": {
+    "ko": {"story": "안장점의 두 축 중 아래로 굽은 축만 따라갑니다. 양쪽으로 조금만 움직여도 함수값이 내려갑니다.", "input": "축 위 변위", "output": "함숫값"},
+    "en": {"story": "Follow the downward-curving axis through a saddle. Moving either way lowers the objective.", "input": "Displacement", "output": "Objective"},
+    "tex": "f(u,v)=u^2-v^2,\\quad y=f(0,x)",
+    "points": [["-2", "-4"], ["-1", "-1"], ["0", "0"], ["1", "-1"]]
+  },
+  "distributed-local-drift": {
+    "ko": {"story": "두 작업자가 같은 점에서 서로 반대인 일정한 기울기로 이동합니다. 동기화 전 로컬 걸음이 쌓이며 간격이 벌어집니다.", "input": "로컬 걸음", "output": "작업자 간 거리"},
+    "en": {"story": "Two workers start together and take opposite unit steps under constant local gradients. Compare their gap before synchronization.", "input": "Local steps", "output": "Worker separation"},
+    "tex": "y=\\lvert x-(-x)\\rvert",
+    "points": [["0", "0"], ["1", "2"], ["2", "4"], ["3", "6"]]
+  },
+  "implicit-solution-sensitivity": {
+    "ko": {"story": "양의 평형 해의 제곱이 외부 입력과 같습니다. 평형식을 미분하면 해가 작은 곳에서 민감도가 커집니다.", "input": "평형 해", "output": "입력에 대한 민감도"},
+    "en": {"story": "A positive equilibrium squared equals its input. Differentiating that equation shows greater sensitivity at smaller equilibria.", "input": "Equilibrium", "output": "Input sensitivity"},
+    "tex": "w^2=b,\\quad y=dw/db=1/(2x)",
+    "points": [["1/2", "1"], ["1", "1/2"], ["2", "1/4"]]
+  },
+  "bregman-generator-geometry": {
+    "ko": {"story": "제곱 생성함수에서 기준점 1의 접선을 뺍니다. 브레그만 발산은 기준점과의 제곱 거리 절반입니다.", "input": "비교점", "output": "발산"},
+    "en": {"story": "Subtract the tangent at one from the quadratic generator. The Bregman divergence is half the squared displacement.", "input": "Comparison point", "output": "Divergence"},
+    "tex": "y=(x-1)^2/2",
+    "points": [["0", "1/2"], ["1", "0"], ["2", "1/2"], ["3", "2"]]
+  },
+  "sinkhorn-entropic-couplings": {
+    "ko": {"story": "수송표의 한 행에 남은 두 양의 가중치가 1과 입력값입니다. 행 합을 1로 맞춘 뒤 둘째 칸을 보세요.", "input": "둘째 가중치", "output": "둘째 칸 질량"},
+    "en": {"story": "Take a transport row with positive weights one and x. Normalize its row sum to one as in a Sinkhorn scaling step.", "input": "Second weight", "output": "Second mass"},
+    "tex": "y=x/(1+x)",
+    "points": [["1/3", "1/4"], ["1", "1/2"], ["3", "3/4"]]
+  },
+  "stable-exponentials-logsumexp": {
+    "ko": {"story": "같은 로짓 두 개에 큰 공통값을 더합니다. 최댓값을 먼저 빼면 지수합은 작고 일정합니다.", "input": "공통 로짓", "output": "이동 후 지수합"},
+    "en": {"story": "Give two logits the same large offset. Subtracting their maximum before exponentiation keeps the sum small and fixed.", "input": "Common logit", "output": "Shifted exponential sum"},
+    "tex": "y=e^{x-x}+e^{x-x}",
+    "points": [["0", "2"], ["10", "2"], ["1000", "2"]]
+  },
+  "autodiff-jvp-vjp": {
+    "ko": {"story": "제곱 함수의 입력을 3에 고정합니다. 접선 방향을 바꾸면 야코비안과 방향벡터의 곱이 비례해 바뀝니다.", "input": "접선 방향", "output": "방향 미분"},
+    "en": {"story": "Fix the square function's input at three. Vary the tangent direction to read its Jacobian-vector product.", "input": "Tangent direction", "output": "JVP"},
+    "tex": "y=2(3)x",
+    "points": [["-1", "-6"], ["0", "0"], ["1", "6"], ["2", "12"]]
+  },
+  "linear-nonlinear-ode-flows": {
+    "ko": {"story": "속도가 일정한 흐름에서 두 초기값을 따로 움직이면 외력이 두 번 더해집니다. 합을 먼저 움직인 경우와의 차이를 보세요.", "input": "시간", "output": "중첩 결손"},
+    "en": {"story": "In a constant-velocity flow, evolving two initial values separately adds the forcing twice. Compare against evolving their sum once.", "input": "Time", "output": "Superposition defect"},
+    "tex": "S_x(a)=a+x,\\quad y=S_x(a+b)-S_x(a)-S_x(b)",
+    "points": [["0", "0"], ["1", "-1"], ["2", "-2"], ["3", "-3"]]
+  },
+  "markov-transitions-generators": {
+    "ko": {"story": "연속시간 두 상태 모형에서 첫 상태를 나가는 비율은 2이고 복귀는 없습니다. 순간 유출은 현재 질량에 비례합니다.", "input": "첫 상태 확률", "output": "순간 유출률"},
+    "en": {"story": "A continuous-time state exits at rate two with no return. Instantaneous outward flow scales with its current probability mass.", "input": "First-state probability", "output": "Outflow rate"},
+    "tex": "y=2x",
+    "points": [["0", "0"], ["1/4", "1/2"], ["1/2", "1"], ["1", "2"]]
+  },
+  "fokker-planck-gaussian-flux": {
+    "ko": {"story": "흐름 속도 없이 확산만 있을 때 밀도가 높은 쪽에서 낮은 쪽으로 흐릅니다. 밀도 기울기를 뒤집어 보세요.", "input": "밀도 기울기", "output": "확률 전류"},
+    "en": {"story": "With diffusion alone, probability flows down the density gradient. Reverse the slope and inspect the current.", "input": "Density slope", "output": "Probability current"},
+    "tex": "D=1,\\quad y=-Dx",
+    "points": [["-2", "2"], ["-1", "1"], ["0", "0"], ["1", "-1"]]
+  },
+  "reverse-time-score-conditions": {
+    "ko": {"story": "표준정규분포에서 점수가 어느 방향을 향하는지 보세요. 양쪽 꼬리의 점수는 밀도가 높은 중앙을 가리킵니다.", "input": "위치", "output": "로그밀도 기울기"},
+    "en": {"story": "Read the score of a standard normal. Scores on opposite tails point toward the high-density centre.", "input": "Position", "output": "Score"},
+    "tex": "y=\\partial_x\\log p(x)=-x",
+    "points": [["-2", "2"], ["-1", "1"], ["0", "0"], ["2", "-2"]]
+  },
+  "stochastic-lqg-bellman": {
+    "ko": {"story": "다음 상태가 결정값과 평균 0 잡음의 합입니다. 이차 종단비용의 기댓값에는 잡음분산만큼 더해집니다.", "input": "잡음분산", "output": "기대 종단비용"},
+    "en": {"story": "Add zero-mean noise to a deterministic next state of two. Its expected squared terminal cost rises by the noise variance.", "input": "Noise variance", "output": "Expected terminal cost"},
+    "tex": "y=2^2+x",
+    "points": [["0", "4"], ["1", "5"], ["2", "6"], ["4", "8"]]
+  },
+  "local-global-discretization-error": {
+    "ko": {"story": "속도 함수가 시간과 같은 물체를 정지 상태에서 한 번 전진 오일러로 적분합니다. 첫 걸음이 놓치는 삼각형의 넓이를 읽으세요.", "input": "시간 간격", "output": "한 걸음 거리 오차"},
+    "en": {"story": "Integrate velocity equal to time from rest with one forward Euler step. The missed distance is a triangle's area.", "input": "Step width", "output": "One-step distance error"},
+    "tex": "y=x^2/2",
+    "points": [["1/4", "1/32"], ["1/2", "1/8"], ["1", "1/2"]]
+  },
+  "poisson-difference-volume-element": {
+    "ko": {"story": "제곱 함수를 등간격 세 점에서 읽습니다. 중앙 이차차분을 간격 제곱으로 나누면 같은 곡률이 나옵니다.", "input": "격자 간격", "output": "이차차분 곡률"},
+    "en": {"story": "Sample a quadratic on three equally spaced points about zero. Dividing the second difference by spacing squared recovers the same curvature.", "input": "Grid spacing", "output": "Discrete curvature"},
+    "tex": "y=(({-x})^2-2(0)^2+x^2)/x^2",
+    "points": [["1/4", "2"], ["1/2", "2"], ["1", "2"]]
+  },
+  "discrete-adjoint-sensitivity": {
+    "ko": {"story": "한 단계 계산에서 상태가 두 배가 됩니다. 마지막 손실의 민감도를 거꾸로 보내면 단계마다 두 배가 됩니다.", "input": "거슬러 간 단계", "output": "수반 값"},
+    "en": {"story": "Each forward step doubles the state. Propagating a unit terminal sensitivity backward multiplies it by two at each step.", "input": "Backward steps", "output": "Adjoint"},
+    "tex": "y=2^x",
+    "points": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"]]
+  },
+  "manufactured-convergence-verification": {
+    "ko": {"story": "정확한 해를 아는 시험에서 오차를 격자 간격의 제곱으로 설정합니다. 간격을 반으로 하면 오차 비로 차수를 읽을 수 있습니다.", "input": "격자 간격", "output": "절대 오차"},
+    "en": {"story": "Use a manufactured error equal to spacing squared. Halve the spacing to read the convergence order from the error ratio.", "input": "Grid spacing", "output": "Absolute error"},
+    "tex": "y=x^2",
+    "points": [["1/4", "1/16"], ["1/2", "1/4"], ["1", "1"]]
+  },
+  "matrix-chain-dynamic-programming": {
+    "ko": {"story": "행렬 크기가 차례로 2×3, 3×입력, 입력×2입니다. 앞의 두 행렬을 먼저 곱할 때 필요한 스칼라 곱을 세세요.", "input": "안쪽 크기", "output": "곱셈 횟수"},
+    "en": {"story": "Multiply matrices of sizes two by three, three by x and x by two. Count scalar multiplications when the first two are grouped first.", "input": "Inner size", "output": "Multiplications"},
+    "tex": "y=2\\cdot3x+2x\\cdot2",
+    "points": [["1", "10"], ["2", "20"], ["3", "30"]]
+  },
+  "random-cuts-matching-approximation": {
+    "ko": {"story": "각 정점을 독립적으로 공정하게 두 편 중 하나에 보냅니다. 각 간선이 잘릴 확률은 절반입니다.", "input": "간선 수", "output": "기대 절단 크기"},
+    "en": {"story": "Assign vertices independently to two fair sides. Each ordinary edge crosses the cut with probability one half.", "input": "Edges", "output": "Expected cut size"},
+    "tex": "y=x/2",
+    "points": [["2", "1"], ["4", "2"], ["6", "3"]]
+  },
+  "sat-independent-set-reduction": {
+    "ko": {"story": "3개의 리터럴이 있는 절마다 삼각형을 하나 만듭니다. 절 사이의 충돌 간선을 넣기 전 꼭짓점 수를 세세요.", "input": "절 수", "output": "꼭짓점 수"},
+    "en": {"story": "Build a triangle for each three-literal clause in the independent-set reduction. Count vertices before adding conflict edges.", "input": "Clauses", "output": "Vertices"},
+    "tex": "y=3x",
+    "points": [["1", "3"], ["2", "6"], ["3", "9"]]
+  },
+  "finite-posterior-pac-bayes": {
+    "ko": {"story": "균등 사전분포에서 가설 하나만 선택합니다. 후보 수가 많을수록 이 집중된 사후분포의 KL 비용이 커집니다.", "input": "후보 수", "output": "KL 비용 (비트)"},
+    "en": {"story": "Select a single hypothesis under a uniform prior. Its point-mass posterior incurs a larger KL cost in a larger hypothesis set.", "input": "Hypotheses", "output": "KL cost (bits)"},
+    "tex": "y=\\log_2 x",
+    "points": [["2", "1"], ["4", "2"], ["8", "3"]]
+  },
+  "linear-nullspace-implicit-bias": {
+    "ko": {"story": "첫 좌표만 관측하는 회귀에서 두 번째 좌표는 손실 기울기가 0입니다. 그 좌표의 초깃값을 바꾸면 끝까지 남습니다.", "input": "둘째 초기 좌표", "output": "둘째 최종 좌표"},
+    "en": {"story": "In regression observing only the first coordinate, the second has zero loss gradient. Change its initial value and see what gradient descent retains.", "input": "Initial second coordinate", "output": "Final second coordinate"},
+    "tex": "L=(w_1-1)^2,\\quad y=w_{2,0}=x",
+    "points": [["-1", "-1"], ["0", "0"], ["2", "2"]]
+  },
+  "observational-equivalence-causal-bounds": {
+    "ko": {"story": "처치받은 절반에서 성공률은 1입니다. 미처치 절반이 처치를 받았을 때의 미관측 성공률에 따라 전체 처치 평균을 비교하세요.", "input": "미관측 성공률", "output": "전체 처치 잠재평균"},
+    "en": {"story": "Half the population is treated and all treated cases succeed. Vary the unobserved treated potential success rate for the other half.", "input": "Unobserved rate", "output": "Mean treated potential outcome"},
+    "tex": "y=(1+x)/2",
+    "points": [["0", "1/2"], ["1/2", "3/4"], ["1", "1"]]
+  },
+  "kalman-position-velocity": {
+    "ko": {"story": "관측을 받기 전, 현재 위치 2와 속도 3으로 다음 위치를 예측합니다. 시간 간격이 예상 이동 거리를 결정합니다.", "input": "시간 간격", "output": "예측 위치"},
+    "en": {"story": "Before a measurement update, predict from position two and velocity three. The sampling interval sets the expected displacement.", "input": "Time interval", "output": "Predicted position"},
+    "tex": "y=2+3x",
+    "points": [["0", "2"], ["1", "5"], ["2", "8"]]
+  },
+  "lyapunov-nonnormal-metric": {
+    "ko": {"story": "안정한 삼각행렬도 한 단계에서 벡터를 늘릴 수 있습니다. 비대각 결합을 키워 두 번째 기저벡터의 길이 변화를 보세요.", "input": "결합", "output": "출력 길이 제곱"},
+    "en": {"story": "A stable triangular matrix can stretch a vector in one step. Vary its off-diagonal coupling and inspect the squared output norm on the second basis vector.", "input": "Coupling", "output": "Squared output length"},
+    "tex": "A=\\begin{pmatrix}1/2&x\\\\0&1/2\\end{pmatrix},\\quad y=\\|Ae_2\\|^2",
+    "points": [["0", "1/4"], ["1/2", "1/2"], ["1", "5/4"], ["2", "17/4"]]
+  },
+  "seeded-bandit-regret-policies": {
+    "ko": {"story": "두 선택지의 평균 보상 차이가 0.25입니다. 낮은 평균의 선택지를 몇 번 골랐는지로 누적 의사후회를 계산합니다.", "input": "열등한 선택 횟수", "output": "의사후회"},
+    "en": {"story": "Two arms differ in mean reward by one quarter. Count pulls of the lower-mean arm to obtain cumulative pseudo-regret.", "input": "Inferior pulls", "output": "Pseudo-regret"},
+    "tex": "y=x/4",
+    "points": [["0", "0"], ["1", "1/4"], ["2", "1/2"], ["4", "1"]]
+  },
+  "sequential-off-policy-weights": {
+    "ko": {"story": "관측된 행동의 목표 정책 확률이 기록 정책 확률의 두 배입니다. 연속한 단계의 중요도 비는 곱해집니다.", "input": "단계 수", "output": "경로 가중치"},
+    "en": {"story": "The logged action has twice the probability under the target policy at each observed step. Sequential importance ratios multiply.", "input": "Steps", "output": "Trajectory weight"},
+    "tex": "y=2^x",
+    "points": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"]]
+  },
+  "typed-lambda-proof-search": {
+    "ko": {"story": "같은 원자 타입의 변수만 문맥에 둡니다. 이 타입의 증명항으로 즉시 반환할 수 있는 서로 다른 변수를 세세요.", "input": "사용 가능 변수", "output": "즉시 반환할 항"},
+    "en": {"story": "Put only distinct variables of the same atomic type in context. Count immediate variable proofs of that type.", "input": "Available variables", "output": "Immediate variable terms"},
+    "tex": "\\Gamma=(v_1:A,\\ldots,v_x:A),\\quad y=x",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "repeated-game-regret-comparators": {
+    "ko": {"story": "매 라운드 고정 비교 전략보다 보상을 1 적게 받습니다. 라운드마다 벌어진 차이를 더해 보세요.", "input": "라운드", "output": "누적 차이"},
+    "en": {"story": "Earn one less reward than a fixed comparator each round. Add the per-round gaps to obtain cumulative regret against it.", "input": "Rounds", "output": "Cumulative gap"},
+    "tex": "y=\\sum_{t=1}^x 1",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "si-dimension-algebra": {
+    "ko": {"story": "길이 단위를 m에서 cm로 바꿀 때 면적은 변환 계수의 제곱을 따릅니다. 같은 정사각형을 여러 눈금으로 읽으세요.", "input": "길이 변환 계수", "output": "면적 변환 계수"},
+    "en": {"story": "Change the length scale used to read a unit square. Its numerical area uses the square of the length conversion factor.", "input": "Length conversion factor", "output": "Area conversion factor"},
+    "tex": "y=x^2",
+    "points": [["1", "1"], ["10", "100"], ["100", "10000"]]
+  },
+  "initial-data-temporal-order": {
+    "ko": {"story": "일정한 속도로 움직이는 물체들은 같은 위치에서 출발해도 초기 속도에 따라 달라집니다. 2초 뒤를 비교하세요.", "input": "초기 속도 (m/s)", "output": "2초 후 위치 (m)"},
+    "en": {"story": "Objects start at the same position with different constant velocities. Compare their positions two seconds later.", "input": "Initial velocity (m/s)", "output": "Position after 2 s (m)"},
+    "tex": "s(0)=0,\\quad y=2x",
+    "points": [["-1", "-2"], ["0", "0"], ["2", "4"]]
+  },
+  "poisson-boundary-existence-gauge": {
+    "ko": {"story": "양 끝 값이 정해진 1차원 막대에서 원천은 없습니다. 오른쪽 값을 바꾸면 선형 해의 가운데 값도 바뀝니다.", "input": "오른쪽 값", "output": "중앙값"},
+    "en": {"story": "A one-dimensional rod has fixed end values and zero source. Vary the right boundary and read the midpoint of the linear solution.", "input": "Right boundary", "output": "Midpoint value"},
+    "tex": "u(0)=0,\\ u(1)=x,\\ u''=0,\\quad y=u(1/2)",
+    "points": [["0", "0"], ["2", "1"], ["4", "2"]]
+  },
+  "linear-drag-time-regimes": {
+    "ko": {"story": "선형 항력으로 속도가 매 반감기마다 절반이 됩니다. 초기 속력 8에서 얼마나 남는지 비교하세요.", "input": "지난 반감기", "output": "속력"},
+    "en": {"story": "Linear drag halves the speed each half-life. Compare what remains from an initial speed of eight.", "input": "Half-lives", "output": "Speed"},
+    "tex": "y=8\\cdot2^{-x}",
+    "points": [["0", "8"], ["1", "4"], ["2", "2"], ["3", "1"]]
+  },
+  "oscillator-nondimensional-similarity": {
+    "ko": {"story": "용수철 상수를 고정한 채 질량을 바꿉니다. 질량이 네 배가 되어야 진동 주기가 두 배가 됩니다.", "input": "질량 비", "output": "주기 비"},
+    "en": {"story": "Hold spring stiffness fixed and vary mass. Quadrupling mass doubles the oscillator period.", "input": "Mass ratio", "output": "Period ratio"},
+    "tex": "y=T/T_0=\\sqrt{x}",
+    "points": [["1", "1"], ["4", "2"], ["9", "3"]]
+  },
+  "buckingham-groups-law-identification": {
+    "ko": {"story": "유체의 밀도와 점도를 고정합니다. 속도는 그대로 두고 장애물 길이만 늘리면 레이놀즈 수가 어떻게 달라질까요?", "input": "길이 비", "output": "레이놀즈 수 비"},
+    "en": {"story": "Fix density, viscosity and speed. Changing obstacle length alone rescales the Reynolds number.", "input": "Length ratio", "output": "Reynolds ratio"},
+    "tex": "y=\\mathrm{Re}/\\mathrm{Re}_0=x",
+    "points": [["1/2", "1/2"], ["1", "1"], ["2", "2"]]
+  },
+  "galilean-observers-frame-energy": {
+    "ko": {"story": "실험실에서 속력 3으로 움직이는 질량 2의 물체를 봅니다. 같은 방향으로 움직이는 관측자에게 운동에너지는 다릅니다.", "input": "관측자 속도", "output": "운동에너지"},
+    "en": {"story": "A mass of two moves at lab velocity three. Change the observer velocity and read the kinetic energy in that frame.", "input": "Observer velocity", "output": "Kinetic energy"},
+    "tex": "y=(3-x)^2",
+    "points": [["0", "9"], ["1", "4"], ["2", "1"], ["3", "0"]]
+  },
+  "rotational-covariance-material-symmetry": {
+    "ko": {"story": "가로 전도율이 4, 세로 전도율이 1인 재료를 생각하세요. 측정 방향을 90도씩 돌려 반응을 비교합니다.", "input": "90도 회전", "output": "방향 전도율"},
+    "en": {"story": "A material has conductivity four horizontally and one vertically. Rotate the measurement direction by quarter turns and compare directional conductivity.", "input": "Quarter turns", "output": "Directional conductivity"},
+    "tex": "y=4\\cos^2(\\pi x/2)+\\sin^2(\\pi x/2)",
+    "points": [["0", "4"], ["1", "1"], ["2", "4"], ["3", "1"]]
+  },
+  "differential-equations": {
+    "ko": {"story": "변화율이 현재 양과 같은 성장 모형에서 시간 단위를 두 배가 되는 시간으로 잡습니다. 같은 시간에 같은 비율로 늘어납니다.", "input": "두 배 시간 수", "output": "초기값 대비 양"},
+    "en": {"story": "For growth proportional to the current amount, measure time in doubling periods. Equal intervals give equal growth factors.", "input": "Doubling periods", "output": "Amount relative to initial"},
+    "tex": "y=2^x",
+    "points": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"]]
+  },
+  "stochastic-processes": {
+    "ko": {"story": "각각 독립인 공정한 한 칸 걸음을 더합니다. 평균 위치는 0이지만 위치 제곱의 평균은 계속 커집니다.", "input": "걸음 수", "output": "평균제곱변위"},
+    "en": {"story": "Add independent fair unit steps starting from zero. Mean position stays zero while mean squared displacement grows.", "input": "Steps", "output": "Mean squared displacement"},
+    "tex": "y=E[S_x^2]=x",
+    "points": [["0", "0"], ["1", "1"], ["2", "2"], ["4", "4"]]
+  },
+  "inverse-problems": {
+    "ko": {"story": "센서가 원래 신호를 절반으로 줄여 기록합니다. 관측 오차를 거꾸로 복원하면 얼마나 커지는지 보세요.", "input": "관측 오차", "output": "복원 오차"},
+    "en": {"story": "A sensor records half the true signal. Recover the signal by division and compare how observation errors propagate.", "input": "Measurement error", "output": "Recovery error"},
+    "tex": "y=x/(1/2)",
+    "points": [["-1", "-2"], ["0", "0"], ["1/2", "1"], ["1", "2"]]
+  },
+  "research-methods": {
+    "ko": {"story": "대조군과 실험군을 같은 사례에 맞춥니다. 대조 오차 5에서 실험 오차를 빼면 개선량이 됩니다.", "input": "실험 오차", "output": "개선량"},
+    "en": {"story": "Pair a baseline and an experiment on the same case. Subtract experimental error from a baseline error of five to measure improvement.", "input": "Experimental error", "output": "Improvement"},
+    "tex": "y=5-x",
+    "points": [["3", "2"], ["5", "0"], ["7", "-2"]]
+  },
+  "qubit-channel-kraus-choi-verification": {
+    "ko": {"story": "들뜬 큐비트에 진폭 감쇠 채널을 한 번 적용합니다. 바닥 상태로 갈 확률을 바꾸고 남은 들뜬 확률을 보세요.", "input": "감쇠 확률", "output": "들뜬 확률"},
+    "en": {"story": "Apply an amplitude-damping channel once to an excited qubit. Vary the decay probability and inspect the surviving excitation.", "input": "Decay probability", "output": "Excited probability"},
+    "tex": "y=1-x",
+    "points": [["0", "1"], ["1/4", "3/4"], ["1/2", "1/2"], ["1", "0"]]
+  },
+  "system-environment-stinespring-reference": {
+    "ko": {"story": "초기에 계에만 여기 하나가 있습니다. 환경으로 간 가지를 따로 보존하면 두 가지의 확률 합은 일정합니다.", "input": "환경으로 간 확률", "output": "계에 남은 확률"},
+    "en": {"story": "Start with one excitation in the system. In the joint system–environment description the transferred and retained branches have total probability one.", "input": "Transfer probability", "output": "Retained probability"},
+    "tex": "V|10\\rangle=\\sqrt{1-x}|10\\rangle+\\sqrt{x}|01\\rangle,\\quad y=1-x",
+    "points": [["0", "1"], ["1/4", "3/4"], ["1/2", "1/2"], ["1", "0"]]
+  },
+  "quantum-instruments-records-feedforward": {
+    "ko": {"story": "계산 기저 측정에서 1을 읽을 때만 비트 반전을 합니다. 두 기록 모두 마지막 큐비트를 0으로 보내는지 보세요.", "input": "1 기록 확률", "output": "마지막 0 확률"},
+    "en": {"story": "Measure in the computational basis and flip only after reading one. Check the final zero probability over both records.", "input": "Probability of record one", "output": "Final zero probability"},
+    "tex": "y=(1-x)+x",
+    "points": [["0", "1"], ["1/2", "1"], ["1", "1"]]
+  },
+  "classical-quantum-ensembles-holevo-information": {
+    "ko": {"story": "서로 직교하는 상태를 같은 확률로 준비하면 측정으로 라벨 전체를 읽을 수 있습니다. 상태 수가 늘 때 정보를 비교하세요.", "input": "직교 상태 수", "output": "홀레보 정보 (비트)"},
+    "en": {"story": "Equiprobable orthogonal preparations allow perfect label readout. Compare the Holevo information as the number of states grows.", "input": "Orthogonal states", "output": "Holevo information (bits)"},
+    "tex": "\\chi=\\log_2 x",
+    "points": [["2", "1"], ["4", "2"], ["8", "3"]]
+  },
+  "no-cloning-bb84-information-disturbance": {
+    "ko": {"story": "두 순수상태를 완전히 복제할 수 있다고 가정합니다. 원본 내적의 크기와 두 복사본 내적의 크기가 같은지 확인하세요.", "input": "원본 겹침", "output": "복사본 쌍 겹침"},
+    "en": {"story": "Suppose two pure states were cloned perfectly. Compare their original overlap magnitude with that of the two-copy outputs.", "input": "Original overlap", "output": "Two-copy overlap"},
+    "tex": "y=\\lvert\\langle a|b\\rangle\\rvert^2=x^2",
+    "points": [["0", "0"], ["1/2", "1/4"], ["1", "1"]]
+  },
+  "teleportation-superdense-coding-resources": {
+    "ko": {"story": "이상적인 큐비트 순간이동을 독립적으로 반복합니다. 벨 측정의 네 결과 중 하나를 알리는 데 매번 두 비트가 필요합니다.", "input": "순간이동 횟수", "output": "고전 통신 비트"},
+    "en": {"story": "Repeat ideal qubit teleportation independently. Each Bell measurement uses two classical bits to report one of four outcomes.", "input": "Teleports", "output": "Classical bits"},
+    "tex": "y=2x",
+    "points": [["1", "2"], ["2", "4"], ["3", "6"]]
+  },
+  "quantum-error-correction-syndrome-knill-laflamme": {
+    "ko": {"story": "세 비트 반복 부호를 비트 반전 오류에 사용합니다. 각 위치에서 독립적으로 뒤집힐 때 두 곳 이상이 뒤집힐 확률을 보세요.", "input": "개별 반전 확률", "output": "논리 오류 확률"},
+    "en": {"story": "Use the three-bit repetition code against independent bit flips. Logical decoding fails if at least two positions flip.", "input": "Individual flip probability", "output": "Logical error probability"},
+    "tex": "y=3x^2(1-x)+x^3",
+    "points": [["0", "0"], ["1/4", "5/32"], ["1/2", "1/2"]]
+  },
+  "scalar-field-action-boundary-variation": {
+    "ko": {"story": "길이 1인 줄의 양 끝 변위 차를 바꿉니다. 직선 모양에서는 기울기 에너지를 손으로 계산할 수 있습니다.", "input": "끝점 차", "output": "기울기 에너지"},
+    "en": {"story": "Vary the displacement difference across a unit string. For a straight profile and unit tension the gradient energy is easy to compute.", "input": "Endpoint difference", "output": "Gradient energy"},
+    "tex": "y=\\tfrac12\\int_0^1 x^2\\,dt",
+    "points": [["-1", "1/2"], ["0", "0"], ["1", "1/2"], ["2", "2"]]
+  },
+  "graph-u1-local-frames-wilson-loops": {
+    "ko": {"story": "고리의 링크 위상들을 더해 얻은 순위상을 반 바퀴 단위로 바꿉니다. 윌슨 고리의 실수부를 읽으세요.", "input": "순위상 (반 바퀴)", "output": "고리의 실수부"},
+    "en": {"story": "Vary the net link phase around a loop in half turns. Read the real part of its Wilson product.", "input": "Net half turns", "output": "Real loop value"},
+    "tex": "y=\\Re e^{i\\pi x}",
+    "points": [["0", "1"], ["1/2", "0"], ["1", "-1"], ["2", "1"]]
+  },
+  "gauge-orbits-tree-fixing-boundary-anchors": {
+    "ko": {"story": "연결된 나무에서 뿌리의 국소 프레임 하나를 고정합니다. 남은 꼭짓점마다 나무 링크 하나를 고정할 자유가 있습니다.", "input": "꼭짓점 수", "output": "고정할 나무 링크"},
+    "en": {"story": "Fix the root frame of a connected tree. Each remaining vertex supplies a freedom to fix one tree link.", "input": "Vertices", "output": "Tree links to fix"},
+    "tex": "y=x-1",
+    "points": [["2", "1"], ["3", "2"], ["4", "3"]]
+  },
+  "graph-gauss-constraints-physical-phase-space": {
+    "ko": {"story": "한 꼭짓점에서 들어오는 플럭스가 2입니다. 나가는 플럭스를 바꾸고 가우스 제약이 요구하는 전하를 읽으세요.", "input": "나가는 플럭스", "output": "필요 전하"},
+    "en": {"story": "Two units of flux enter a vertex. Vary the outgoing flux and read the charge required by the graph Gauss constraint.", "input": "Outgoing flux", "output": "Required charge"},
+    "tex": "y=x-2",
+    "points": [["1", "-1"], ["2", "0"], ["3", "1"]]
+  },
+  "regular-perturbation-residual-certificates": {
+    "ko": {"story": "약한 비선형 식에서 선형 해 1을 근사로 씁니다. 원래 식에 다시 넣어 남는 잔차를 확인하세요.", "input": "비선형 계수", "output": "근사 잔차"},
+    "en": {"story": "Use the linear solution one in a weakly nonlinear equation. Substitute it into the original equation to read its residual.", "input": "Nonlinear coefficient", "output": "Residual"},
+    "tex": "F(u)=u+xu^3-1,\\quad y=F(1)",
+    "points": [["0", "0"], ["1/8", "1/8"], ["1/4", "1/4"], ["1/2", "1/2"]]
+  },
+  "finite-gaussian-field-sources-connected-correlations": {
+    "ko": {"story": "분산 2인 중심 가우시안 장 한 성분에 선형 소스를 겁니다. 소스의 부호에 따라 평균 이동 방향도 뒤집힙니다.", "input": "소스", "output": "이동한 평균"},
+    "en": {"story": "Apply a linear exponential tilt to a centred Gaussian field component of variance two. Reversing the source reverses its mean shift.", "input": "Source", "output": "Tilted mean"},
+    "tex": "W(x)=x^2,\\quad y=W'(x)=2x",
+    "points": [["-1", "-2"], ["0", "0"], ["1", "2"]]
+  },
+  "spatial-spectra-decay-and-correlation-length": {
+    "ko": {"story": "격자에서 한 칸 멀어질 때마다 상관이 절반이 되는 모형입니다. 상관 길이가 유한하면 먼 두 점의 연관은 작아집니다.", "input": "격자 거리", "output": "정규화 상관"},
+    "en": {"story": "In this lattice model correlation halves per site. Compare how a finite correlation length suppresses distant pairs.", "input": "Site separation", "output": "Normalized correlation"},
+    "tex": "y=2^{-x}",
+    "points": [["0", "1"], ["1", "1/2"], ["2", "1/4"], ["3", "1/8"]]
+  },
+  "brownian-bridge-time-slicing-measure": {
+    "ko": {"story": "양 끝이 0인 단위 시간 표준 브라운 다리를 봅니다. 끝점에서는 고정되지만 중간에는 흔들릴 수 있습니다.", "input": "시간", "output": "위치 분산"},
+    "en": {"story": "A standard Brownian bridge is pinned to zero at both ends of a unit interval. Its middle can still fluctuate.", "input": "Time", "output": "Position variance"},
+    "tex": "y=x(1-x)",
+    "points": [["0", "0"], ["1/4", "3/16"], ["1/2", "1/4"], ["1", "0"]]
+  },
+  "euclidean-quantum-kernels-and-time-slicing": {
+    "ko": {"story": "자유입자의 유클리드 커널에서 확산 분산이 시간에 비례합니다. 단위를 골라 분산 증가율을 1로 두세요.", "input": "유클리드 시간", "output": "커널 분산"},
+    "en": {"story": "The free Euclidean kernel spreads like a Gaussian. Choose units giving unit variance growth per unit Euclidean time.", "input": "Euclidean time", "output": "Kernel variance"},
+    "tex": "K\\propto e^{-q^2/(2x)},\\quad y=x",
+    "points": [["1/2", "1/2"], ["1", "1"], ["2", "2"]]
+  },
+  "real-time-phase-and-classical-limit": {
+    "ko": {"story": "같은 크기의 두 경로 진폭 사이 위상차를 바꿉니다. 합의 제곱 크기는 상대 위상에 따라 커지거나 사라집니다.", "input": "위상차 (반 바퀴)", "output": "합의 제곱 크기"},
+    "en": {"story": "Vary the relative phase of two unit path amplitudes. Their squared resultant can grow or vanish.", "input": "Phase difference (half turns)", "output": "Squared resultant"},
+    "tex": "y=\\lvert1+e^{i\\pi x}\\rvert^2",
+    "points": [["0", "4"], ["1/2", "2"], ["1", "0"]]
+  },
+  "finite-field-measure-and-thermal-free-energy": {
+    "ko": {"story": "에너지가 같은 상태가 여러 개 있습니다. 온도와 볼츠만 상수를 1로 두면 상태 수가 자유에너지를 낮춥니다.", "input": "상태 수", "output": "자유에너지 감소 ($\\ln 2$ 단위)"},
+    "en": {"story": "Count degenerate zero-energy states at unit thermal energy. More states lower the free energy through entropy.", "input": "States", "output": "Free-energy drop (units of $\\ln 2$)"},
+    "tex": "F=-\\ln x,\\quad y=-F/\\ln 2",
+    "points": [["1", "0"], ["2", "1"], ["4", "2"], ["8", "3"]]
+  },
+  "finite-quartic-scalar-gibbs-fields": {
+    "ko": {"story": "한 장 성분의 사차 에너지 항을 살펴보세요. 진폭을 두 배로 하면 큰 진폭을 누르는 비용이 급격히 커집니다.", "input": "장 진폭", "output": "사차 에너지"},
+    "en": {"story": "Isolate a single field component's quartic energy term. Doubling its amplitude sharply increases the cost of a large fluctuation.", "input": "Field amplitude", "output": "Quartic energy"},
+    "tex": "y=x^4/4",
+    "points": [["-1", "1/4"], ["0", "0"], ["1", "1/4"], ["2", "4"]]
+  },
+  "connected-generators-and-legendre-effective-actions": {
+    "ko": {"story": "가우시안 생성함수의 르장드르 변환에서는 소스와 평균이 짝을 이룹니다. 정지 조건으로 구한 유효 작용을 보세요.", "input": "평균장", "output": "유효 작용"},
+    "en": {"story": "For a unit-variance Gaussian generator, source and mean are conjugate. Read the effective action at the maximizing source.", "input": "Mean field", "output": "Effective action"},
+    "tex": "y=\\sup_J(Jx-J^2/2)=x^2/2",
+    "points": [["-1", "1/2"], ["0", "0"], ["1", "1/2"], ["2", "2"]]
+  },
+  "criticality-universality-and-finite-size-scaling": {
+    "ko": {"story": "상관 길이가 격자 한 변의 절반인 유한 계들을 비교합니다. 크기를 바꿔도 무차원 비가 겹치는 예입니다.", "input": "계 크기", "output": "상관 길이 비"},
+    "en": {"story": "Compare finite systems whose correlation length equals half the side length. Their dimensionless ratios collapse to one value.", "input": "System size", "output": "Correlation-length ratio"},
+    "tex": "\\xi=x/2,\\quad y=\\xi/x",
+    "points": [["4", "1/2"], ["8", "1/2"], ["16", "1/2"]]
+  },
+  "renormalization-and-real-space-coarse-graining": {
+    "ko": {"story": "두 스핀을 합쳐 블록 자화를 만듭니다. 자화가 0일 때는 서로 다른 미시배치 두 개가 같은 블록으로 묶입니다.", "input": "블록 자화", "output": "배치 수"},
+    "en": {"story": "Combine two spins into block magnetization. Two distinct microscopic configurations give the zero block value.", "input": "Block magnetization", "output": "Multiplicity"},
+    "tex": "y=\\binom{2}{(x+2)/2}",
+    "points": [["-2", "1"], ["0", "2"], ["2", "1"]]
+  },
+  "effective-theory-heavy-mode-matching": {
+    "ko": {"story": "무거운 좌표의 에너지를 최소화해 제거합니다. 가벼운 좌표가 정해졌을 때 무거운 좌표가 따라가는 값을 읽으세요.", "input": "가벼운 좌표", "output": "최적 무거운 좌표"},
+    "en": {"story": "Eliminate a heavy coordinate by minimizing its quadratic energy. Fix the light coordinate and read the heavy coordinate's response.", "input": "Light coordinate", "output": "Minimizing heavy coordinate"},
+    "tex": "E(h)=2h^2-xh,\\quad y=x/4",
+    "points": [["-2", "-1/2"], ["0", "0"], ["2", "1/2"], ["4", "1"]]
+  },
+  "scale-separation-memory-and-adiabatic-elimination": {
+    "ko": {"story": "빠른 변수의 초기 흔적이 반감기마다 절반이 됩니다. 몇 반감기가 지나야 이 기억을 무시할 만한지 비교하세요.", "input": "빠른 반감기 수", "output": "남은 기억 비율"},
+    "en": {"story": "The imprint of a fast initial condition halves every half-life. Compare how much memory remains after the fast transient.", "input": "Fast half-lives", "output": "Memory fraction"},
+    "tex": "y=2^{-x}",
+    "points": [["0", "1"], ["1", "1/2"], ["2", "1/4"], ["4", "1/16"]]
+  },
+  "special-relativity-lorentz-boosts": {
+    "ko": {"story": "같은 장소에서 일어나는 두 사건의 고유 시간은 1입니다. 움직이는 관측자에게 측정되는 시간 간격을 비교하세요.", "input": "속도 비 $v/c$", "output": "관측 시간 간격"},
+    "en": {"story": "Two events at the same rest-frame location have unit proper-time separation. Compare the interval seen in boosted frames.", "input": "Speed fraction", "output": "Coordinate time"},
+    "tex": "y=1/\\sqrt{1-x^2}",
+    "points": [["0", "1"], ["3/5", "5/4"], ["4/5", "5/3"]]
+  },
+  "minkowski-metric-and-proper-time": {
+    "ko": {"story": "빛의 속도를 1로 두고 좌표 시간 5인 이동을 봅니다. 공간 이동이 커질수록 관성 시계의 고유 시간은 줄어듭니다.", "input": "공간 이동", "output": "고유 시간"},
+    "en": {"story": "Use light speed one and coordinate time five. Greater spatial displacement shortens inertial proper time.", "input": "Displacement", "output": "Proper time"},
+    "tex": "y=\\sqrt{25-x^2}",
+    "points": [["0", "5"], ["3", "4"], ["4", "3"]]
+  },
+  "light-cones-and-causal-order": {
+    "ko": {"story": "빛의 속도가 1일 때 시간 2 뒤의 사건을 봅니다. 간격 제곱의 부호로 빛원뿔 안과 밖을 가릅니다.", "input": "공간 거리", "output": "간격 제곱"},
+    "en": {"story": "At coordinate time two with light speed one, inspect the signed interval squared. Its sign identifies inside, on or outside the light cone.", "input": "Spatial distance", "output": "Interval squared"},
+    "tex": "y=2^2-x^2",
+    "points": [["0", "4"], ["1", "3"], ["2", "0"], ["3", "-5"]]
+  },
+  "relativistic-kinematics-four-momentum": {
+    "ko": {"story": "정지 질량과 빛의 속도를 1로 둡니다. 운동량을 바꾸면 에너지 제곱과 운동량 제곱의 차는 일정합니다.", "input": "운동량", "output": "에너지 제곱"},
+    "en": {"story": "Set rest mass and light speed to one. Change momentum and compare squared energies along the mass shell.", "input": "Momentum", "output": "Energy squared"},
+    "tex": "y=1+x^2",
+    "points": [["0", "1"], ["1", "2"], ["2", "5"], ["3", "10"]]
+  },
+  "curvature-covariant-derivatives-and-holonomy": {
+    "ko": {"story": "곡률이 일정한 곡면의 작은 고리를 따라 벡터를 옮깁니다. 양의 방향 회전각은 둘러싼 곡률의 적분입니다.", "input": "둘러싼 넓이", "output": "회전각 (rad)"},
+    "en": {"story": "Parallel transport around a positively oriented simple loop on a unit-curvature surface. The holonomy angle equals enclosed curvature modulo a turn.", "input": "Enclosed area", "output": "Rotation (rad)"},
+    "tex": "y=\\int_S K\\,dA=x\\pmod{2\\pi}",
+    "points": [["1/4", "1/4"], ["1/2", "1/2"], ["1", "1"]]
+  },
+  "geodesics-straight-lines-and-great-circles": {
+    "ko": {"story": "반지름 2인 구에서 대권의 짧은 호를 따라갑니다. 중심각을 바꾸면 이동 길이가 비례합니다.", "input": "중심각 (rad)", "output": "호 길이"},
+    "en": {"story": "Walk the shorter great-circle arc on a sphere of radius two. Distance scales with the subtended central angle.", "input": "Central angle (rad)", "output": "Arc length"},
+    "tex": "y=2x",
+    "points": [["0", "0"], ["1/2", "1"], ["1", "2"], ["2", "4"]]
+  },
+  "einstein-equations-trace-and-sources": {
+    "ko": {"story": "압력이 같은 세 공간 방향은 에너지-운동량 텐서의 대각합에 함께 들어갑니다. 시간 부호가 양인 관례에서 밀도를 3으로 고정하세요.", "input": "등방 압력", "output": "대각합"},
+    "en": {"story": "Three equal spatial pressures enter the stress-energy trace. Use the time-positive convention and fix energy density at three.", "input": "Isotropic pressure", "output": "Trace"},
+    "tex": "y=T^\\mu{}_{\\mu}=3-3x",
+    "points": [["0", "3"], ["1/2", "3/2"], ["1", "0"], ["2", "-3"]]
+  },
+  "spacetime-observation-and-redshift": {
+    "ko": {"story": "정적 시공간에서 수신자 위치의 시간 인자를 1로 둡니다. 송신자 위치의 인자를 바꾸고 같은 원자선의 주파수 비를 보세요.", "input": "송신자 시계의 시간 지연 계수", "output": "수신 대 송신 주파수"},
+    "en": {"story": "In a static spacetime set the receiver lapse to one. Change the emitter lapse and compare the received and emitted frequencies for stationary observers.", "input": "Emitter lapse", "output": "Received-to-emitted frequency"},
+    "tex": "y=\\alpha_e/\\alpha_r=x",
+    "points": [["1/4", "1/4"], ["1/2", "1/2"], ["1", "1"]]
+  },
+  "accelerated-coordinates-and-invariant-readings": {
+    "ko": {"story": "린들러 좌표에서 기준 위치 시계의 속도를 1로 둡니다. 지평선 위쪽에서 위치에 따른 정지 시계의 속도를 비교하세요.", "input": "무차원 높이", "output": "상대 시계 속도"},
+    "en": {"story": "Normalize the Rindler reference clock rate to one. Compare stationary clock rates at positions above the horizon.", "input": "Dimensionless height", "output": "Relative clock rate"},
+    "tex": "x=az/c^2,\\quad y=1+x",
+    "points": [["-1/2", "1/2"], ["0", "1"], ["1/2", "3/2"]]
+  },
+  "weak-field-orbital-clock-approximation": {
+    "ko": {"story": "약한 장에서 두 정지 시계의 높이 차만 바꿉니다. 균일 중력의 일차 근사에서 높이 차가 두 배면 주파수 차도 두 배입니다.", "input": "높이 차 (m)", "output": "일차 변화 ($g\\,\\mathrm{m}/c^2$ 단위)"},
+    "en": {"story": "Vary only the height difference of two stationary clocks in weak uniform gravity. The first-order fractional rate shift scales with height.", "input": "Height difference (m)", "output": "First-order shift in units of $g\\,\\mathrm{m}/c^2$"},
+    "tex": "\\Delta f/f\\simeq g\\Delta h/c^2",
+    "points": [["-1", "-1"], ["0", "0"], ["1", "1"], ["2", "2"]]
+  },
+  "lattice-vibrations-and-phonon-dispersion": {
+    "ko": {"story": "단원자 격자의 음향 가지에서 파수가 커지면 모드의 복원력이 달라집니다. 정규화한 진동수 제곱을 비교하세요.", "input": "파수 ($\\pi/a$ 단위)", "output": "정규화 진동수 제곱"},
+    "en": {"story": "On a monatomic chain's acoustic branch the restoring force depends on wave number. Read squared frequency relative to its zone-edge value.", "input": "Wave number (units of $\\pi/a$)", "output": "Normalized squared frequency"},
+    "tex": "y=\\sin^2(\\pi x/2)",
+    "points": [["0", "0"], ["1/2", "1/2"], ["1", "1"]]
+  },
+  "electronic-bands-in-a-dimerized-chain": {
+    "ko": {"story": "두 결합 세기가 같은 지점에서 이량체 사슬의 밴드 간격이 닫힙니다. 한 결합을 1로 고정하고 다른 결합을 바꾸세요.", "input": "둘째 결합", "output": "밴드 간격"},
+    "en": {"story": "The dimerized chain's band gap closes when the hoppings match. Fix one positive hopping at one and change the other.", "input": "Second hopping", "output": "Band gap"},
+    "tex": "y=2\\lvert1-x\\rvert",
+    "points": [["1/2", "1"], ["1", "0"], ["3/2", "1"], ["2", "2"]]
+  },
+  "photodiode-circuits-and-sensor-bandwidth": {
+    "ko": {"story": "단일 RC 저역통과 수신기의 차단 주파수를 기준으로 측정합니다. 입력 주파수가 올라가면 전달되는 전력 비가 줄어듭니다.", "input": "주파수 비", "output": "이득 제곱"},
+    "en": {"story": "Use a single-pole RC receiver and measure frequency relative to cutoff. Higher frequency reduces the squared magnitude response.", "input": "Frequency ratio", "output": "Squared gain"},
+    "tex": "y=1/(1+x^2)",
+    "points": [["0", "1"], ["1", "1/2"], ["2", "1/5"], ["3", "1/10"]]
+  },
+  "photonic-interferometers-and-matrix-products": {
+    "ko": {"story": "균형 간섭계의 두 경로에 상대 위상을 줍니다. 보존되는 전체 출력 중 밝은 포트의 몫을 보세요.", "input": "위상차 (반 바퀴)", "output": "포트 전력 비"},
+    "en": {"story": "Apply a relative phase in a balanced lossless interferometer. Read the fraction of power at the bright port.", "input": "Phase difference (half turns)", "output": "Port power fraction"},
+    "tex": "y=(1+\\cos(\\pi x))/2",
+    "points": [["0", "1"], ["1/2", "1/2"], ["1", "0"]]
+  },
+  "photodiode-noise-and-equivalent-bandwidth": {
+    "ko": {"story": "백색 잡음의 전력 스펙트럼 밀도가 일정하면 대역폭을 넓힐수록 측정 분산이 커집니다.", "input": "등가 대역폭", "output": "분산 (밀도 2)"},
+    "en": {"story": "White noise of constant one-sided power spectral density contributes more variance over a wider equivalent noise bandwidth.", "input": "Equivalent bandwidth", "output": "Variance at density two"},
+    "tex": "y=2x",
+    "points": [["1", "2"], ["2", "4"], ["4", "8"]]
+  },
+  "memory-traffic-and-the-roofline": {
+    "ko": {"story": "메모리 대역폭이 2이고 계산 정점이 8인 장치를 봅니다. 연산 집약도를 높여도 정점 이후 처리량은 멈춥니다.", "input": "연산 집약도", "output": "처리량 상한"},
+    "en": {"story": "A device has bandwidth two and compute ceiling eight in consistent units. Raise operational intensity and locate the throughput plateau.", "input": "Operational intensity", "output": "Throughput ceiling"},
+    "tex": "y=\\min(8,2x)",
+    "points": [["1", "2"], ["2", "4"], ["4", "8"], ["8", "8"]]
+  },
+  "energy-per-task-and-thermal-cost": {
+    "ko": {"story": "같은 총 에너지 12J로 처리한 작업 수를 바꿉니다. 작업당 에너지를 비교하려면 분모도 기록해야 합니다.", "input": "처리한 작업", "output": "작업당 J"},
+    "en": {"story": "Use twelve joules total and vary the number of completed tasks. Comparing energy per task requires recording the denominator.", "input": "Tasks completed", "output": "Joules per task"},
+    "tex": "y=12/x",
+    "points": [["1", "12"], ["2", "6"], ["3", "4"], ["4", "3"]]
+  },
+  "landauer-erasure-and-its-assumptions": {
+    "ko": {"story": "같은 온도에서 독립인 공정 비트를 이상적으로 지웁니다. 지울 정보량에 비례해 란다우어 하한이 늘어납니다.", "input": "지운 비트", "output": "열 하한 ($k_B T\\ln 2$ 단위)"},
+    "en": {"story": "Ideally erase independent unbiased bits at fixed temperature. The Landauer lower bound scales with the information erased.", "input": "Erased bits", "output": "Heat bound (units of $k_B T\\ln 2$)"},
+    "tex": "Q_{\\min}=xk_BT\\ln 2",
+    "points": [["1", "1"], ["2", "2"], ["3", "3"]]
+  },
+  "energy-bounds-and-system-measurements": {
+    "ko": {"story": "이론적 최소 에너지가 같은 작업을 비교합니다. 시스템 경계에서 측정한 에너지와 하한의 비를 구하세요.", "input": "측정 에너지", "output": "하한 대비 배수"},
+    "en": {"story": "Compare tasks with the same theoretical minimum of two energy units. Read the ratio of system-boundary energy to that lower bound.", "input": "Measured energy", "output": "Multiple of bound"},
+    "tex": "y=x/2",
+    "points": [["2", "1"], ["4", "2"], ["8", "4"]]
+  },
+  "physical-computing-validation-by-ablation": {
+    "ko": {"story": "물리 연산기의 목표 출력은 2입니다. 교정 전후 출력에 같은 제곱 오차 기준을 적용하세요.", "input": "측정 출력", "output": "제곱 오차"},
+    "en": {"story": "A physical accelerator should output two. Use the same squared-error readout to compare measured outputs across ablations.", "input": "Measured output", "output": "Squared error"},
+    "tex": "y=(x-2)^2",
+    "points": [["1", "1"], ["2", "0"], ["3", "1"], ["4", "4"]]
+  },
+  "forward-and-inverse-maps-for-cooling": {
+    "ko": {"story": "냉각 실험에서 주변과의 초기 온도 차를 8로 고정합니다. 남은 차이로부터 몇 반감기가 지났는지 복원하세요.", "input": "남은 온도 차", "output": "지난 반감기"},
+    "en": {"story": "Start with excess temperature eight in an exponential cooling experiment. Infer elapsed half-lives from the remaining excess.", "input": "Remaining excess", "output": "Half-lives elapsed"},
+    "tex": "y=\\log_2(8/x)",
+    "points": [["1", "3"], ["2", "2"], ["4", "1"], ["8", "0"]]
+  },
+  "ill-posedness-and-singular-modes": {
+    "ko": {"story": "특이값이 작은 측정 모드에서 오차 1을 역으로 복원합니다. 특이값을 줄일 때 복원 오차가 커지는 방향을 보세요.", "input": "특이값", "output": "복원 오차"},
+    "en": {"story": "Invert a unit measurement error along a singular mode. Reducing its positive singular value amplifies recovery error.", "input": "Singular value", "output": "Recovery error"},
+    "tex": "y=1/x",
+    "points": [["1/8", "8"], ["1/4", "4"], ["1/2", "2"], ["1", "1"]]
+  },
+  "parameter-identifiability-and-sensor-design": {
+    "ko": {"story": "첫 센서는 첫 매개변수만 봅니다. 둘째 센서에 둘째 매개변수 감도가 생기면 두 방향을 구별할 수 있습니다.", "input": "둘째 방향 감도", "output": "감도행렬 랭크"},
+    "en": {"story": "The first sensor sees only parameter one. Giving a second sensor sensitivity to parameter two can make both directions identifiable.", "input": "Second-direction sensitivity", "output": "Sensitivity rank"},
+    "tex": "y=\\operatorname{rank}\\begin{pmatrix}1&0\\\\1&x\\end{pmatrix}",
+    "points": [["-1", "2"], ["0", "1"], ["1", "2"]]
+  },
+  "tikhonov-regularization-and-noise-gain": {
+    "ko": {"story": "특이값 1인 모드에서 티호노프 벌점을 늘립니다. 잡음과 신호 모두에 작용하는 복원 이득을 읽으세요.", "input": "벌점", "output": "복원 이득"},
+    "en": {"story": "Increase the Tikhonov penalty for a unit singular value. The recovery gain acts on signal and measurement noise alike.", "input": "Penalty coefficient", "output": "Recovery gain"},
+    "tex": "y=1/(1+x)",
+    "points": [["0", "1"], ["1", "1/2"], ["3", "1/4"]]
+  },
+  "gaussian-bayesian-inversion": {
+    "ko": {"story": "사전평균 0, 사전분산과 잡음분산이 모두 1인 직접 관측입니다. 관측값을 바꾸면 사후평균은 절반만 움직입니다.", "input": "관측값", "output": "사후평균"},
+    "en": {"story": "Observe a scalar directly with zero prior mean and unit prior and noise variances. The posterior mean moves halfway toward each reading.", "input": "Observation", "output": "Posterior mean"},
+    "tex": "y=(0+x)/2",
+    "points": [["-2", "-1"], ["0", "0"], ["2", "1"], ["4", "2"]]
+  },
+  "discrete-adjoint-for-terminal-control": {
+    "ko": {"story": "상태가 매 단계 두 배가 되는 모형에서 초기 제어 입력을 한 번 더합니다. 종단 상태에 미치는 영향은 남은 단계 수에 따라 커집니다.", "input": "남은 두 배 단계", "output": "종단 민감도"},
+    "en": {"story": "Inject a unit control perturbation before repeated state doublings. Read its terminal effect as the number of subsequent steps changes.", "input": "Subsequent doublings", "output": "Terminal sensitivity"},
+    "tex": "y=2^x",
+    "points": [["0", "1"], ["1", "2"], ["2", "4"], ["3", "8"]]
+  },
+  "scalar-kalman-data-assimilation": {
+    "ko": {"story": "관측 잡음분산은 1입니다. 사전분산이 클수록 칼만 갱신에서 새 관측에 더 큰 가중치를 줍니다.", "input": "사전분산", "output": "칼만 이득"},
+    "en": {"story": "Measurement noise variance is one. A more uncertain prior gives a larger Kalman weight to the new observation.", "input": "Prior variance", "output": "Kalman gain"},
+    "tex": "y=x/(x+1)",
+    "points": [["0", "0"], ["1", "1/2"], ["3", "3/4"]]
+  },
+  "optimal-sensor-allocation": {
+    "ko": {"story": "한 매개변수를 독립 센서로 반복 측정합니다. 한 번의 분산이 4이면 평균의 분산은 센서 수에 따라 줄어듭니다.", "input": "할당 센서 수", "output": "평균 분산"},
+    "en": {"story": "Allocate independent equally noisy sensors to one parameter. With variance four per reading, compare the variance of their average.", "input": "Allocated sensors", "output": "Variance of mean"},
+    "tex": "y=4/x",
+    "points": [["1", "4"], ["2", "2"], ["4", "1"]]
+  },
+  "correlation-in-measurement-uncertainty": {
+    "ko": {"story": "분산 1인 두 센서의 오차를 평균냅니다. 양의 상관이 강하면 평균을 내도 공유 잡음이 남습니다.", "input": "상관계수", "output": "평균 오차 분산"},
+    "en": {"story": "Average two unit-variance sensor errors. Positive correlation leaves more shared noise after averaging.", "input": "Correlation", "output": "Variance of average"},
+    "tex": "y=(1+x)/2",
+    "points": [["-1", "0"], ["0", "1/2"], ["1", "1"]]
+  },
+  "observation-and-dynamics-residuals": {
+    "ko": {"story": "모형이 예측한 다음 상태는 3입니다. 후보 궤적이 제시한 다음 상태에서 예측을 빼면 동역학 잔차입니다.", "input": "후보 상태", "output": "동역학 잔차"},
+    "en": {"story": "A transition model predicts next state three. Subtract this prediction from the candidate trajectory's next state to obtain its dynamics residual.", "input": "Candidate state", "output": "Dynamics residual"},
+    "tex": "y=x-3",
+    "points": [["1", "-2"], ["3", "0"], ["5", "2"]]
+  },
+  "regime-dependent-model-discrepancy": {
+    "ko": {"story": "기본 모형은 모든 조건에서 2를 예측합니다. 특정 조건에서만 기준보다 큰 관측이 반복되면 모형 차이를 의심할 수 있습니다.", "input": "조건별 관측 평균", "output": "평균 잔차"},
+    "en": {"story": "A baseline predicts two in every regime. Repeated positive residuals in one regime can motivate a discrepancy model.", "input": "Regime mean observation", "output": "Mean residual"},
+    "tex": "y=x-2",
+    "points": [["1", "-1"], ["2", "0"], ["4", "2"]]
+  },
+  "hypotheses-and-testable-research-questions": {
+    "ko": {"story": "오차가 3 이하라는 가설에 대해 한 번의 시험에서 기준 초과량을 기록합니다. 양의 초과량은 기준을 얼마나 어겼는지 알려줍니다.", "input": "관측 오차", "output": "기준 초과량"},
+    "en": {"story": "Test a claim that error is at most three. Positive excess records how much a single case violates the threshold.", "input": "Observed error", "output": "Excess above limit"},
+    "tex": "y=\\max(0,x-3)",
+    "points": [["1", "0"], ["3", "0"], ["4", "1"], ["6", "3"]]
+  },
+  "related-work-and-contribution-evidence": {
+    "ko": {"story": "가장 가까운 선행 방법과 똑같은 네 사례를 평가합니다. 공동 성공은 양쪽에서 빠지고 서로 다른 성공만 개선량에 남습니다.", "input": "새 방법 성공 수", "output": "성공률 차이"},
+    "en": {"story": "Evaluate two methods on four matched cases. Holding baseline successes at two, compare the difference in success rates.", "input": "New successes", "output": "Rate difference"},
+    "tex": "y=(x-2)/4",
+    "points": [["1", "-1/4"], ["2", "0"], ["3", "1/4"], ["4", "1/2"]]
+  },
+  "assumptions-and-aggregation-counterexamples": {
+    "ko": {"story": "두 집단의 개선량은 각각 +1과 −1입니다. 둘째 집단 크기를 1로 고정하고 첫째의 크기를 바꾸면 사례 가중 평균이 달라집니다.", "input": "첫 집단 크기", "output": "사례 가중 개선"},
+    "en": {"story": "Two groups improve by plus one and minus one. Keep the second group size at one and vary the first to see the case-weighted average change.", "input": "First group size", "output": "Case-weighted improvement"},
+    "tex": "y=(x-1)/(x+1)",
+    "points": [["1", "0"], ["2", "1/3"], ["3", "1/2"]]
+  },
+  "baselines-and-matched-compute-budgets": {
+    "ko": {"story": "총 계산 예산이 12일 때 실행당 비용을 바꿉니다. 같은 예산이어도 비교할 수 있는 실행 수가 달라집니다.", "input": "실행당 비용", "output": "가능한 실행"},
+    "en": {"story": "Keep the total compute budget at twelve. Cost per run changes how many complete runs fit into a matched budget.", "input": "Cost per run", "output": "Completed runs"},
+    "tex": "y=\\lfloor12/x\\rfloor",
+    "points": [["2", "6"], ["3", "4"], ["4", "3"], ["5", "2"]]
+  },
+  "ablations-and-randomized-negative-controls": {
+    "ko": {"story": "전체 모형의 점수 8을 고정하고 구성요소를 제거한 점수를 바꿉니다. 차이의 부호로 제거가 성능을 높였는지도 읽을 수 있습니다.", "input": "제거 후 점수", "output": "점수 하락"},
+    "en": {"story": "Fix the full model score at eight and vary the ablated score. A negative drop indicates the ablation improved this score.", "input": "Ablated score", "output": "Score drop"},
+    "tex": "y=8-x",
+    "points": [["6", "2"], ["8", "0"], ["9", "-1"]]
+  },
+  "seeds-uncertainty-and-paired-sign-tests": {
+    "ko": {"story": "동률 없는 짝 비교에서 공정한 부호라는 귀무가설을 둡니다. 관측한 모든 부호가 양수일 단측 확률을 비교하세요.", "input": "짝 수", "output": "전부 양수일 확률"},
+    "en": {"story": "Under independent fair signs with no ties, compare the one-sided probability that every paired difference is positive.", "input": "Pairs", "output": "All-positive probability"},
+    "tex": "y=2^{-x}",
+    "points": [["2", "1/4"], ["3", "1/8"], ["4", "1/16"], ["5", "1/32"]]
+  },
+  "availability-leakage-and-reproducible-evaluation": {
+    "ko": {"story": "예측 마감이 시각 5일 때 특성의 도착 시간을 바꿉니다. 마감에 이미 도착한 값만 재현 가능한 예측에 씁니다.", "input": "도착 시각", "output": "사용 가능하면 1"},
+    "en": {"story": "A forecast is issued at time five. Only features that have already arrived by that deadline can enter the reproducible prediction.", "input": "Arrival time", "output": "Availability indicator"},
+    "tex": "y=\\mathbf1_{x\\le5}",
+    "points": [["3", "1"], ["5", "1"], ["6", "0"]]
+  },
+  "dimensions-limits-and-convergence-checks": {
+    "ko": {"story": "오차가 간격의 제곱에 비례한다고 가정합니다. 기준 간격을 반으로 나눴을 때 남는 상대 오차를 점검하세요.", "input": "기준 대비 간격", "output": "기준 대비 오차"},
+    "en": {"story": "Assume error scales with step width squared. Compare relative errors after refining the reference step.", "input": "Relative step size", "output": "Relative error"},
+    "tex": "y=x^2",
+    "points": [["1/4", "1/16"], ["1/2", "1/4"], ["1", "1"]]
+  },
+  "theorems-evidence-and-working-hypotheses": {
+    "ko": {"story": "유한한 세 사례에서 주장을 점검합니다. 통과 수와 전체에 대한 증명을 구별하며 반례가 남기는 결과를 읽으세요.", "input": "실패 사례", "output": "통과 비율"},
+    "en": {"story": "Check a claim on three finite cases. One counterexample refutes a universal claim, while passing these cases alone does not prove it.", "input": "Failed checks", "output": "Observed pass rate"},
+    "tex": "y=(3-x)/3",
+    "points": [["0", "1"], ["1", "2/3"], ["2", "1/3"], ["3", "0"]]
+  },
+  "negative-results-and-research-records": {
+    "ko": {"story": "네 번의 손실이 1, 2, 3, 6입니다. 좋은 결과부터 몇 개만 공개했을 때 보고 평균이 어떻게 달라지는지 보세요.", "input": "공개한 실행 수", "output": "보고 평균"},
+    "en": {"story": "Four recorded losses are one, two, three and six. Report the best few and compare the resulting mean against the complete record.", "input": "Reported runs", "output": "Reported mean"},
+    "tex": "y=x^{-1}\\sum_{i=1}^{x}L_{(i)}",
+    "points": [["1", "1"], ["2", "3/2"], ["3", "2"], ["4", "3"]]
+  },
+  "vectors-and-forces": {
+    "ko": {"story": "서로 직각인 두 힘 중 가로 힘을 3 N으로 고정하세요. 세로 힘이 아래로 향해도 합력의 크기는 양수입니다.", "input": "세로 힘 (N)", "output": "합력의 크기 (N)"},
+    "en": {"story": "Hold the horizontal force at three newtons. A downward vertical force changes the direction of the resultant while its magnitude stays positive.", "input": "Vertical force (N)", "output": "Resultant magnitude (N)"},
+    "tex": "y=\\sqrt{3^2+x^2}",
+    "points": [["-4", "5"], ["0", "3"], ["4", "5"]]
+  },
+  "hamming-linear-codes": {
+    "ko": {"story": "7자리 부호어 하나에는 원본과 한 비트만 뒤집힌 이웃 7개가 있습니다. 서로 겹치지 않는 부호어 집합을 늘려 몇 가지 수신열을 복원할 수 있는지 보세요.", "input": "포함한 부호어 수", "output": "복원 가능한 수신열"},
+    "en": {"story": "A seven-bit codeword covers itself and seven one-bit errors. Add disjoint Hamming balls and count the received words they can correct.", "input": "Included codewords", "output": "Correctable received words"},
+    "tex": "y=(1+7)x",
+    "points": [["1", "8"], ["2", "16"], ["8", "64"], ["16", "128"]]
+  },
+  "finite-infinite-approximations": {
+    "ko": {"story": "큰 모드 번호까지 역산하면 잘라낸 꼬리는 줄고 잡음은 커집니다. 꼬리 오차가 모드 번호의 역수이고 모드당 잡음이 1/16인 예에서 두 항의 합을 비교하세요.", "input": "유지한 모드 수", "output": "총 오차 상계"},
+    "en": {"story": "Retaining more modes shrinks the omitted tail and amplifies noise. Compare their combined bound when the tail is the reciprocal of the cutoff and noise grows by one sixteenth per mode.", "input": "Retained modes", "output": "Total error bound"},
+    "tex": "y=1/x+x/16",
+    "points": [["1", "17/16"], ["2", "5/8"], ["4", "1/2"], ["8", "5/8"]]
+  },
+  "persistence-stability-conditions": {
+    "ko": {"story": "구멍 하나가 눈금 1에서 생기고 2에서 메워집니다. 눈금을 움직여 구멍이 보이는 구간의 양 끝을 확인하세요.", "input": "관찰 눈금", "output": "살아 있는 구멍"},
+    "en": {"story": "A loop appears at scale one and fills in at two. Move the scale across both endpoints to see when the loop is alive.", "input": "Observation scale", "output": "Live loops"},
+    "tex": "y=\\mathbf1_{1\\le x<2}",
+    "points": [["1/2", "0"], ["1", "1"], ["3/2", "1"], ["2", "0"]]
+  },
+  "generators-twist-exponentials": {
+    "ko": {"story": "고정 축 주위에서 한 바퀴 도는 동안 나사는 축을 따라 2 cm 전진합니다. 반 바퀴와 한 바퀴에서 축 방향 위치를 비교하세요.", "input": "회전 수", "output": "축 방향 이동 (cm)"},
+    "en": {"story": "A screw advances two centimetres along its axis per full turn. Compare axial positions after half and full turns.", "input": "Turns", "output": "Axial displacement (cm)"},
+    "tex": "y=2x",
+    "points": [["0", "0"], ["1/2", "1"], ["1", "2"], ["2", "4"]]
+  },
+  "function-space-gradient-metrics": {
+    "ko": {"story": "주파수가 높은 물결은 기울기도 가파릅니다. 함수와 기울기를 함께 재는 $H^1$ 계량에서 같은 힘에 대한 한 모드의 반응이 어떻게 줄어드는지 보세요.", "input": "모드 주파수", "output": "기울기 응답 배율"},
+    "en": {"story": "High-frequency ripples have steep slopes. In an $H^1$ metric that measures both value and slope, compare the response of each mode to a unit driving force.", "input": "Mode frequency", "output": "Gradient response factor"},
+    "tex": "y=1/(1+x^2)",
+    "points": [["0", "1"], ["1", "1/2"], ["2", "1/5"], ["3", "1/10"]]
+  },
+  "phase-portraits-fixed-points": {
+    "ko": {"story": "두 상태 모두 매 단계 절반으로 감쇠하지만 둘째 상태가 첫째로 전달됩니다. 둘째 방향의 단위 벡터에서 시작해 전달량을 바꾸고 한 단계 뒤 길이의 제곱을 비교하세요.", "input": "전달 계수", "output": "한 단계 뒤 길이 제곱"},
+    "en": {"story": "Both coordinates decay by half per step, but the second also drives the first. Start on the second unit vector and compare squared length after one step as coupling grows.", "input": "Coupling", "output": "Squared length after one step"},
+    "tex": "y=\\|(x,1/2)\\|^2=x^2+1/4",
+    "points": [["0", "1/4"], ["1/2", "1/2"], ["1", "5/4"], ["2", "17/4"]]
+  },
+  "minimum-norm-interpolation-risk": {
+    "ko": {"story": "두 가중치의 합이 2라는 관측 하나를 정확히 맞춥니다. 첫 가중치를 바꾸고 둘째를 나머지로 채워 어떤 해가 가장 짧은지 확인하세요.", "input": "첫 가중치", "output": "가중치 길이 제곱"},
+    "en": {"story": "Fit one observation that fixes the sum of two weights at two. Choose the first weight and assign the remainder to the second. Which exact fit has the shortest weight vector?", "input": "First weight", "output": "Squared weight norm"},
+    "tex": "y=x^2+(2-x)^2",
+    "points": [["0", "4"], ["1/2", "5/2"], ["1", "2"], ["2", "4"]]
+  },
+  "entropy-softmin-discrete-choice": {
+    "ko": {"story": "두 선택지의 비용을 비교합니다. 비용 차이를 온도와 자연로그 2의 곱으로 나눈 값이 한 칸 커질 때마다 비싼 쪽의 상대 가중치는 절반이 됩니다.", "input": "정규화 비용 차이", "output": "첫 선택지 확률"},
+    "en": {"story": "Compare two options under a soft minimum. Each unit of cost gap in units of temperature times the natural log of two halves the relative weight of the higher-cost option.", "input": "Scaled cost gap", "output": "First option probability"},
+    "tex": "x=(c_1-c_2)/(T\\ln2),\\quad y=1/(1+2^x)",
+    "points": [["-1", "2/3"], ["0", "1/2"], ["1", "1/3"], ["2", "1/5"]]
+  },
+  "measurement-calibration-identifiability": {
+    "ko": {"story": "총 8회 측정을 교정과 대상 관측에 나눕니다. 각 측정의 잡음분산이 1이고 서로 독립이면 두 평균 차이의 분산은 가운데 배분에서 가장 작습니다.", "input": "교정 횟수", "output": "차이의 분산"},
+    "en": {"story": "Split eight independent readings between calibration and measurement. Each reading has unit noise variance. Compare the variance of the difference of the two sample means.", "input": "Calibration readings", "output": "Variance of difference"},
+    "tex": "y=1/x+1/(8-x)",
+    "points": [["1", "8/7"], ["2", "2/3"], ["4", "1/2"], ["6", "2/3"]]
+  },
+  "physical-states-observation-information": {
+    "ko": {"story": "두 상자가 매 단계 서로 내용물의 1/4을 교환합니다. 처음 질량 차이가 1이면 몇 단계 후의 측정까지 차이를 구별할 수 있을지 비교하세요.", "input": "교환 단계", "output": "남은 질량 차이"},
+    "en": {"story": "Two boxes exchange one quarter of their contents each step. Start with a unit mass difference and see how much contrast remains for a delayed reading.", "input": "Exchange steps", "output": "Remaining mass difference"},
+    "tex": "y=(1-2/4)^x",
+    "points": [["0", "1"], ["1", "1/2"], ["2", "1/4"], ["3", "1/8"]]
+  },
+  "heat-boundary-corner-compatibility": {
+    "ko": {"story": "막대의 끝을 온도 0에 고정합니다. 초기 분포가 막대 전체에서 같은 온도라면 끝점의 초기값과 경계값 사이에 얼마의 차이가 생길까요?", "input": "일정한 초기 온도", "output": "끝점 불일치 크기"},
+    "en": {"story": "Clamp the ends of a rod at zero temperature. For a spatially constant initial temperature, compare the mismatch between the initial profile and the boundary at an endpoint.", "input": "Constant initial temperature", "output": "Endpoint mismatch magnitude"},
+    "tex": "y=|x-0|",
+    "points": [["-2", "2"], ["0", "0"], ["1", "1"], ["2", "2"]]
+  },
+  "pendulum-small-angle-validity": {
+    "ko": {"story": "한 번 흔들릴 때마다 근사 주기가 실제보다 0.02초 짧습니다. 추를 여러 번 돌아오게 하면 예측한 귀환 시각이 얼마나 빨라질까요?", "input": "완료한 주기", "output": "앞당겨진 시간 (s)"},
+    "en": {"story": "A period approximation is 0.02 seconds too short per swing. Count return events and compare how early the predicted return becomes.", "input": "Completed periods", "output": "Time lead (s)"},
+    "tex": "y=0.02x",
+    "points": [["1", "0.02"], ["5", "0.1"], ["10", "0.2"], ["50", "1"]]
+  },
+  "circle-position-velocity-acceleration": {
+    "ko": {"story": "반지름 2 m인 원 위에서 속력을 두 배로 올려 보세요. 접선 방향의 속도를 계속 꺾는 데 필요한 구심가속도의 크기를 비교합니다.", "input": "속력 (m/s)", "output": "구심가속도 (m/s²)"},
+    "en": {"story": "Double the speed on a circle of radius two metres. Compare the inward acceleration needed to keep bending the tangential velocity.", "input": "Speed (m/s)", "output": "Centripetal acceleration (m/s²)"},
+    "tex": "y=x^2/2",
+    "points": [["1", "1/2"], ["2", "2"], ["4", "8"]]
+  },
+  "force-mass-calibration-identifiability": {
+    "ko": {"story": "같은 물체에 가한 힘을 2 N 늘렸습니다. 가속도의 증가량이 작을수록 이 차이에서 역산한 질량은 커집니다.", "input": "가속도 증가 (m/s²)", "output": "추정 질량 (kg)"},
+    "en": {"story": "Increase the applied force by two newtons. A smaller measured increase in acceleration implies a larger inferred mass.", "input": "Acceleration increase (m/s²)", "output": "Inferred mass (kg)"},
+    "tex": "y=2/x",
+    "points": [["1/4", "8"], ["1/2", "4"], ["1", "2"], ["2", "1"]]
+  },
+  "accelerating-observer-inertial-force": {
+    "ko": {"story": "질량 2 kg인 물체를 가속하는 엘리베이터에서 봅니다. 엘리베이터의 위쪽 가속도를 바꾸면 관성력은 반대 방향으로 변합니다.", "input": "관측계 가속도 (m/s²)", "output": "위쪽 관성력 (N)"},
+    "en": {"story": "Observe a two-kilogram mass from an accelerating elevator. Vary the upward frame acceleration and compare the signed inertial force.", "input": "Frame acceleration (m/s²)", "output": "Upward inertial force (N)"},
+    "tex": "y=-2x",
+    "points": [["-2", "4"], ["-1", "2"], ["0", "0"], ["2", "-4"]]
+  },
+  "gyroscopic-force-energy-momentum": {
+    "ko": {"story": "속도는 오른쪽으로 2 m/s입니다. 수직인 힘을 아무리 키워도 순간적으로 하는 일률은 어떻게 될까요?", "input": "수직 힘 (N)", "output": "순간 일률 (W)"},
+    "en": {"story": "Velocity points right at two metres per second. Vary a perpendicular force and compare the instantaneous power it delivers.", "input": "Perpendicular force (N)", "output": "Instantaneous power (W)"},
+    "tex": "y=(2,0)\\cdot(0,x)=0",
+    "points": [["-2", "0"], ["0", "0"], ["2", "0"], ["4", "0"]]
+  },
+  "inverse-square-effective-potential": {
+    "ko": {"story": "중력 상수와 중심 질량의 곱을 1로 둡니다. 비에너지가 음수인 궤도에서 결합 에너지의 크기가 0에 가까워지면 타원의 긴반지름은 어떻게 변할까요?", "input": "비에너지의 절댓값", "output": "긴반지름"},
+    "en": {"story": "Set the gravitational parameter to one. For a bound orbit, reduce the magnitude of its negative specific energy toward zero and compare the semimajor axis.", "input": "Absolute specific energy", "output": "Semimajor axis"},
+    "tex": "y=1/(2x)",
+    "points": [["1/8", "4"], ["1/4", "2"], ["1/2", "1"], ["1", "1/2"]]
+  },
+  "coupled-chain-continuum-wave-limit": {
+    "ko": {"story": "스프링으로 이어진 사슬에서 한 질점의 변위는 1이고 두 이웃은 같은 변위입니다. 스프링 상수를 1로 놓고 두 이웃이 만드는 알짜힘을 비교하세요.", "input": "이웃의 변위", "output": "가운데 질점의 힘"},
+    "en": {"story": "One site in a spring chain has displacement one. Give both neighbours the same displacement and compare the net force for unit spring stiffness.", "input": "Neighbour displacement", "output": "Force on central site"},
+    "tex": "y=x-2(1)+x",
+    "points": [["0", "-2"], ["1/2", "-1"], ["1", "0"], ["2", "2"]]
+  },
+  "godunov-burgers-conservative-shock-entropy": {
+    "ko": {"story": "버거스 방정식에서 오른쪽 상태는 0, 왼쪽 상태는 양수입니다. 보존법칙이 정한 충격파 속도가 왼쪽 상태와 어떻게 함께 변하는지 보세요.", "input": "왼쪽 상태", "output": "충격파 속도"},
+    "en": {"story": "In Burgers’ equation, keep the right state at zero and choose a positive left state. Compare the shock speed required by flux conservation.", "input": "Left state", "output": "Shock speed"},
+    "tex": "y=\\frac{x^2/2-0}{x-0}=x/2",
+    "points": [["1", "1/2"], ["2", "1"], ["4", "2"]]
+  },
+  "ideal-gas-two-path-heat-work": {
+    "ko": {"story": "압력이 2인 동안 기체를 압축하거나 팽창시킵니다. 부피 변화의 부호가 기체가 외부에 한 일의 부호에 어떻게 나타나는지 보세요.", "input": "부피 변화", "output": "기체가 한 일"},
+    "en": {"story": "Compress or expand a gas at constant pressure two. Compare the signed work delivered by the gas as the volume change crosses zero.", "input": "Volume change", "output": "Work by the gas"},
+    "tex": "y=\\int_{V_i}^{V_f}2\\,dV=2x",
+    "points": [["-1", "-2"], ["0", "0"], ["1", "2"], ["2", "4"]]
+  },
+  "carnot-cycle-engine-refrigerator": {
+    "ko": {"story": "이상적인 가역 열기관의 고온 열원은 400 K입니다. 저온 열원의 온도가 올라가면 공급받은 열 중 일로 바꿀 수 있는 몫이 얼마나 남을까요?", "input": "저온 열원 온도 (K)", "output": "이상 효율"},
+    "en": {"story": "Keep a reversible heat engine’s hot reservoir at 400 K. Warm the cold reservoir and compare the fraction of input heat available as work.", "input": "Cold reservoir temperature (K)", "output": "Ideal efficiency"},
+    "tex": "y=1-x/400",
+    "points": [["100", "3/4"], ["200", "1/2"], ["300", "1/4"], ["400", "0"]]
+  }
+}

@@ -62,9 +62,11 @@ function figureFor(table: Element, ko: boolean) {
           el('i', [], { className: ['ai-chart-bar'], style: `left:${Math.min(origin, end)}%;width:${Math.abs(end-origin)}%;transform-origin:${end < origin ? 'right' : 'left'}` }),
         ], { className: ['ai-chart-track'], ariaHidden: 'true' }),
         el('code', [text(tex)], { className: ['language-math', 'math-inline'] }),
-      ]);
+      ], { dataValue: raw });
     });
-    groups.push(el('details', [el('summary', structuredClone(heading.children)), el('ul', bars)], { open: !groups.length }));
+    groups.push(el('details', [el('summary', structuredClone(heading.children)), el('ul', bars),
+      el('button', [text(ko ? '두 행을 선택해 차이 보기' : 'Compare a pair of rows')], { type: 'button', className: ['ai-compare-button'], ariaHasPopup: 'dialog' }),
+    ], { open: !groups.length }));
   }
   if (!groups.length) return;
   return el('details', [

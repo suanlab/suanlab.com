@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { execFileSync } from 'node:child_process';
 import type { Root } from 'hast';
 import { renderToString } from 'katex';
 import { domainVisualExamples } from '../src/data/domain-visual-examples';
@@ -42,4 +43,43 @@ test('chart only comparable signed scalar columns, retaining original row order,
   assert.doesNotMatch(content,/<summary>Range/);
   const repeated = String(await parser.process('| Case | Gain |\n|---|---|\n| A | 1 |\n| A | 2 |'));
   assert.doesNotMatch(repeated,/ai-table-figure/);
+});
+
+test('the reader supplies a bilingual interactive comparison in every registered manuscript', async () => {
+  const { readFileSync } = await import('node:fs');
+  const data = (await import('../src/data/learning-worked-cases.json')).default;
+  const { workedCaseFor } = await import('../src/data/learning-worked-cases');
+  const { differenceTex, sampleValue } = await import('../src/lib/learning-sample-values');
+  const lines = readFileSync('docs/online-learning/physics-math-for-ai/visual-content-audit.csv', 'utf8').trim().split('\n');
+  const fields = lines.shift()!.split(',');
+  const expected = lines.map(line => Object.fromEntries(line.split(',').map((value, i) => [fields[i], value])))
+    .filter(row => row.ko_charts === '0' || row.en_charts === '0').map(row => row.unit);
+  assert.deepEqual(Object.keys(data).sort(), expected.sort());
+  assert.equal(new Set(Object.values(data).map(c => c.en.story)).size, expected.length);
+  for (const id of expected) {
+    const c = workedCaseFor(id)!;
+    assert(c.points.length >= 2);
+    assert.equal(new Set(c.points.map(([x]) => sampleValue(x))).size, c.points.length);
+    for (const [x, y] of c.points) {
+      assert(Number.isFinite(sampleValue(x)) && Number.isFinite(sampleValue(y)), id);
+      assert.equal(differenceTex(y, y), '0');
+    }
+    renderToString(c.tex, { strict: 'error', throwOnError: true });
+    for (const field of ['input', 'output', 'story'] as const) {
+      assert.match(c.ko[field], /[가-힣]/);
+      assert.doesNotMatch(c.en[field], /[가-힣]/);
+      for (const locale of ['ko', 'en'] as const) {
+        for (const part of c[locale][field].matchAll(/\$([^$]+)\$/g)) renderToString(part[1], { strict: 'error', throwOnError: true });
+      }
+    }
+  }
+  assert.equal(differenceTex('2/3','1/2'), '\\frac{1}{6}');
+  assert.equal(differenceTex('-0.25','1/2'), '\\frac{-3}{4}');
+  assert.equal(differenceTex('1.00','+1'), '0');
+  assert.equal(differenceTex('0.1/3','0.01'), '\\frac{7}{300}');
+  assert.equal(differenceTex('999999999999999/7','999999999999998/7'), '\\frac{1}{7}');
+});
+
+test('independent lesson benchmarks reproduce each plotted sample', () => {
+  execFileSync('python3', ['scripts/learning/check-worked-case-values.py']);
 });
