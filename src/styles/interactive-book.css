@@ -78,9 +78,20 @@
 .ai-reading-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; padding: 1.125rem 0; border-top: 1px solid hsl(var(--border)); border-bottom: 1px solid hsl(var(--border)); font-size: .875rem; }
 .ai-reading-tools > span { margin-right: auto; color: hsl(var(--muted-foreground)); }
 .ai-reading-tools a { display: flex; align-items: center; gap: .375rem; color: hsl(var(--primary)); }
-.ai-reader-columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 4rem; padding: 2.5rem 0 3rem; }
+.ai-reader > .ai-book-wrap { max-width: 64rem; }
+.ai-reader-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.ai-reader-flow > :is(.ai-theory, .ai-quiz) {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+}
+.ai-reader-flow > .ai-experiment-column { width: min(100%, 56rem); margin-inline: auto; }
 .ai-theory, .ai-experiment-column { min-width: 0; }
-.ai-theory, .ai-lab, .ai-quiz { scroll-margin-top: 110px; }
+.ai-theory, .ai-lab, .ai-quiz, .ai-reader #experiment { scroll-margin-top: 110px; }
 .ai-prose { overflow-wrap: anywhere; }
 .ai-prose h2 { margin: 2.5rem 0 1rem; }
 .ai-prose h2:first-child { margin-top: 0; }
@@ -145,7 +156,7 @@
 .ai-loss-chart svg { width: 100%; max-height: 10rem; }
 .ai-loss-chart figcaption { font-size: .75rem; color: hsl(var(--muted-foreground)); }
 .ai-model-note { font-size: .75rem; line-height: 1.8; color: hsl(var(--muted-foreground)); border-left: 2px solid hsl(var(--border)); padding: .25rem .75rem; margin: 1.25rem 0; }
-.ai-quiz { border-top: 1px solid hsl(var(--border)); margin-top: 3rem; padding-top: 2rem; }
+.ai-quiz { border-top: 1px solid hsl(var(--border)); padding-top: 2rem; }
 .ai-quiz h2 { margin: .75rem 0; }
 .ai-quiz > p { color: hsl(var(--muted-foreground)); font-size: .875rem; }
 .ai-question { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); border-radius: var(--radius); margin: 1.5rem 0; padding: 1.125rem; min-width: 0; }
@@ -164,7 +175,6 @@
 @media (max-width: 1023px) {
   .ai-book-hero { gap: 2rem; }
   .ai-book-intro { grid-template-columns: 1fr; }
-  .ai-reader-columns { gap: 2rem; }
   .ai-lab { padding: 1.125rem; }
   .ai-unit-cards { gap: 1.25rem; }
 }
@@ -192,8 +202,6 @@
   .ai-preview-label { font-size: .625rem; max-width: 5rem; text-align: right; }
   .ai-reading-tools { gap: 1rem; }
   .ai-reading-tools > span { flex-basis: 100%; }
-  .ai-reader-columns { display: flex; flex-direction: column; gap: 2rem; padding-top: 2rem; }
-  .ai-experiment-column { order: -1; }
   .ai-prose .katex-display { font-size: .85em; }
   .ai-reader-bottom { gap: 1rem; }
   .ai-reader-bottom a { font-size: .75rem; gap: .5rem; }
@@ -537,7 +545,6 @@
 .ai-opening-preview { margin: 1rem auto; max-width: 55rem; }
 .ai-opening-preview img { height: auto; max-width: 100%; margin: .5rem auto; }
 .ai-chapter-concept:has(.ai-intuition :is(svg, img, canvas)) > .ai-opening-preview { display: none; }
-.ai-reader-columns.ai-reading-only { display: block; max-width: 56rem; margin-inline: auto; }
 .ai-object-lesson { max-width: 48rem; margin: 1.5rem auto; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid hsl(var(--border)); border-radius: var(--radius); }
 .ai-object-lesson h2 { font-size: 1.35rem; font-weight: 650; }
 .ai-object-lesson p { margin-block: .8rem; }
@@ -562,7 +569,8 @@
 .ai-opening-story h2 { text-wrap: pretty; }
 .ai-opening-story summary { margin-top: .65rem; color: hsl(var(--primary)); }
 .ai-opening-story p { margin-top: .5rem; }
-.ai-manuscript-heading { margin-bottom: 1rem; }
+.ai-manuscript-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; }
+.ai-manuscript-header a { color: hsl(var(--primary)); font-size: .925rem; text-decoration: underline; text-underline-offset: .2em; }
 .ai-reading-section { border-top: 1px solid hsl(var(--border)); }
 .ai-reading-section > summary { padding: .9rem .2rem; color: hsl(var(--primary)); }
 .ai-reading-section > summary h2 { display: inline; font-size: 1.12rem; color: hsl(var(--foreground)); scroll-margin-top: 7rem; }

@@ -57,7 +57,11 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   assert(contents.some(n => ['button', 'select', 'input'].includes(n.tagName)), id + ': missing control');
   const experiments = nodes.filter(n => attr(n, 'id') === 'experiment');
   assert.equal(experiments.length, 1, id + ': experiment anchor');
-  if (Object.hasOwn(readings, id)) {
+  const flow = nodes.find(n => hasClass(n, 'ai-reader-flow'));
+  const blocks = flow?.childNodes.filter(n => n.tagName).map(n => attr(n, 'class'));
+  const inline = Object.hasOwn(readings, id);
+  assert.deepEqual(blocks, inline ? ['ai-theory', 'ai-quiz'] : ['ai-theory', 'ai-experiment-column', 'ai-quiz'], id + ': chapter reading order');
+  if (inline) {
     assert([...elements(concept)].includes(experiments[0]), id + ': live lab outside the opening');
     assert(contents.some(n => hasClass(n, 'ai-opening-calculation')), id + ': no worked calculation');
     totals.inlineLabs++;
