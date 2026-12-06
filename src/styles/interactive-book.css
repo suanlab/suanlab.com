@@ -416,3 +416,23 @@
 @media(max-width:640px) { .ai-studio-stages,.ai-studio-playback { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .ai-studio-stages button,.ai-studio-playback button { min-width:0; overflow-wrap:anywhere; } }
 
 .ai-learning-studio { word-break:keep-all; overflow-wrap:break-word; }
+
+.ai-scene-dialog {
+  margin: auto; width: min(68rem, 94vw); max-height: 88dvh; padding: clamp(.8rem, 3vw, 2rem);
+  color: hsl(var(--foreground)); background: hsl(var(--background)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);
+}
+.ai-scene-dialog::backdrop { background: rgb(0 0 0 / .6); }
+.ai-scene-controls, .ai-shear label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.ai-scene-controls h2 { margin-right: auto; }
+.ai-scene-controls label { min-width: 0; max-width: 100%; }
+.ai-scene-controls select { max-width: min(44vw, 25rem); color: inherit; background: hsl(var(--background)); }
+.ai-scene-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.ai-manuscript-frame, .ai-shear { min-width: 0; border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 1rem; }
+.ai-manuscript-frame h3 { margin: .4rem 0 1rem; }
+.ai-frame-figure, .ai-frame-context { overflow-x: auto; }
+.ai-frame-figure img { display: block; max-width: 100%; margin: auto; }
+.ai-frame-context { line-height: 1.7; margin-top: 1rem; }
+.ai-shared-symbol { color: var(--learning-blue); text-decoration: underline; text-underline-offset: .13em; }
+.ai-shear { margin-block: 2rem; }
+.ai-shear svg { display: block; width: min(100%, 38rem); margin: 1rem auto; }
+.ai-shear input { accent-color: var(--learning-blue); width: min(50%, 20rem); }
