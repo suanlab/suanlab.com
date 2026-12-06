@@ -1,3 +1,7 @@
+> In a weather model, tomorrow’s chances depend only on today’s weather. Once you know it rained today, do you need yesterday’s record?
+>
+> For this model, today suffices. List the probabilities of tomorrow’s states for each possible state today, then repeat the update. Whether this assumption fits real weather is a separate empirical question.
+
 ## Specify a conditional transition law
 
 A Markov model states that, given the current state, its next transition does not require the earlier history. This is a statement about conditional probabilities, not a claim that neighboring states are independent. The experiment uses states zero and one, with a the probability of moving from zero to one and b the probability of moving back.

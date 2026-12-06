@@ -1,3 +1,7 @@
+> Umbrellas and puddles often appear together. If you open an umbrella on a dry day, will a puddle form?
+>
+> Rain is a shared cause. Selecting people who carry umbrellas and making someone open an umbrella answer different questions. A causal model states which changes can produce which effects.
+
 ## Why prediction needs an additional language
 
 Suppose a sensor records a switch X and an alarm Y. Predicting alarms among observations with X=1 asks about a selected group. Forcing the switch to one asks what a physical operation would change. A joint probability table answers the first question. To answer the second, specify how values are produced and which mechanism the operation replaces.

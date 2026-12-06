@@ -1,3 +1,7 @@
+> You know that two of four particles are on the left of a box. Do you know which two?
+>
+> Four distinguishable particles give six choices for the pair on the left. These different detailed arrangements are microstates that share the same coarse description.
+
 ## From microscopic probabilities to physical quantities
 
 Statistical mechanics connects probabilities of microscopic states with macroscopic energy and entropy. This connection needs a physical ensemble and units. A generic neural-network loss called “energy” does not automatically acquire temperature, heat or thermodynamic meaning.

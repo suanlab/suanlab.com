@@ -104,3 +104,20 @@ test('each lab-led chapter poses a bilingual question with a strictly typeset ha
     renderToString(reading.tex, { strict: 'error', throwOnError: true });
   }
 });
+
+test('each course domain starts with a question and explanation in both languages', async () => {
+  const { domainUnits } = await import('../src/data/learning-paths');
+  const { getLearningContent } = await import('../src/lib/learning-content');
+  for (const domain of curriculumDomains) {
+    const first = domainUnits(domain.id)[0];
+    const lesson = await getLearningContent(first, 'reader');
+    for (const locale of ['ko', 'en'] as const) {
+      const story = lesson.story?.[locale];
+      assert(story, first + ': ' + locale);
+      assert(story.question.endsWith('?') && story.answer.length > 20, first);
+      assert(!lesson[locale].includes('<blockquote>\n<p>' + story.question), first);
+      assert.equal((lesson[locale].match(/<details class="ai-reading-section"/g) || []).length, lesson.outline[locale].length, first);
+      assert.equal((lesson[locale].match(/<details class="ai-reading-section" open>/g) || []).length, 1, first);
+    }
+  }
+});

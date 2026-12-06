@@ -1,3 +1,7 @@
+> Three tanks pass water along a line. Suppose each transfer depends only on the water in the preceding tank. What do you need to record?
+>
+> The first tank’s distribution and the two local transfer rules determine the joint probabilities. This saving relies on the assumption that the immediate predecessor captures the relevant history.
+
 ## Represent a distribution as local products
 
 A joint table for three binary variables has eight assignments. A graphical model replaces that large table with local functions. A Bayesian network A→B→C factorizes as p(a)p(b|a)p(c|b). Each conditional row sums to one; summing from the last variable proves normalization of the full joint.

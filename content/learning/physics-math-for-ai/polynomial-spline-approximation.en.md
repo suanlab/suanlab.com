@@ -1,3 +1,7 @@
+> Measure only the ends of an arch and join them with a straight line. Will that line get the middle right?
+>
+> It fits both measurements but can miss the curve between them. You can fit shorter pieces using extra measurements or choose a function that can bend like the arch.
+
 ## A representation differs from a chosen approximation rule
 
 On [0,1], x² is already a quadratic, so best degree-two polynomial error is zero. A particular approximation procedure need not choose those optimal coefficients. We compare two concrete rules: the Bernstein operator and uniform-knot linear interpolation.

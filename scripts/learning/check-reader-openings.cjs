@@ -22,6 +22,8 @@ function isPicture(n) {
 }
 
 const totals = { units: 0, inlineLabs: 0, illustratedWhileLoading: 0 };
+const stories = new Set();
+const primerLinks = [];
 for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const id = entry.name;
@@ -32,6 +34,17 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   const domain = nodes.find(n => hasClass(n, 'ai-domain-review'));
   assert(domain && nodes.indexOf(opening) < nodes.indexOf(domain), id + ': shared example comes first');
   const contents = [...elements(opening)];
+  const sections = nodes.filter(n => hasClass(n, 'ai-reading-section'));
+  assert(sections.length && attr(sections[0], 'open') !== undefined, id + ': missing first reading section');
+  assert(sections.slice(1).every(n => attr(n, 'open') === undefined), id + ': later sections open on load');
+  if (contents.some(n => hasClass(n, 'ai-opening-story'))) {
+    stories.add(id);
+  } else {
+    const link = nodes.find(n => hasClass(n, 'ai-primer-link'));
+    const href = link && attr(link, 'href');
+    assert(href?.endsWith('/#lesson-opening'), id + ': missing link to a simpler example');
+    primerLinks.push([id, href.split('/').at(-2)]);
+  }
   const preview = contents.find(n => hasClass(n, 'ai-opening-preview'));
   const concept = contents.find(n => attr(n, 'id') === 'visual-intuition');
   assert(concept, id);
@@ -53,4 +66,5 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 }
 assert.equal(totals.inlineLabs, Object.keys(readings).length);
 assert.equal(totals.units, fs.readFileSync('docs/online-learning/physics-math-for-ai/visual-content-audit.csv', 'utf8').trim().split('\n').length - 1);
-console.log(totals);
+for (const [unit, primer] of primerLinks) assert(stories.has(primer), unit + ': primer has no opening story');
+console.log({ ...totals, stories: stories.size, primerLinks: primerLinks.length });

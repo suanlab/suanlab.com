@@ -1,3 +1,7 @@
+> Two lengths round to the same mark on a ruler. Must the lengths themselves be equal?
+>
+> Different lengths can fall into the same rounding interval. A floating-point format also has gaps between the values it can store, so a calculation may land on a nearby representable value.
+
 ## A finite grid behind a familiar decimal
 
 A computer stores a finite set of binary fractions, rather than every real number. In a normalized binade [2^e,2^(e+1)), precision p includes the leading one, so adjacent values are separated by 2^(e-p+1). Increasing the exponent increases absolute spacing even when the number of significant bits stays fixed. This is why a useful absolute tolerance at one scale can fail at another.

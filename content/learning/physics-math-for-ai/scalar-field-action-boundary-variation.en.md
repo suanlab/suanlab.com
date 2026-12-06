@@ -1,3 +1,7 @@
+> Can one height measurement describe the shape of a guitar string?
+>
+> It gives only one point. Record a height at every position to describe the shape, and repeat over time to describe vibration. Assigning a value at each place and time is a field.
+
 ## 1. From a list of coordinates to a field
 
 A vibrating string has a displacement at every position. Write it as $\phi(x,t)$: $x$ labels a place, while $\phi$ is the quantity that changes. A temperature map is also a field, but it obeys a different physical evolution law. A field is a type of description, not a promise of wave motion or quantum behavior.

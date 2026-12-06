@@ -1,3 +1,7 @@
+> Could you estimate a class’s common mistakes by sampling a few of its thousand exam papers?
+>
+> The answer varies from sample to sample. With uniform sampling, the sample average points to the full average in expectation. Training can use a similarly sampled gradient to take cheaper steps.
+
 ## Why use a noisy gradient?
 
 A full training gradient can require evaluating every example. A sampled gradient can be much cheaper while having the correct conditional expectation. This makes stochastic gradient descent useful, but it does not turn each noisy update into a guaranteed loss reduction.

@@ -1,3 +1,7 @@
+> A backpack has space for half a laptop. Can you pack half and claim half its value?
+>
+> An indivisible item has to fit as a whole. Allowing fractions gives an upper bound for a maximization problem, but you still have to find a feasible set of whole items.
+
 ## Why a fraction may not be a decision
 
 Suppose two projects require indivisible approvals. A continuous optimizer might recommend funding one whole project and one third of another, but that recommendation is unavailable when each project must be accepted or rejected. Integer programming represents the indivisibility explicitly. A relaxation helps reason about the original problem by enlarging its feasible set; it does not automatically turn fractional recommendations into executable decisions.

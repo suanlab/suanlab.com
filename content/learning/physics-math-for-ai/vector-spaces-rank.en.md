@@ -1,6 +1,12 @@
+> A game has one button to move one square right and another to move two squares right. Can either combination take you up a row?
+>
+> Both buttons change only your horizontal position. Add an up button and you can also control your vertical position. Rank counts how many directions you can control independently.
+
 ## Spaces and spans
 
-A real vector space is closed under vector addition and real scaling and satisfies the vector-space axioms. R² is a familiar example, but suitably defined spaces of functions or matrices also qualify. Vectors with strictly positive components do not: they exclude zero and are not closed under negative scaling.
+Joining arrows end to end adds their movements. Doubling an arrow doubles its movement. Allow reverse moves and standing still as well. Adding any two arrows in the plane, or scaling one by any real number, still gives an arrow in the plane. A vector space has such operations with the usual rules for addition and scaling. Functions and matrices can form vector spaces too.
+
+Allow only positive coordinates and the zero vector and negative multiples are missing. That set fails the vector-space rules.
 
 The span consists of all linear combinations:
 

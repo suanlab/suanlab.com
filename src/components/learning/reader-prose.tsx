@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { memo, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import type { WorkedCase } from '@/data/learning-worked-cases';
 import { differenceTex, sampleTex, sampleValue } from '@/lib/learning-sample-values';
 import { LearningMath, LearningText } from './learning-math';
@@ -46,7 +46,7 @@ function WorkedFigure({ unit, example, language }: { unit: string; example: Work
   }
   return <figure className="ai-worked-figure" data-worked-unit={unit}>
     <figcaption><LearningText text={caption.story} /></figcaption>
-    <div className="ai-worked-axes"><LearningText text={caption.output} /> <LearningMath tex="(y)" /></div>
+    <div className="ai-worked-axes"><LearningText text={caption.output} /></div>
     <svg className="ai-worked-plot" viewBox="0 0 380 155" role="slider" tabIndex={0}
       aria-label={ko ? '비교할 점 선택' : 'Select a comparison point'}
       aria-valuemin={1} aria-valuemax={xs.length} aria-valuenow={current + 1}
@@ -64,19 +64,23 @@ function WorkedFigure({ unit, example, language }: { unit: string; example: Work
       <circle className="ai-worked-reference" cx={px(xs[reference])} cy={py(ys[reference])} r="10" />
       <circle className="ai-worked-selected" cx={px(xs[current])} cy={py(ys[current])} r="6" />
     </svg>
-    <div className="ai-worked-axes ai-worked-x"><LearningText text={caption.input} /> <LearningMath tex="(x)" /></div>
+    <div className="ai-worked-axes ai-worked-x"><LearningText text={caption.input} /></div>
     <div className="ai-worked-controls" role="group" aria-label={caption.input}>
       {example.points.map(([value], index) => <button type="button" key={value} aria-pressed={index === current} onClick={() => setCurrent(index)}>
-        <LearningMath tex={`x=${sampleTex(value)}`} />
+        <LearningMath tex={sampleTex(value)} />
       </button>)}
     </div>
-    <div className="ai-worked-legend">
-      <span>○ {ko ? '기준' : 'Reference'} <LearningMath tex={`(${sampleTex(rx)},${sampleTex(ry)})`} /></span>
-      <span>● {ko ? '선택' : 'Selected'} <LearningMath tex={`(${sampleTex(x)},${sampleTex(y)})`} /></span>
-      <button className="ai-compare-button" type="button" onClick={() => setReference(current)}>{ko ? '선택한 점을 기준으로 고정' : 'Use selected point as reference'}</button>
-    </div>
-    <Delta current={y} reference={ry} ko={ko} />
-    <details className="ai-worked-rule"><summary>{ko ? '계산식 확인' : 'Show the calculation'}</summary>
+    <output className="ai-worked-reading" aria-live="polite">
+      <LearningText text={caption.output} />{' '}<LearningMath tex={sampleTex(y)} />
+    </output>
+    <details className="ai-worked-rule">
+      <summary>{ko ? '두 점 비교와 계산식 보기' : 'Compare two points and see the calculation'}</summary>
+      <div className="ai-worked-legend">
+        <span>○ {ko ? '기준' : 'Reference'} <LearningMath tex={`(${sampleTex(rx)},${sampleTex(ry)})`} /></span>
+        <span>● {ko ? '선택' : 'Selected'} <LearningMath tex={`(${sampleTex(x)},${sampleTex(y)})`} /></span>
+        <button className="ai-compare-button" type="button" onClick={() => setReference(current)}>{ko ? '선택한 점을 기준으로 고정' : 'Use selected point as reference'}</button>
+      </div>
+      <Delta current={y} reference={ry} ko={ko} />
       <LearningMath tex={example.tex} display label={ko ? '예제 계산식' : 'Worked example equation'} />
     </details>
   </figure>;
@@ -127,16 +131,64 @@ function RowComparison({ series, ko }: { series: TableSeries; ko: boolean }) {
   </>;
 }
 
+function revealDetails(target: Element) {
+  let disclosure = target.closest('details');
+  let opened = false;
+  while (disclosure) {
+    if (!disclosure.open) {
+      disclosure.open = true;
+      opened = true;
+    }
+    disclosure = disclosure.parentElement?.closest('details') ?? null;
+  }
+  return opened;
+}
+
 export default function ReaderProse({ unit, html, language, workedCase }: { unit: string; html: string; language: Locale; workedCase?: WorkedCase }) {
   const [series, setSeries] = useState<TableSeries | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
   const ko = language === 'ko';
   const manuscript = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function revealFragment() {
+      let id: string;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      const target = id && document.getElementById(id);
+      if (target && revealDetails(target)) target.scrollIntoView({ block: 'start' });
+    }
+    // Clicking the current fragment a second time does not fire hashchange.
+    function followSameFragment(event: globalThis.MouseEvent) {
+      const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+      if (link && link.getAttribute('href') === window.location.hash) revealFragment();
+    }
+    const printSections = new Set<HTMLDetailsElement>();
+    function expandForPrint() {
+      for (const section of manuscript.current?.querySelectorAll<HTMLDetailsElement>('.ai-reading-section:not([open])') ?? []) {
+        printSections.add(section);
+        section.open = true;
+      }
+    }
+    function restoreAfterPrint() {
+      for (const section of printSections) section.open = false;
+      printSections.clear();
+    }
+    revealFragment();
+    window.addEventListener('beforeprint', expandForPrint);
+    window.addEventListener('afterprint', restoreAfterPrint);
+    window.addEventListener('hashchange', revealFragment);
+    document.addEventListener('click', followSameFragment);
+    return () => {
+      window.removeEventListener('beforeprint', expandForPrint);
+      window.removeEventListener('afterprint', restoreAfterPrint);
+      window.removeEventListener('hashchange', revealFragment);
+      document.removeEventListener('click', followSameFragment);
+    };
+  }, [unit, language]);
   function showFirstChart() {
     const chart = manuscript.current?.querySelector<HTMLDetailsElement>('.ai-table-figure');
     if (!chart) return;
-    chart.open = true;
+    revealDetails(chart);
     chart.querySelector('summary')?.focus({ preventScroll: true });
     chart.scrollIntoView({ block: 'start' });
   }

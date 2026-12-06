@@ -1,3 +1,7 @@
+> A covered die rolls, and a machine reports only odd or even. Can its record tell you whether the result was four?
+>
+> An even report leaves two, four and six possible. The events this observation distinguishes are odd, even, all outcomes and no outcomes. Together they form a simple sigma-algebra.
+
 ## Choose measurable events before a measure
 
 A sample space alone does not assign probabilities to every subset. A sigma-algebra specifies the events on which a measure is defined. It contains the whole space and is closed under complements and countable unions. On Ω={0,1,2,3}, suppose information distinguishes {0,1} from {2,3} but not the points within either pair. Only the four unions of these two atoms are measurable events.

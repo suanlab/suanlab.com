@@ -1,8 +1,12 @@
+> Rain makes the playing field wet. If the field is wet now, can you tell that it is raining?
+>
+> A sprinkler could have wet the field. To break the original rule, you would need to find the field dry while rain was falling.
+
 ## Read the claim before calculating
 
-A theorem about a learning algorithm often says: if assumptions hold, then a conclusion follows. Reading this as “the conclusion happened, so the assumptions hold” reverses the claim. Much confusion about convergence, generalization and scientific evidence begins with this small logical mistake.
+To test a promise, start with the condition it names. For the rain rule, check the rainy days. Read an AI paper’s claim that learning converges under certain conditions in the same direction.
 
-A proposition is a statement with a truth value in a specified interpretation. “The matrix is invertible” becomes a proposition after the matrix is fixed. “$x>0$” is instead a predicate with a free variable until we supply a value or quantify over a domain. A question, command or vague promise need not be a proposition at all.
+“Six is even” is a proposition. We can decide whether it is true. For “this number is even,” we first need to know which number. A condition whose answer depends on the input is a predicate. Supplying a number or saying which numbers the claim covers turns it into a proposition.
 
 We use classical two-valued logic. This is a precise reasoning system, not a claim that uncertain real-world observations always arrive as unambiguous true/false measurements.
 

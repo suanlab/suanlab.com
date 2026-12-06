@@ -1,3 +1,7 @@
+> When is the fraction of heads more likely to be close to one half, after one fair toss or after a hundred independent tosses?
+>
+> A single toss gives a fraction of zero or one. Over many independent tosses, deviations in opposite directions often offset one another. The resulting average concentrates near one half.
+
 ## What concentration around a mean means
 
 Let independent signs Xᵢ take values −1 and one with equal probability. A single draw lies at an endpoint, but averages often lie near zero. Concentration does not say every realization equals the expectation; it describes the probability of exceeding a specified deviation.

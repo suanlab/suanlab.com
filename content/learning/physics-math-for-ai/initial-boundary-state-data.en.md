@@ -1,3 +1,7 @@
+> Can one temperature reading at the middle of a hot rod tell you its temperature tomorrow?
+>
+> You also need the initial temperature along the rod and how heat enters or leaves its ends. The starting profile supplies initial data. What happens at the ends supplies boundary data.
+
 ## An equation is only part of a model
 
 An equation describes a relation between a state and its derivatives. It usually does not select one trajectory or spatial field until initial or boundary data are supplied. Before calculating, identify the independent variables, the state components, the differential order and the domain. A time trajectory and a spatial boundary-value problem can use similar algebra while asking different questions.

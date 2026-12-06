@@ -1,6 +1,10 @@
+> A sign-in sheet says Mina, Jun, Mina. How many people came today?
+>
+> Two people came. Mina appears once in the set of visitors. To count visits, however, you would keep both of her entries.
+
 ## Name the objects before transforming them
 
-A dataset filter selects a set of records. An encoder maps records into representations. A decoder may map representations back to objects. These are different mathematical operations, and their domains determine what guarantees are meaningful.
+The names of the students present form a set. Now give each student a locker number. Looking up one student returns one number. This assignment is a function. In the same way, a data filter selects records and an encoder assigns a representation to each record.
 
 A set records membership, not order or multiplicity. The set {1,1,2} equals {1,2}, whereas the corresponding sequence and multiset preserve additional information. Do not silently replace an ordered batch or repeated observations by a set when counts matter.
 

@@ -1,3 +1,7 @@
+> Which uses the fact that a dictionary is sorted, starting on the first page or opening it in the middle?
+>
+> A middle entry tells you which half can contain your word. Discarding half at each comparison matters more as the dictionary grows.
+
 ## Attach inputs and units to the word fast
 
 Search for a target in the sorted array A[i]=i. Linear search probes from the left; binary search probes the middle of the remaining interval. To compare them, specify N, target location, allowed operations and the cost unit. Here one ordinal key query is one probe. This abstract comparison model differs from counting individual machine instructions or two separate source-code branches.

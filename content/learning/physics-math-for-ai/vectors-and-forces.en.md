@@ -1,3 +1,7 @@
+> Two people push a box equally hard in opposite directions. Which way will it speed up?
+>
+> The pushes cancel. To add forces, draw each push as an arrow and keep track of both its length and its direction.
+
 ## Same numbers, different directions
 
 If an object is pushed with 3 N to the right and 4 N upward, is the total 7 N? Force has both magnitude and direction. **Add components in a common coordinate system before computing magnitude.**

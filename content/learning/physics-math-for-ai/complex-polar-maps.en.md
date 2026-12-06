@@ -1,3 +1,7 @@
+> A pointer faces right. Turn it a quarter turn counterclockwise twice. Where does it point?
+>
+> Left. In the complex plane multiplication by the imaginary unit makes one such turn, so multiplying twice puts the pointer in the opposite direction.
+
 ## A pair of reals with a special product
 
 Write z=x+iy, where i²=−1. Multiplication gives (a+ib)(c+id)=(ac−bd)+i(ad+bc), rather than coordinatewise multiplication.

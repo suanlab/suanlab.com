@@ -1,3 +1,7 @@
+> 스프링으로 이어진 구슬 줄의 한쪽 끝을 살짝 흔들면 무엇이 반대쪽으로 전달될까요?
+>
+> 각 구슬은 제자리 근처에서 움직이지만 흔들림의 모양은 줄을 따라 퍼질 수 있습니다. 이웃한 구슬들이 얼마나 다른 박자로 움직이는지에 따라 가능한 진동수가 달라집니다.
+
 ## 1. 반복하는 셀에서 원자를 조금 움직이기
 
 격자는 주기적으로 반복되는 병진 위치를 뜻하고 기저는 한 셀의 원자를 지정합니다. 길이 $a$인 각 셀에서 위치 $na$와 $na+a/2$에 질량 $m_A,m_B$를 둡니다. 이웃 원자는 강성 $\kappa$인 같은 용수철로 연결합니다. 작은 변위에서 결합마다 탄성에너지가 $\kappa(\Delta u)^2/2$인 이차식이므로 정상 모드를 중첩할 수 있습니다. [MIT OCW, Lattice Waves in 1D with Diatomic Basis](https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_9b/)

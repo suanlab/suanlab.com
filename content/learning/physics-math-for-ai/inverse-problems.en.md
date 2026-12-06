@@ -1,3 +1,7 @@
+> Two apples together weigh 300 grams. Does that one reading give each apple’s weight?
+>
+> A hundred and two hundred grams work, as do two apples of a hundred and fifty grams each. Weighing one separately distinguishes these possibilities. Inferring possible causes from an observation is an inverse problem.
+
 ## Observations do not always determine their causes
 
 A forward model maps parameters to observations. An inverse problem asks which parameters could have produced the observations. A perfect fit can be nonunique, and a unique fit can still be extremely sensitive to noise. Distinguish existence, uniqueness and stability before interpreting a recovered model.

@@ -1,3 +1,7 @@
+> One warehouse has two sacks and two bakeries each need one. Can you meet both orders if the entire warehouse must choose just one destination?
+>
+> No. A transport plan that allows splitting sends one sack to each bakery. Either description must account for the same total mass at departure and arrival.
+
 ## Moving mass is different from matching labels
 
 Let μ=Σaᵢδₓᵢ and ν=Σbⱼδᵧⱼ be probability measures. A transport model must preserve their masses, rather than simply connect each source to its closest target. The lab fixes source positions (0,1), target positions (0,2), and allows their left masses a and b to vary.

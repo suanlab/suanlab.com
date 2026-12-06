@@ -1,3 +1,7 @@
+> Pull a weight sideways on a spring and let it go. Without friction, will it stop at the middle?
+>
+> The spring force vanishes at the middle, but the weight is already moving. As it passes to the other side, its kinetic energy goes back into the spring.
+
 ## Motion is not the same as optimization
 
 A mass attached to an ideal spring oscillates because inertia carries it past equilibrium. Plain gradient descent instead uses a first-order update to reduce an objective. Both may contain a gradient, but their state variables, units and energy balance differ. We will derive one physical model before discussing analogies to learning.

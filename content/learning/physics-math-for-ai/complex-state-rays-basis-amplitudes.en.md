@@ -1,3 +1,7 @@
+> Two quantum preparations each give two equally frequent outcomes in one measurement setting. Must they prepare the same state?
+>
+> One setting’s probabilities are insufficient. Changing the measurement basis can reveal a difference that the original setting missed. Record the measurement setting along with its outcome probabilities.
+
 ## 1. A probability chart can hide a different state
 
 Imagine two preparations that each give outcomes0 and1 with equal frequency. A single chart makes them look identical. Quantum amplitudes contain additional relative-phase information: another orthonormal measurement basis can distinguish the preparations perfectly. We will derive that statement with two complex coordinates, without treating amplitudes themselves as probabilities.

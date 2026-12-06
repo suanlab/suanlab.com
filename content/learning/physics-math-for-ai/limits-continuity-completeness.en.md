@@ -1,3 +1,7 @@
+> A plank is missing halfway across a level bridge. Can you still tell what height your feet approach from either side?
+>
+> Yes. The neighboring planks approach the same height. A limit describes the value you approach, even when the value at the gap is missing.
+
 ## A point and its neighborhood are different
 
 A limit describes nearby inputs, separately from the assigned value at the point. The first model uses f(x)=x+1 for x≠1 and assigns f(1)=b. Even when b=0, nearby values approach two. Changing only b does not change that limit.

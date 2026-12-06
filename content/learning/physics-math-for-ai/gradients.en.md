@@ -1,6 +1,10 @@
+> In fog, one small step east takes you sharply uphill. The same step north takes you slightly uphill. Where would you first look for a way down?
+>
+> Try a small step west. Combining the slopes in both directions gives the steepest local descent. You still have to choose how long a step to take.
+
 ## Does knowing the slope take you straight to the answer?
 
-Learning in AI is often expressed as changing parameters to reduce an objective. Which direction should we take, and how far? This experiment separates **gradient direction from learning-rate magnitude**.
+Imagine that height on the hill measures a model’s error. The number that measures that error is the loss. In the equation below, $x$ and $y$ are two settings you can adjust. The gradient collects the rate at which the loss changes as you vary each setting in turn.
 
 $$
 L(x,y)=\tfrac12(ax^2+by^2),\qquad a>0,\ b>0.

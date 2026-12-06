@@ -1,3 +1,7 @@
+> A sensor labels the whole room simply “inside.” Can a display using only that reading distinguish the left half from the right?
+>
+> The reading cannot distinguish the two halves. Topology specifies which regions count as open. A map is continuous when tracing each open output region back to the input gives an open region there too.
+
 ## Topology specifies which distinctions are observable
 
 In Euclidean space we often define continuity using distances. Topology keeps the idea of neighborhoods without requiring a distance function. A topology on X is a collection of subsets called open sets: it includes the empty set and X, is closed under arbitrary unions, and under finite intersections. A finite example makes the entire definition inspectable rather than relying on a drawing.

@@ -1,6 +1,10 @@
+> Two people measure the same desk. One writes 150 and the other writes 1.5. Could both be right?
+>
+> Yes, if the first used centimeters and the second used meters. A measurement needs both the count and the size of the unit being counted.
+
 ## One quantity can have many representations
 
-The fraction 1/3, the fraction 2/6 and a repeating decimal describe the same rational number. A displayed decimal such as 0.333 is only an approximation. By contrast, 150 centimeters and 1.5 meters describe the same physical length with different numerical values and units. These are two distinct kinds of representation change.
+A smaller unit gives a larger count for the same length. A number can also have several written forms. The fractions $1/3$ and $2/6$ are equal. The three-place display $0.333$ drops the digits that continue after the final three.
 
 This distinction matters in AI preprocessing and scientific data. Rescaling coordinates need not change a physical system, but it can change a numerical loss, penalty or optimizer unless the rest of the model is transformed consistently.
 

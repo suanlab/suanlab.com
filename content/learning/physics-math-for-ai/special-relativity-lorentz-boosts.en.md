@@ -1,3 +1,7 @@
+> A lamp flashes once at the front of a moving train. Are the passenger and the observer on the platform describing two different flashes?
+>
+> It is one event. Each observer assigns it a time and position using clocks and rulers in their own frame. A Lorentz transformation relates those coordinates.
+
 ## 1. Compare coordinates for the same event
 
 An event is a point in space and time, such as a flash at the front of a train. An inertial frame assigns it a spatial coordinate and a clock reading from synchronized clocks at rest in that frame. Two frames can assign different readings to the same event. The transformations below relate those coordinates for frames in uniform relative motion. [Einstein, On the Electrodynamics of Moving Bodies, §§1–3](https://courses.physics.ucsd.edu/2016/Winter/physics2d/einstein1905.pdf)

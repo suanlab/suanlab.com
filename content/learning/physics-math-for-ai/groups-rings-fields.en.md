@@ -1,3 +1,7 @@
+> A clock says eleven. Turn it forward three hours, then back three. Where do you end up?
+>
+> Back at eleven. Clock shifts compose, there is a shift that does nothing, and each shift can be undone. These operations form an example of a group.
+
 ## Objects together with operations
 
 A set alone does not specify an algebraic structure. We must also choose operations. A group has an associative closed binary operation, an identity and an inverse for every element. An abelian group also satisfies commutativity. The lab uses residue classes represented by integers from zero through n−1. Different representatives denote the same element when their difference is divisible by n.

@@ -1,6 +1,10 @@
+> Three students each found a book they can read. Must there be one book all three can read?
+>
+> One student might read only Korean, another only English, and the third only Japanese. Finding a book for each reader leaves open whether one book works for everyone.
+
 ## Who chooses first?
 
-“For every task there is a good model” differs from “there is one model good for every task.” The first allows the model to depend on the task; the second requires one shared choice. Quantifiers express this dependency and are central to reading optimization guarantees and research claims.
+Suppose one model recognizes pictures and another recognizes speech. You have found a model for each task. To claim that one model works for both, you still need to try the same model on both tasks.
 
 A predicate $R(x,y)$ becomes true or false after inputs are chosen. A quantified sentence also specifies where those inputs range. In the lab both variables belong to the explicitly bounded set $D=\{0,\ldots,N-1\}$.
 

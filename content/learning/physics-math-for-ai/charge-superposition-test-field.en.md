@@ -1,3 +1,7 @@
+> Place a tiny positive test charge halfway between two identical charges. Which way does the electric force point?
+>
+> The contributions have equal size and opposite directions, so their sum is zero there. Shift the test charge off center and you must add the two contributions again.
+
 ## A field is a question asked at every location
 
 Imagine two charged objects held still. Before placing a third object, we can ask: what force would a small positive charge feel here? Move the observation point and repeat. The collection of these answers is an electric field. It is a vector-valued function of position, rather than one arrow attached to the entire apparatus.
