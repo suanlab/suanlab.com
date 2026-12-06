@@ -1,7 +1,3 @@
-> Push two swings with the same rhythm, but start one already moving. Will their first few swings match?
->
-> The initial motion can make them differ. With damping that difference decays, and the repeated drive increasingly determines the motion you see.
-
 ## A repeated push does not immediately produce a repeating motion
 
 Imagine pushing a swing at regular intervals. Its motion depends on the timing of the pushes, but also on where it started and how fast it was already moving. A frequency-response curve describes one particular repeating motion. It does not by itself answer what happens after switching the drive on.

@@ -1,7 +1,3 @@
-> Stretch a string straight between two fixed points. If you lift the middle, what happens to the length needed to follow its path?
->
-> It increases. The input you changed is a whole curve, while the measured output is one number, its length. Varying a curve slightly and watching such an output is the starting idea of variations.
-
 ## A functional accepts a whole function
 
 A usual objective takes a vector and returns a number. A functional can instead accept a curve, field or probability density. To ask how it changes, perturb the entire input function in a specified direction: yε=y+εh. The direction h is itself a function, while ε is one scalar controlling its amplitude.

@@ -1,7 +1,3 @@
-> Two notes sound together, but a microphone records one number at each instant. How could you find the notes again?
->
-> Waves repeating at different rates add to produce the recorded shape. Fourier analysis examines how much of each rate of oscillation is present in the full time record.
-
 ## Why add waves?
 
 A signal can be described by its values at each time or by contributions from oscillations. These descriptions answer different questions: when does the signal change, and which oscillation scales are needed? Fourier analysis changes coordinates through inner products. It does not make nonlinear interactions disappear.

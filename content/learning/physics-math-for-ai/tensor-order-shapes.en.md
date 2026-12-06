@@ -1,7 +1,3 @@
-> What do you have to choose to read one red brightness value from a color photograph?
->
-> Pick a row, a column, and the red channel. Each choice is an axis. Listing how many choices each axis offers gives the shape of the array.
-
 ## Order, size and rank are different
 
 Array order counts axes; shape lists their sizes. Shape (1,2,3) has order three and six entries. A singleton axis still counts unless removed. Some libraries call axis count “rank,” but this book separates it from matrix, CP and TT ranks.

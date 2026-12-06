@@ -1,7 +1,3 @@
-> Two people toss the same coin ten times each. One gets six heads and the other gets four. Did the coin change?
->
-> Such a difference can arise with the same coin. Its chance of heads is a property of the coin. The fraction of heads in a particular set of tosses estimates that property.
-
 ## Distinguish language before and after observation
 
 A model parameter p specifies the law generating repeated samples. In a frequentist sampling model it is fixed, while the observations are random before collection. The observed vector is one realization. An estimator is a function T of the random sample; an estimate T(x) is the number obtained after observation. Keeping these roles distinct prevents confusing a fixed parameter with a statistic whose value varies across samples.

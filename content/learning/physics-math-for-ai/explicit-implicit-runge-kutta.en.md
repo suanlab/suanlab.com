@@ -1,7 +1,3 @@
-> Coffee cools more slowly as it approaches room temperature. What happens if you apply its current cooling speed for ten whole minutes?
->
-> You predict too much cooling. Taking shorter steps or checking the rate at additional points within a step can reduce this error.
-
 ## From a differential equation to executable steps
 
 A differential equation specifies an instantaneous rate, whereas a computer stores finitely many states. For cooling-like decay y′=-λy, the exact solution is y(t)=y₀ exp(-λt). Different choices of intermediate slopes produce different numerical trajectories even when they reach the same final physical time T. This experiment evaluates actual stages and repeats actual updates; it does not draw an assumed error curve.

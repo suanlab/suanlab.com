@@ -1,7 +1,3 @@
-> If changing one response changes the published exact count by one, can the two possible surveys be told apart from the output?
->
-> Yes. With a randomized release, the same output may occur for either survey. Differential privacy limits how much the probabilities of observable outcomes can change between neighboring surveys.
-
 ## Privacy is a property of an output distribution
 
 Imagine a small fixed-size survey containing one binary answer per person. You want an approximate count without making the released output depend too strongly on any one answer. Removing names is not a mathematical bound on that dependence. We need to specify the protected change, the released mechanism and the probabilities being compared.

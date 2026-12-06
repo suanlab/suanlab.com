@@ -1,10 +1,6 @@
-> You have to put on socks and gloves. Which has to come first?
->
-> Either can come first. A sock must go on before the shoe on that foot, but that rule puts no order on socks and gloves.
-
 ## Grouping and ordering ask different questions
 
-Pick a rule for connecting two objects. The rule “same color” groups a red glove with a red sock. The rule “must go on before” draws an arrow from the sock to its shoe. The same objects can therefore have quite different relations.
+A relation can describe “has the same class,” “is a prerequisite of,” or “has at most this cost.” These meanings have different mathematical requirements. Treating every relation as an equivalence or every ranking as a total order hides failures that matter in data processing and research claims.
 
 A binary relation on D is a subset of $D\times D$. We write xRy when the ordered pair belongs to it. A function is a special kind of relation with exactly one related output for each input, but a general relation need not have that uniqueness.
 

@@ -1,10 +1,6 @@
-> Choose two of three people. Is Mina presenting with Jun taking notes a different outcome from Jun presenting with Mina taking notes?
->
-> If the roles matter, these are two assignments. If you only want the team roster, they are one team. Decide what counts as one outcome before reaching for a formula.
-
 ## Define an outcome before counting it
 
-There are three choices for presenter, then two remaining choices for note-taker. That gives $3\times2=6$ assignments. Erase the roles and every team appears twice, leaving $6/2=3$ different teams.
+A count depends on what makes two outcomes different. Selecting the features A, B and C is different from choosing the processing order A→B→C. The sets {A,B,C} and {C,B,A} agree; the corresponding ordered executions do not.
 
 For n distinct types and k selections, first ask whether order matters and whether repetition is allowed. These questions define four different models. Counting outcomes alone does not establish a probability: equal likelihood requires a separate assumption.
 

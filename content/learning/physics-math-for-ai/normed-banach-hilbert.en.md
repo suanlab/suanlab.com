@@ -1,7 +1,3 @@
-> One forecast is slightly wrong all day. Another is badly wrong for a short time. Which forecast is closer?
->
-> That depends on whether you measure the largest error or the error accumulated over the day. A norm chooses how to measure the size of an entire error curve.
-
 ## Functions need a chosen notion of distance
 
 Functions can be added and scaled, so they form vector spaces. To say an approximation is close, choose a norm. L1 integrates absolute magnitude, L2 takes the square root of integrated squared magnitude, and L∞ measures essential supremum. Lp identifies functions differing only on null sets.

@@ -1,7 +1,3 @@
-> Look at a river through a frame held on the bank. If the amount of water inside stays constant, is it the same water?
->
-> Inflow can match outflow while water passes through. Move the frame with the current and water crosses its boundary at a different relative speed. Choose the boundary before counting what enters and leaves.
-
 ## Why does mass change in a moving photograph?
 
 Imagine photographing a short stretch of a river. A stationary camera repeatedly sees different water enter and leave. A drone following the current can keep the same water in view. A change in the amount of water inside the photograph is therefore not automatically a source or sink. Before interpreting conservation, specify what moves with the observation. This unit uses a smooth density pattern and an independently moving observation interval to turn that distinction into a calculation. The pattern is prescribed so that we can inspect the measurement geometry without also solving a general flow problem.

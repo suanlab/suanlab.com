@@ -11,9 +11,12 @@ import rehypeStringify from 'rehype-stringify';
 import { addTableFigures } from './learning-table-figures';
 import { visit } from 'unist-util-visit';
 import type { Element, Root } from 'hast';
+import firstReadings from '@/data/chapter-first-readings.json';
 
 export interface LearningHeading { id: string; title: string; }
 interface OpeningStory { question: string; answer: string }
+interface FirstReading extends OpeningStory { heading?: string; example?: string }
+const byUnit: Record<string, Record<'ko' | 'en', FirstReading> | undefined> = firstReadings;
 export interface LearningContent {
   ko: string;
   en: string;
@@ -21,23 +24,7 @@ export interface LearningContent {
   story?: Partial<Record<'ko' | 'en', OpeningStory>>;
 }
 
-// In the chapter reader a leading two-paragraph quotation is the opening question and answer.
-function prepareReader(tree: Root): OpeningStory | undefined {
-  const first = tree.children[0];
-  let story: OpeningStory | undefined;
-  if (first?.type === 'element' && first.tagName === 'blockquote') {
-    const paragraphs = first.children.filter((n): n is Element => n.type === 'element');
-    const lines = paragraphs.map(p => {
-      const child = p.children[0];
-      return p.tagName === 'p' && p.children.length === 1 && child.type === 'text' ? child.value : undefined;
-    });
-    const [question, answer] = lines;
-    if (lines.length === 2 && question && answer) {
-      story = { question, answer };
-      tree.children.shift();
-    }
-  }
-
+function foldReaderSections(tree: Root) {
   const original = tree.children;
   tree.children = [];
   let section: Element | undefined;
@@ -53,7 +40,6 @@ function prepareReader(tree: Root): OpeningStory | undefined {
       tree.children.push(node);
     }
   }
-  return story;
 }
 
 export async function getLearningContent(unitId: string, layout: 'manuscript' | 'reader' = 'manuscript'): Promise<LearningContent> {
@@ -61,7 +47,8 @@ export async function getLearningContent(unitId: string, layout: 'manuscript' | 
   const render = async (locale: 'ko' | 'en') => {
     const source = await fs.readFile(path.join(process.cwd(), 'content/learning/physics-math-for-ai', `${unitId}.${locale}.md`), 'utf8');
     const outline: LearningHeading[] = [];
-    let story: OpeningStory | undefined;
+    const entry = layout === 'reader' ? byUnit[unitId]?.[locale] : undefined;
+    const chapter = entry?.heading && entry.example ? `## ${entry.heading}\n\n${entry.example}\n\n${source}` : source;
     const file = await unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkRehype)
       .use(rehypeSlug).use(() => (tree: Root) => addTableFigures(tree, locale === 'ko')).use(rehypeKatex, { strict: 'error' })
       .use(() => (tree: Root) => {
@@ -86,10 +73,10 @@ export async function getLearningContent(unitId: string, layout: 'manuscript' | 
             node.properties.ariaLabel = locale === 'ko' ? `수식 ${++equation}. 필요하면 좌우 화살표로 스크롤하세요.` : `Equation ${++equation}. Use arrow keys to scroll if needed.`;
           }
         });
-        if (layout === 'reader') story = prepareReader(tree);
-      }).use(rehypeStringify).process(source);
+        if (layout === 'reader') foldReaderSections(tree);
+      }).use(rehypeStringify).process(chapter);
     if (file.messages.length) throw new Error(`Invalid math in ${unitId}.${locale}: ${file.messages[0].reason}`);
-    return { html: String(file), outline, story };
+    return { html: String(file), outline, story: entry && { question: entry.question, answer: entry.answer } };
   };
   const [ko, en] = await Promise.all([render('ko'), render('en')]);
   const content: LearningContent = { ko: ko.html, en: en.html, outline: { ko: ko.outline, en: en.outline } };

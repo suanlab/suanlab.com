@@ -1,7 +1,3 @@
-> A new model gets a higher score on one run. Does that establish better performance on the next dataset?
->
-> You have a result under the tested conditions. A broader claim needs a stated comparison, checks across relevant conditions, and a result that would count against it.
-
 ## A result needs a precisely bounded claim
 
 A new AI method can improve one score without establishing a general scientific contribution. A useful claim identifies the population, comparator, metric, compute budget and assumptions. Reproducibility means that the procedure and evidence can be inspected; repeating a single favorable number is not enough.

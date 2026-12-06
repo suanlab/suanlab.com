@@ -1,7 +1,3 @@
-> Which ring tells you more, a bell you know will ring at noon or one that rings unexpectedly?
->
-> A certain ring brings little news. An outcome assigned a small probability brings a bigger surprise when it occurs. Entropy averages those surprises using the probabilities of the outcomes.
-
 ## Distinguish uncertainty from model error
 
 A source can be intrinsically unpredictable even when we model it perfectly. Conversely, an easy-to-predict source can be described by a poor model. Entropy measures uncertainty under a distribution; cross-entropy scores another model on that distribution; KL divergence measures the excess expected log cost. Confusing them makes it difficult to interpret a training loss.

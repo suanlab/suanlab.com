@@ -1,7 +1,3 @@
-> Rotate a blank square a quarter turn about its center. What would a dot on one corner reveal?
->
-> The square covers the same area, but the dot moves to the next corner. A symmetry can preserve the shape while changing which point occupies each position.
-
 ## A group is a composition rule for reversible transformations
 
 The square has eight rigid symmetries: four quarter-turn rotations and four reflections. They form D4, where this notation means the order-eight square group. Some books use D8 for the same group, so always check the convention. Closure, associativity, identity and inverses concern composition of transformations, not just a list of visually symmetric pictures.

@@ -1,7 +1,3 @@
-> You got all ten practice problems right. Does that determine your score on fresh problems?
->
-> You can count errors on the ten problems you saw. Average error on future problems also depends on what problems will be drawn. These are training error and population risk.
-
 ## Which average is being taken?
 
 Training error averages already observed examples. Population risk averages over the joint distribution of future inputs and labels. They remain different quantities even with identical loss functions. Here x=0,1,2,3,4 are equally likely. Inputs at least two usually have label one, while smaller inputs usually have label zero. The label flips with probability epsilon. Because this teaching world is fully specified, population risks can be computed exactly rather than estimated by a test simulation.

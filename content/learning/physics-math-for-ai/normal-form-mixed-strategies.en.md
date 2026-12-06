@@ -1,7 +1,3 @@
-> In rock-paper-scissors your opponent always plays rock. What should you play, and what if they learn your habit?
->
-> Paper beats a fixed rock. If you always choose paper, they can switch to scissors. A mixed strategy instead assigns a probability to each action.
-
 ## A game starts with players, actions and preferences
 
 Consider two decision makers. Player1 chooses a row R0 or R1, while Player2 chooses a column C0 or C1. Each acts once without observing the other's current action. A normal-form game specifies their available strategies and their utilities at every joint choice. In this one-decision setting, a pure strategy is just one available action. In a sequential game, a strategy instead has to specify a complete contingent plan, including decisions at information sets that may never be reached.

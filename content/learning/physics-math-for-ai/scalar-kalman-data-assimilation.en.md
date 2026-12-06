@@ -1,12 +1,6 @@
-> A heating model predicts 20 degrees, but a thermometer reads 24. If this thermometer usually fluctuates wildly, which end of the gap would you trust more?
->
-> If you know the model is more precise, stay closer to 20. Replace the thermometer with a more precise one and the estimate shifts toward 24.
-
 ## 1. Combine a changing model with arriving observations
 
-Updating a forecast when a measurement arrives is called data assimilation. Here we estimate a single quantity, such as temperature. In the notation below, $x$ is the actual value and $y$ is a measurement with some error.
-
-Use a scalar state with dynamics $x_{n+1}=a x_n+w_n$ and observation $y_{n+1}=x_{n+1}+v_{n+1}$. Independent zero-mean Gaussian process and measurement noises have variances $q$ and $r$. With a Gaussian starting state, the scalar Kalman filter gives the exact conditional means and variances under this model. [Kalman, A New Approach to Linear Filtering and Prediction Problems](https://doi.org/10.1115/1.3662552)
+Data assimilation updates a state estimate as observations arrive. Use a scalar state with dynamics $x_{n+1}=a x_n+w_n$ and observation $y_{n+1}=x_{n+1}+v_{n+1}$. Independent zero-mean Gaussian process and measurement noises have variances $q$ and $r$. With a Gaussian starting state, the scalar Kalman filter gives the exact conditional means and variances under this model. [Kalman, A New Approach to Linear Filtering and Prediction Problems](https://doi.org/10.1115/1.3662552)
 
 ## 2. Forecast the state and uncertainty
 

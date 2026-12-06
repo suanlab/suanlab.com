@@ -1,7 +1,3 @@
-> A light repeatedly turns on and off. If it switches off at a rate of two per minute while on, is two the probability of finding it off?
->
-> Two per minute is a rate. A probability cannot exceed one. How quickly a system leaves a state and how likely it is to occupy that state at a given time are different quantities.
-
 ## A rate is not a probability
 
 The interactive experiments below compare independently checked finite models. Exact values, certified enclosures and display approximations are distinguished.

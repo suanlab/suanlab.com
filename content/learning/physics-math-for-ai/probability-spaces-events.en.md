@@ -1,7 +1,3 @@
-> Roll a fair die. Which happens more often, rolling a four or rolling an even number?
->
-> An even number. Four is one outcome, while the even event contains two, four and six. An event can collect several outcomes into one question.
-
 ## Distinguish outcomes, events and probabilities
 
 An outcome is one possible result of a trial. The sample space contains all outcomes. An event is a subset, while probability is a function assigning numbers to events. The lab uses Ω={0,1,2,3}. Mask three selects bits zero and one, giving A={0,1}; mask six gives B={1,2}. A bitmask selects a set and is not itself a probability.

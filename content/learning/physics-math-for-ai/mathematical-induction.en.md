@@ -1,10 +1,6 @@
-> You push the first domino in a row. What must you check to know the last one will fall?
->
-> The first domino must actually fall. Each falling domino must also reach the next one. A single gap is enough to stop the chain.
-
 ## Infinite scope needs a connecting argument
 
-Induction makes the same two checks for integers. Prove the claim at the starting number. Then show that whenever it holds at one number, it holds at the next. That last step must work wherever you start along the row.
+Checking many integers can reveal a pattern but does not link the unchecked cases. Mathematical induction proves an infinite family by establishing a starting case and a rule connecting an arbitrary case to its successor. The word “arbitrary” is the critical part: checking the transition from 4 to 5 is not the same as proving it for every k.
 
 We use ℕ={0,1,2,…}. A claim starting at one needs its own starting point. The lab includes a true sum identity, a false power inequality and a prime-generating pattern that fails only after many successful cases.
 

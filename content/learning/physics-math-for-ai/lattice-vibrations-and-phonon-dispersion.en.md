@@ -1,7 +1,3 @@
-> Give one end of a string of beads joined by springs a small shake. What can travel to the other end?
->
-> Each bead moves near its own position, but the disturbance can travel along the chain. The phase difference between neighboring beads helps determine the allowed frequency.
-
 ## 1. Repeat a cell and perturb its atoms
 
 A lattice describes periodic translations. A basis specifies the atoms in one cell. Here each cell of length $a$ contains masses $m_A,m_B$ at positions $na$ and $na+a/2$. Equal springs of stiffness $\kappa$ connect neighboring atoms. Small displacements give quadratic elastic energy $\kappa(\Delta u)^2/2$ per bond, so normal modes can be superposed. [MIT OCW, Lattice Waves in 1D with Diatomic Basis](https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_9b/)

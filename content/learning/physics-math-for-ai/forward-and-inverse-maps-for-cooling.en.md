@@ -1,10 +1,6 @@
-> Two cups of coffee in the same room have the same temperature now. Must they have started equally hot?
->
-> One could have started hotter and cooled faster. A second reading a little later lets you compare how quickly the two cups cool.
-
 ## 1. Predict what a thermometer will see
 
-Suppose the coffee starts sixteen degrees warmer than the room and later is eight degrees warmer. Its temperature difference from the room has halved. Call that difference $y$. Assume the coffee is evenly warm, the room temperature stays fixed, and heat loss is proportional to this difference. Write $T(t)$ for coffee temperature, $T_\infty$ for room temperature and $k>0$ for the cooling rate.
+Let $T(t)$ be the temperature of an object, $T_\infty$ the measured ambient temperature, and $k>0$ a cooling rate. If the object is approximately uniform in temperature, the environment is fixed, and heat loss is proportional to the temperature difference, the excess temperature satisfies
 
 $$
 \dot y=-ky,\qquad y=T-T_\infty,\qquad y(t)=Ae^{-kt}.

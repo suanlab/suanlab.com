@@ -1,10 +1,6 @@
-> Three, five and seven are prime. Does checking them show that every odd number greater than one is prime?
->
-> The next odd number is nine, which is divisible by three. One case that breaks a claim is called a counterexample.
-
 ## A theorem is an obligation, not a pattern
 
-Trying several numbers can reveal a pattern. To claim it holds for every integer, you need a reason that covers the integers you have yet to try. A proof gives that reason step by step.
+An experiment can suggest that a claim is true. A proof explains why every case in its stated scope must satisfy it. A counterexample explains why a universal claim fails. These are different kinds of evidence and should not be merged into one “verified” badge.
 
 We study a small theorem whose assumptions can be stated completely: for every integer n, if n² is even then n is even. The finite lab checks a bounded interval, while a separate argument proves the theorem for all integers. Keeping both visible makes their roles concrete.
 

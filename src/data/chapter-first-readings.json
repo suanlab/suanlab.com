@@ -1,0 +1,650 @@
+{
+  "bayesian-inference": {
+    "en": {
+      "question": "A coin of unknown bias lands heads seven times in ten tosses. Must the next toss be heads?",
+      "answer": "The next toss is still uncertain. But this record is easier to obtain from some biases than from others. Bayes’ rule adjusts the weight you gave each possible bias before the tosses."
+    },
+    "ko": {
+      "question": "앞면이 잘 나오는지 모르는 동전을 열 번 던져 일곱 번 앞면을 봤습니다. 한 번 더 던지면 반드시 앞면일까요?",
+      "answer": "다음 결과는 여전히 불확실합니다. 다만 앞면이 잘 나오는 동전일수록 이런 기록을 만들기 쉬우므로, 관측 전보다 그 가능성에 더 큰 비중을 둘 수 있습니다."
+    }
+  },
+  "bayesian-markov-factorization": {
+    "en": {
+      "question": "Three tanks pass water along a line. Suppose each transfer depends only on the water in the preceding tank. What do you need to record?",
+      "answer": "The first tank’s distribution and the two local transfer rules determine the joint probabilities. This saving relies on the assumption that the immediate predecessor captures the relevant history."
+    },
+    "ko": {
+      "question": "물탱크에서 물을 받아 다음 통으로 넘기고 다시 마지막 통으로 넘깁니다. 매번 바로 앞 통의 양만으로 다음 양의 확률이 정해진다면 무엇을 기록하면 될까요?",
+      "answer": "첫 통의 분포와 이웃한 통 사이의 전달 규칙을 기록하면 세 통 전체의 확률을 조립할 수 있습니다. 이 절약은 ‘바로 앞 통을 알면 더 앞의 정보가 필요 없다’는 가정에서 나옵니다."
+    }
+  },
+  "binary-channel-capacity": {
+    "en": {
+      "question": "A wire flips each transmitted bit independently half the time. Does the received bit tell you which bit was sent?",
+      "answer": "Either input produces a fifty-fifty output. The receiver gains no clue about the sent value, so this channel has zero capacity."
+    },
+    "ko": {
+      "question": "전선으로 0이나 1을 보냈는데 절반의 확률로 뒤집힙니다. 받은 숫자만 보고 보낸 숫자를 짐작하는 데 도움이 될까요?",
+      "answer": "매번 독립적으로 절반씩 뒤집힌다면 어느 값을 보냈든 수신 결과는 반반입니다. 송신값에 대한 단서가 사라진 이 경우 전송 용량은 0입니다."
+    }
+  },
+  "binary-floating-rounding": {
+    "en": {
+      "question": "Two lengths round to the same mark on a ruler. Must the lengths themselves be equal?",
+      "answer": "Different lengths can fall into the same rounding interval. A floating-point format also has gaps between the values it can store, so a calculation may land on a nearby representable value."
+    },
+    "ko": {
+      "question": "눈금이 한 칸 간격인 자로 길이를 기록합니다. 같은 눈금에 적힌 두 길이가 실제로도 꼭 같을까요?",
+      "answer": "반올림으로 서로 다른 길이가 같은 눈금에 들어갈 수 있습니다. 컴퓨터의 실수 표현도 저장할 수 있는 수 사이에 틈이 있어 가까운 값으로 반올림합니다."
+    }
+  },
+  "binary-knapsack-integer-relaxation": {
+    "en": {
+      "question": "A backpack has space for half a laptop. Can you pack half and claim half its value?",
+      "answer": "An indivisible item has to fit as a whole. Allowing fractions gives an upper bound for a maximization problem, but you still have to find a feasible set of whole items."
+    },
+    "ko": {
+      "question": "배낭에 남은 공간이 반쪽짜리 노트북만큼입니다. 노트북 절반을 넣어 가치도 절반 얻는다는 계산을 그대로 쓸 수 있나요?",
+      "answer": "물건을 통째로 담아야 한다면 실행할 수 없습니다. 쪼개기를 허용한 계산은 가능한 최댓값의 상한을 주지만 실제로 담을 물건은 다시 골라야 합니다."
+    }
+  },
+  "binary-structural-causal-model": {
+    "en": {
+      "question": "Umbrellas and puddles often appear together. If you open an umbrella on a dry day, will a puddle form?",
+      "answer": "Rain is a shared cause. Selecting people who carry umbrellas and making someone open an umbrella answer different questions. A causal model states which changes can produce which effects."
+    },
+    "ko": {
+      "question": "비 오는 날에 우산과 물웅덩이가 함께 보입니다. 맑은 날 우산을 펴면 물웅덩이도 생길까요?",
+      "answer": "두 현상에 비라는 공통 원인이 있습니다. 우산을 든 사람을 골라 관찰하는 것과 직접 우산을 펴게 하는 것은 다른 질문입니다. 인과 모형은 어떤 원인이 어떤 결과를 바꾸는지 적습니다."
+    }
+  },
+  "charge-superposition-test-field": {
+    "en": {
+      "question": "Place a tiny positive test charge halfway between two identical charges. Which way does the electric force point?",
+      "answer": "The contributions have equal size and opposite directions, so their sum is zero there. Shift the test charge off center and you must add the two contributions again."
+    },
+    "ko": {
+      "question": "작은 양전하를 같은 전하 두 개의 정가운데에 놓으면 어느 쪽으로 밀릴까요?",
+      "answer": "두 전하의 크기와 부호가 같다면 밀거나 당기는 효과가 같은 크기로 반대 방향입니다. 가운데에서 합은 0입니다. 조금 옆으로 옮기면 두 기여를 다시 더해야 합니다."
+    }
+  },
+  "complex-polar-maps": {
+    "en": {
+      "question": "A pointer faces right. Turn it a quarter turn counterclockwise twice. Where does it point?",
+      "answer": "Left. In the complex plane multiplication by the imaginary unit makes one such turn, so multiplying twice puts the pointer in the opposite direction."
+    },
+    "ko": {
+      "question": "시계 중심에서 오른쪽을 가리키는 바늘이 있습니다. 반시계 방향으로 직각만큼 두 번 돌리면 어디를 가리킬까요?",
+      "answer": "왼쪽입니다. 복소수 평면에서는 특정 수를 곱하는 것으로 이 회전을 표현합니다. 두 번 곱하면 두 번의 회전이 차례로 일어납니다."
+    }
+  },
+  "complex-state-rays-basis-amplitudes": {
+    "en": {
+      "question": "Two quantum preparations each give two equally frequent outcomes in one measurement setting. Must they prepare the same state?",
+      "answer": "One setting’s probabilities are insufficient. Changing the measurement basis can reveal a difference that the original setting missed. Record the measurement setting along with its outcome probabilities."
+    },
+    "ko": {
+      "question": "두 양자 장치를 같은 방식으로 여러 번 측정하니 둘 다 두 결과가 반반이었습니다. 장치들이 같은 상태를 만들었다고 단정할 수 있을까요?",
+      "answer": "한 방식으로 얻은 비율만으로는 부족합니다. 측정 방식을 바꾸면 전에는 드러나지 않았던 차이가 비율에 나타날 수 있습니다. 어떤 방식에서 얻은 확률인지 함께 기록해야 합니다."
+    }
+  },
+  "concentration-finite-averages": {
+    "en": {
+      "question": "When is the fraction of heads more likely to be close to one half, after one fair toss or after a hundred independent tosses?",
+      "answer": "A single toss gives a fraction of zero or one. Over many independent tosses, deviations in opposite directions often offset one another. The resulting average concentrates near one half."
+    },
+    "ko": {
+      "question": "공정한 동전을 한 번 던질 때와 백 번 던질 때, 앞면의 비율이 절반에 가까울 가능성은 언제 더 클까요?",
+      "answer": "한 번 던지면 비율은 0이나 1뿐입니다. 독립적으로 많이 던지면 앞뒤의 흔들림이 평균에서 서로 상쇄되는 일이 많아집니다. 이것이 평균의 집중입니다."
+    }
+  },
+  "counting-permutations": {
+    "en": {
+      "question": "Choose two of three people. Is Mina presenting with Jun taking notes a different outcome from Jun presenting with Mina taking notes?",
+      "answer": "If the roles matter, these are two assignments. If you only want the team roster, they are one team. Decide what counts as one outcome before reaching for a formula.",
+      "heading": "Choose the presenter first",
+      "example": "There are three choices for presenter. Once the presenter is chosen, two people remain for note-taker, giving $3\\times2=6$ assignments. Erase the roles and each team appears twice, so there are $6/2=3$ distinct teams."
+    },
+    "ko": {
+      "question": "세 사람 중 두 사람을 고릅니다. 민지가 발표하고 준호가 기록하는 경우와, 두 사람의 역할을 바꾼 경우를 따로 셀까요?",
+      "answer": "역할을 정한다면 두 경우입니다. 팀원 명단만 만든다면 한 팀입니다. 먼저 무엇을 결과 하나로 셀지 정하면 어떤 계산을 해야 할지 보입니다.",
+      "heading": "발표자를 먼저 고르기",
+      "example": "발표자는 세 명 중 한 명입니다. 발표자를 정하면 기록자는 두 명 중 한 명이므로 역할 배정은 $3\\times2=6$가지입니다. 이제 역할을 지워 보세요. 각 팀을 두 번씩 셌으므로 서로 다른 팀은 $6/2=3$개입니다."
+    }
+  },
+  "dihedral-group-actions": {
+    "en": {
+      "question": "Rotate a blank square a quarter turn about its center. What would a dot on one corner reveal?",
+      "answer": "The square covers the same area, but the dot moves to the next corner. A symmetry can preserve the shape while changing which point occupies each position."
+    },
+    "ko": {
+      "question": "글씨 없는 정사각형 종이를 중심에서 직각만큼 돌렸습니다. 귀퉁이 하나에 점을 찍어 두면 무엇을 알아낼 수 있을까요?",
+      "answer": "종이가 차지한 자리는 그대로지만 점은 옆 귀퉁이로 이동합니다. 대칭은 전체 모양을 보존하면서 각 점의 자리를 바꿀 수 있는 동작입니다."
+    }
+  },
+  "explicit-implicit-runge-kutta": {
+    "en": {
+      "question": "Coffee cools more slowly as it approaches room temperature. What happens if you apply its current cooling speed for ten whole minutes?",
+      "answer": "You predict too much cooling. Taking shorter steps or checking the rate at additional points within a step can reduce this error."
+    },
+    "ko": {
+      "question": "방 온도에 가까워질수록 커피는 천천히 식습니다. 지금의 냉각 속도가 십 분 내내 그대로라고 계산하면 온도가 어떻게 빗나갈까요?",
+      "answer": "실제로는 식을수록 냉각 속도가 줄어듭니다. 처음 속도를 오래 유지하면 너무 많이 식었다고 예측합니다. 시간 간격을 줄이거나 구간 안의 속도를 다시 살피면 이 오차를 줄일 수 있습니다."
+    }
+  },
+  "finite-events-differential-privacy": {
+    "en": {
+      "question": "If changing one response changes the published exact count by one, can the two possible surveys be told apart from the output?",
+      "answer": "Yes. With a randomized release, the same output may occur for either survey. Differential privacy limits how much the probabilities of observable outcomes can change between neighboring surveys."
+    },
+    "ko": {
+      "question": "한 사람의 답만 바뀐 두 설문에서 공개 숫자가 항상 정확히 하나 차이 난다면, 두 결과를 구별할 수 있을까요?",
+      "answer": "정확한 집계라면 구별할 수 있습니다. 잡음을 더하는 방식에서는 같은 공개값이 양쪽 설문에서 모두 나올 수 있습니다. 차등 개인정보보호는 각 결과가 나올 확률이 얼마나 달라질 수 있는지 제한합니다."
+    }
+  },
+  "finite-risk-empirical-minimization": {
+    "en": {
+      "question": "You got all ten practice problems right. Does that determine your score on fresh problems?",
+      "answer": "You can count errors on the ten problems you saw. Average error on future problems also depends on what problems will be drawn. These are training error and population risk."
+    },
+    "ko": {
+      "question": "연습 문제 열 개를 모두 맞혔습니다. 처음 보는 문제에서도 정답률이 같을까요?",
+      "answer": "연습한 열 문제의 오차는 직접 셀 수 있습니다. 앞으로 만날 문제의 평균 오차는 그 문제들이 어떻게 뽑히는지에도 달려 있습니다. 학습 오차와 모집단 위험이 갈리는 지점입니다."
+    }
+  },
+  "finite-topology-continuity": {
+    "en": {
+      "question": "A sensor labels the whole room simply “inside.” Can a display using only that reading distinguish the left half from the right?",
+      "answer": "The reading cannot distinguish the two halves. Topology specifies which regions count as open. A map is continuous when tracing each open output region back to the input gives an open region there too."
+    },
+    "ko": {
+      "question": "센서가 방 전체를 ‘실내’로만 표시합니다. 화면이 방의 왼쪽과 오른쪽을 서로 다른 색으로 보여 줄 수 있을까요?",
+      "answer": "센서 기록만으로는 두 위치를 구별할 수 없습니다. 위상에서는 어떤 영역들을 구별할 수 있는지 먼저 정합니다. 화면의 영역을 입력 쪽으로 되짚었을 때도 열린 영역이면 그 대응은 연속입니다."
+    }
+  },
+  "forward-and-inverse-maps-for-cooling": {
+    "en": {
+      "question": "Two cups of coffee in the same room have the same temperature now. Must they have started equally hot?",
+      "answer": "One could have started hotter and cooled faster. A second reading a little later lets you compare how quickly the two cups cool.",
+      "heading": "Compare temperatures above room temperature",
+      "example": "Suppose the room is at 20 degrees and the coffee at 36. The difference is sixteen degrees. Later the coffee is at 28, leaving a difference of eight, half as large. With a steady room temperature, comparing the two readings and the time between them tells you how quickly the coffee cools."
+    },
+    "ko": {
+      "question": "같은 방에 둔 커피 두 잔의 온도가 지금 같습니다. 처음에도 두 잔의 온도가 같았을까요?",
+      "answer": "더 뜨겁게 시작한 잔이 더 빨리 식었을 수도 있습니다. 잠시 뒤 한 번 더 재면 어느 잔이 더 빨리 식는지 비교할 수 있습니다.",
+      "heading": "방 온도를 빼고 비교하기",
+      "example": "방은 20도이고 커피는 36도라고 합시다. 커피와 방의 차이는 16도입니다. 잠시 뒤 커피가 28도라면 차이는 8도, 처음의 절반입니다. 방 온도가 일정할 때 두 시각의 차이를 이렇게 비교하면 커피가 얼마나 빨리 식는지 알 수 있습니다."
+    }
+  },
+  "fourier-series-transform": {
+    "en": {
+      "question": "Two notes sound together, but a microphone records one number at each instant. How could you find the notes again?",
+      "answer": "Waves repeating at different rates add to produce the recorded shape. Fourier analysis examines how much of each rate of oscillation is present in the full time record."
+    },
+    "ko": {
+      "question": "두 음이 동시에 들리면 마이크는 한 순간에 숫자 하나를 기록합니다. 그 기록에서 두 음을 찾아낼 수 있을까요?",
+      "answer": "서로 다른 빠르기로 반복되는 물결을 포개면 복잡한 파형이 생깁니다. 푸리에 분석은 시간에 따른 기록에서 각 반복 속도가 얼마나 들어 있는지 살펴봅니다."
+    }
+  },
+  "functional-directional-variations": {
+    "en": {
+      "question": "Stretch a string straight between two fixed points. If you lift the middle, what happens to the length needed to follow its path?",
+      "answer": "It increases. The input you changed is a whole curve, while the measured output is one number, its length. Varying a curve slightly and watching such an output is the starting idea of variations."
+    },
+    "ko": {
+      "question": "두 지점 사이에 줄을 팽팽하게 걸었습니다. 양 끝을 그대로 두고 가운데만 조금 들어 올리면 줄이 지나야 할 길이는 어떻게 될까요?",
+      "answer": "곧은 경로보다 길어집니다. 이때 바꾼 입력은 숫자 하나가 아니라 경로 전체이고, 비교한 출력은 길이 하나입니다. 경로를 조금씩 바꿔 출력의 변화를 보는 것이 변분의 출발점입니다."
+    }
+  },
+  "gradients": {
+    "en": {
+      "question": "In fog, one small step east takes you sharply uphill. The same step north takes you slightly uphill. Where would you first look for a way down?",
+      "answer": "Try a small step west. Combining the slopes in both directions gives the steepest local descent. You still have to choose how long a step to take.",
+      "heading": "Lower the loss in one step",
+      "example": "Suppose the target is zero and the prediction is two. The squared error is $2^2=4$. Lowering the prediction to one reduces it to $1^2=1$. Move too far in that same direction, to $-3$, and the squared error rises to nine. Choosing a downhill direction and choosing a step length are separate decisions."
+    },
+    "ko": {
+      "question": "안개 낀 언덕에서 동쪽으로 한 발 가니 높이가 크게 오르고, 북쪽으로 한 발 가니 조금 올랐습니다. 내려가려면 어느 쪽을 먼저 살펴볼까요?",
+      "answer": "서쪽으로 조금 가 보면 높이가 낮아질 것으로 예상할 수 있습니다. 두 방향의 기울기를 함께 쓰면 그 자리에서 가장 가파르게 내려가는 방향도 찾을 수 있습니다. 얼마나 크게 내디딜지는 별도로 정합니다.",
+      "heading": "손실을 한 걸음 줄이기",
+      "example": "모형이 맞히려는 수는 0이고 지금 예측은 2라고 합시다. 오차를 제곱한 손실은 $2^2=4$입니다. 예측을 1로 바꾸면 손실은 $1^2=1$로 줄지만, 같은 방향으로 너무 멀리 가서 예측이 $-3$이 되면 손실은 9로 커집니다. 내리막 방향을 고르는 일과 보폭을 고르는 일이 따로 필요한 이유입니다."
+    }
+  },
+  "groups-rings-fields": {
+    "en": {
+      "question": "A clock says eleven. Turn it forward three hours, then back three. Where do you end up?",
+      "answer": "Back at eleven. Clock shifts compose, there is a shift that does nothing, and each shift can be undone. These operations form an example of a group."
+    },
+    "ko": {
+      "question": "시계가 11시를 가리킵니다. 세 시간 앞으로 돌렸다가 세 시간 뒤로 돌리면 어디로 돌아올까요?",
+      "answer": "다시 11시입니다. 시각을 한 칸씩 돌리는 동작은 이어서 할 수 있고 거꾸로 되돌릴 수도 있습니다. 이런 동작을 묶어 계산하는 규칙이 군의 한 예입니다."
+    }
+  },
+  "information-theory": {
+    "en": {
+      "question": "Which ring tells you more, a bell you know will ring at noon or one that rings unexpectedly?",
+      "answer": "A certain ring brings little news. An outcome assigned a small probability brings a bigger surprise when it occurs. Entropy averages those surprises using the probabilities of the outcomes."
+    },
+    "ko": {
+      "question": "매일 같은 시간에 울리는 종과 가끔 뜻밖에 울리는 종 중 어느 쪽이 울렸을 때 더 많은 소식을 줄까요?",
+      "answer": "이미 울릴 것을 확신했다면 새로 알게 되는 것이 적습니다. 드물다고 생각한 소식일수록 실제 일어났을 때 더 놀랍습니다. 이 놀라움을 결과들의 확률에 따라 평균 낸 값이 엔트로피입니다."
+    }
+  },
+  "initial-boundary-state-data": {
+    "en": {
+      "question": "Can one temperature reading at the middle of a hot rod tell you its temperature tomorrow?",
+      "answer": "You also need the initial temperature along the rod and how heat enters or leaves its ends. The starting profile supplies initial data. What happens at the ends supplies boundary data."
+    },
+    "ko": {
+      "question": "뜨거운 막대를 식히려 합니다. 지금 막대 가운데의 온도 하나만 알면 내일의 온도를 예측할 수 있을까요?",
+      "answer": "처음에 막대 전체가 얼마나 뜨거운지와 양 끝에서 열이 드나드는지도 필요합니다. 처음의 분포는 초기 조건이고 끝에서 일어나는 일은 경계 조건입니다."
+    }
+  },
+  "inverse-problems": {
+    "en": {
+      "question": "Two apples together weigh 300 grams. Does that one reading give each apple’s weight?",
+      "answer": "A hundred and two hundred grams work, as do two apples of a hundred and fifty grams each. Weighing one separately distinguishes these possibilities. Inferring possible causes from an observation is an inverse problem."
+    },
+    "ko": {
+      "question": "저울에 사과 두 개를 함께 올렸더니 300그램입니다. 이 한 번의 측정으로 각각의 무게를 알 수 있을까요?",
+      "answer": "100그램과 200그램도, 150그램 두 개도 가능합니다. 하나를 따로 재면 후보를 가려낼 수 있습니다. 결과에서 가능한 원인을 거꾸로 찾는 것이 역문제입니다."
+    }
+  },
+  "lattice-vibrations-and-phonon-dispersion": {
+    "en": {
+      "question": "Give one end of a string of beads joined by springs a small shake. What can travel to the other end?",
+      "answer": "Each bead moves near its own position, but the disturbance can travel along the chain. The phase difference between neighboring beads helps determine the allowed frequency."
+    },
+    "ko": {
+      "question": "스프링으로 이어진 구슬 줄의 한쪽 끝을 살짝 흔들면 무엇이 반대쪽으로 전달될까요?",
+      "answer": "각 구슬은 제자리 근처에서 움직이지만 흔들림의 모양은 줄을 따라 퍼질 수 있습니다. 이웃한 구슬들이 얼마나 다른 박자로 움직이는지에 따라 가능한 진동수가 달라집니다."
+    }
+  },
+  "limits-continuity-completeness": {
+    "en": {
+      "question": "A plank is missing halfway across a level bridge. Can you still tell what height your feet approach from either side?",
+      "answer": "Yes. The neighboring planks approach the same height. A limit describes the value you approach, even when the value at the gap is missing."
+    },
+    "ko": {
+      "question": "다리 한가운데 판자 한 장이 빠졌습니다. 양쪽에서 다가갈 때 발밑의 높이는 짐작할 수 있을까요?",
+      "answer": "양쪽 바닥이 같은 높이로 이어지면 빈자리 근처의 높이를 알 수 있습니다. 극한은 이렇게 가까이 갈 때 다가서는 값입니다. 빈자리 자체에 어떤 값이 있는지는 별도로 확인합니다."
+    }
+  },
+  "markov-transitions-generators": {
+    "en": {
+      "question": "In a weather model, tomorrow’s chances depend only on today’s weather. Once you know it rained today, do you need yesterday’s record?",
+      "answer": "For this model, today suffices. List the probabilities of tomorrow’s states for each possible state today, then repeat the update. Whether this assumption fits real weather is a separate empirical question."
+    },
+    "ko": {
+      "question": "내일의 날씨 확률이 오직 오늘의 날씨로 정해지는 모형입니다. 오늘 비가 왔다는 사실을 안 뒤에도 어제 기록이 더 필요할까요?",
+      "answer": "이 모형에서는 필요 없습니다. 오늘 상태마다 내일 가능한 상태들의 확률을 적으면 하루씩 예측을 이어갈 수 있습니다. 실제 날씨가 이 가정을 따르는지는 데이터로 확인할 문제입니다."
+    }
+  },
+  "mathematical-induction": {
+    "en": {
+      "question": "You push the first domino in a row. What must you check to know the last one will fall?",
+      "answer": "The first domino must actually fall. Each falling domino must also reach the next one. A single gap is enough to stop the chain.",
+      "heading": "Add one more row of beads",
+      "example": "Put one bead in the first row, two in the second and three in the third. There are six in all. For a fourth row, keep those six and add four to get ten. Induction similarly starts the next step from a result already established. A proof must show why the step works at any row."
+    },
+    "ko": {
+      "question": "도미노를 한 줄로 세웠습니다. 첫 조각을 밀었을 때 마지막까지 쓰러지려면 무엇을 확인해야 할까요?",
+      "answer": "첫 조각이 실제로 쓰러져야 하고, 어느 조각이든 쓰러질 때 바로 다음 조각에 닿아야 합니다. 중간에 틈 하나만 있어도 그다음부터는 멈춥니다.",
+      "heading": "구슬을 한 줄 더 놓기",
+      "example": "첫 줄에 구슬 한 개, 둘째 줄에 두 개, 셋째 줄에 세 개를 놓으면 모두 여섯 개입니다. 넷째 줄을 놓을 때에는 앞줄을 다시 셀 필요가 없습니다. 네 개를 더해 열 개가 됩니다. 귀납법에서도 이미 센 데까지를 출발점으로 삼습니다. 증명을 끝내려면 그 덧셈 규칙이 어느 줄에서도 통하는 이유를 보여야 합니다."
+    }
+  },
+  "mechanics-energy": {
+    "en": {
+      "question": "Pull a weight sideways on a spring and let it go. Without friction, will it stop at the middle?",
+      "answer": "The spring force vanishes at the middle, but the weight is already moving. As it passes to the other side, its kinetic energy goes back into the spring."
+    },
+    "ko": {
+      "question": "용수철 끝에 단 추를 옆으로 당겼다 놓았습니다. 마찰이 없다면 추가 한가운데서 멈출까요?",
+      "answer": "가운데에서는 용수철이 당기는 힘이 사라지지만 추는 이미 속도를 얻었습니다. 가운데를 지나 반대편으로 가면서 운동 에너지가 다시 용수철에 저장됩니다."
+    }
+  },
+  "monge-kantorovich-mass": {
+    "en": {
+      "question": "One warehouse has two sacks and two bakeries each need one. Can you meet both orders if the entire warehouse must choose just one destination?",
+      "answer": "No. A transport plan that allows splitting sends one sack to each bakery. Either description must account for the same total mass at departure and arrival."
+    },
+    "ko": {
+      "question": "창고 하나에 밀가루 두 자루가 있고 두 빵집이 한 자루씩 필요합니다. 창고 전체를 한 곳에만 보낼 수 있다면 주문을 모두 채울 수 있을까요?",
+      "answer": "한 곳만 고르면 다른 곳은 비게 됩니다. 물량을 나누어 보내는 운송 계획이라면 각 빵집에 한 자루씩 보낼 수 있습니다. 어느 방식이든 보낸 총량과 받은 총량은 같아야 합니다."
+    }
+  },
+  "moving-control-volume-mass-transport": {
+    "en": {
+      "question": "Look at a river through a frame held on the bank. If the amount of water inside stays constant, is it the same water?",
+      "answer": "Inflow can match outflow while water passes through. Move the frame with the current and water crosses its boundary at a different relative speed. Choose the boundary before counting what enters and leaves."
+    },
+    "ko": {
+      "question": "강둑에 서서 네모난 틀 너머로 물을 봅니다. 틀 안에 보이는 물의 양이 일정하면 같은 물이 계속 있는 걸까요?",
+      "answer": "위쪽에서 들어온 만큼 아래쪽으로 나가도 양은 일정합니다. 흐름을 따라 틀까지 움직이면 물이 경계를 지나는 속도도 달라집니다. 들어온 양과 나간 양을 세려면 먼저 경계를 정해야 합니다."
+    }
+  },
+  "normal-form-mixed-strategies": {
+    "en": {
+      "question": "In rock-paper-scissors your opponent always plays rock. What should you play, and what if they learn your habit?",
+      "answer": "Paper beats a fixed rock. If you always choose paper, they can switch to scissors. A mixed strategy instead assigns a probability to each action."
+    },
+    "ko": {
+      "question": "가위바위보에서 상대가 늘 바위를 냅니다. 이때 좋은 선택은 무엇이고, 상대도 내 습관을 안다면 어떻게 달라질까요?",
+      "answer": "상대가 늘 바위라면 보가 이깁니다. 하지만 내가 늘 보를 낸다면 상대는 가위를 낼 수 있습니다. 혼합전략은 가능한 행동 각각에 선택 확률을 주는 방법입니다."
+    }
+  },
+  "normed-banach-hilbert": {
+    "en": {
+      "question": "One forecast is slightly wrong all day. Another is badly wrong for a short time. Which forecast is closer?",
+      "answer": "That depends on whether you measure the largest error or the error accumulated over the day. A norm chooses how to measure the size of an entire error curve."
+    },
+    "ko": {
+      "question": "두 예보가 하루 온도를 예측했습니다. 하나는 하루 내내 조금 틀리고, 다른 하나는 한순간 크게 틀립니다. 어느 쪽이 더 정확할까요?",
+      "answer": "가장 큰 오차를 볼지, 하루 동안 쌓인 오차를 볼지에 따라 답이 달라집니다. 함수의 크기나 두 함수 사이의 거리를 재는 방식을 정해 주는 것이 노름입니다."
+    }
+  },
+  "numbers-ratios-units": {
+    "en": {
+      "question": "Two people measure the same desk. One writes 150 and the other writes 1.5. Could both be right?",
+      "answer": "Yes, if the first used centimeters and the second used meters. A measurement needs both the count and the size of the unit being counted.",
+      "heading": "Measure again with a different ruler",
+      "example": "A meter contains a hundred centimeters. For a desk measuring $1.5\\,\\mathrm{m}$, the centimeter count is $1.5\\times100=150$. Divide that count by a hundred to return to meters. Include the unit so someone else can reproduce the length."
+    },
+    "ko": {
+      "question": "같은 책상을 두 사람이 쟀습니다. 한 사람은 150, 다른 사람은 1.5라고 적었습니다. 둘 다 맞을 수 있을까요?",
+      "answer": "첫 사람은 센티미터, 둘째는 미터로 쟀다면 둘 다 맞습니다. 숫자를 읽을 때에는 한 칸이 얼마를 뜻하는지 함께 보아야 합니다.",
+      "heading": "자를 바꾸어 같은 길이 재기",
+      "example": "미터 한 칸에는 센티미터 백 칸이 들어갑니다. 책상 길이 $1.5\\,\\mathrm{m}$를 센티미터로 쓰면 $1.5\\times100=150$입니다. 반대로 센티미터 수를 100으로 나누면 미터 수로 돌아옵니다. 계산 뒤에 단위까지 적어야 다른 사람이 같은 길이를 재현할 수 있습니다."
+    }
+  },
+  "polar-generalized-velocity-force-metric": {
+    "en": {
+      "question": "Two carousel horses turn through the same half revolution. Which travels farther, the inner or outer horse?",
+      "answer": "The outer one follows a longer arc. Equal angle changes mean larger distances farther from the center. That is why converting angular rate into travel speed requires the radius."
+    },
+    "ko": {
+      "question": "회전목마의 안쪽 말과 바깥쪽 말이 함께 반 바퀴 돌았습니다. 어느 말이 더 먼 거리를 갔을까요?",
+      "answer": "바깥쪽 말입니다. 같은 각도를 돌아도 중심에서 멀수록 긴 호를 따라갑니다. 각도의 변화율을 실제 이동 속도로 바꿀 때 반지름이 필요한 이유입니다."
+    }
+  },
+  "polynomial-spline-approximation": {
+    "en": {
+      "question": "Measure only the ends of an arch and join them with a straight line. Will that line get the middle right?",
+      "answer": "It fits both measurements but can miss the curve between them. You can fit shorter pieces using extra measurements or choose a function that can bend like the arch."
+    },
+    "ko": {
+      "question": "아치의 양 끝 높이만 재서 직선으로 이었습니다. 가운데 높이도 맞을까요?",
+      "answer": "양 끝은 정확히 맞아도 굽은 가운데는 빗나갈 수 있습니다. 중간 측정을 더해 짧은 구간마다 맞추거나, 곡선의 모양을 표현할 수 있는 식을 고르는 방법이 있습니다."
+    }
+  },
+  "probability-spaces-events": {
+    "en": {
+      "question": "Roll a fair die. Which happens more often, rolling a four or rolling an even number?",
+      "answer": "An even number. Four is one outcome, while the even event contains two, four and six. An event can collect several outcomes into one question."
+    },
+    "ko": {
+      "question": "공정한 주사위 하나를 굴립니다. ‘4가 나온다’와 ‘짝수가 나온다’ 중 어느 쪽이 더 자주 일어날까요?",
+      "answer": "짝수 쪽입니다. 4는 눈 하나이고, 짝수에는 2, 4, 6 세 눈이 들어갑니다. 여러 결과를 이렇게 한데 모은 것을 사건이라고 합니다."
+    }
+  },
+  "proof-strategies": {
+    "en": {
+      "question": "Three, five and seven are prime. Does checking them show that every odd number greater than one is prime?",
+      "answer": "The next odd number is nine, which is divisible by three. One case that breaks a claim is called a counterexample.",
+      "heading": "Prove something about two neighbors",
+      "example": "Is the product of two consecutive integers always even? Both $3\\times4=12$ and $4\\times5=20$ fit. To cover every pair, consider whether the first integer is even or odd. If it is odd, the next integer is even. In either case the product contains a factor of two."
+    },
+    "ko": {
+      "question": "3, 5, 7은 모두 소수입니다. 이 세 수를 확인하면 1보다 큰 홀수가 전부 소수라고 말할 수 있을까요?",
+      "answer": "다음 홀수 9는 3으로 나누어집니다. 이렇게 주장에 어긋나는 예 하나를 반례라고 합니다.",
+      "heading": "연속한 두 수로 증명해 보기",
+      "example": "연속한 두 정수의 곱은 항상 짝수일까요? $3\\times4=12$와 $4\\times5=20$은 맞는 예입니다. 모든 경우를 설명하려면 첫 수가 짝수이거나 홀수인 경우로 나눕니다. 첫 수가 홀수라면 바로 다음 수가 짝수입니다. 어느 쪽이든 곱 안에 2가 한 번은 들어갑니다."
+    }
+  },
+  "propositions-implications": {
+    "en": {
+      "question": "Rain makes the playing field wet. If the field is wet now, can you tell that it is raining?",
+      "answer": "A sprinkler could have wet the field. To break the original rule, you would need to find the field dry while rain was falling.",
+      "heading": "Check the rainy days",
+      "example": "Suppose it rained twice in a week. If the playing field was wet on both rainy days, the rule held across those observations. A wet field on any of the other five days leaves the rule intact. The promise only describes what happens when it rains."
+    },
+    "ko": {
+      "question": "비가 오면 운동장이 젖습니다. 지금 운동장이 젖어 있으면 비가 내리고 있다고 말할 수 있을까요?",
+      "answer": "스프링클러를 켜도 운동장은 젖습니다. 비가 내리는 동안 운동장이 말라 있는 경우를 찾으면 처음의 규칙이 깨집니다.",
+      "heading": "비가 온 날만 골라 보기",
+      "example": "일주일 동안 비가 이틀 왔다고 해 봅시다. 그 이틀 모두 운동장이 젖었다면 관찰한 범위에서는 약속이 지켜졌습니다. 나머지 닷새에 운동장이 젖어 있어도 약속은 깨지지 않습니다. ‘비가 오면 젖는다’는 말이 맑은 날의 운동장까지 정해 주지는 않기 때문입니다."
+    }
+  },
+  "quantifiers-counterexamples": {
+    "en": {
+      "question": "Three students each found a book they can read. Must there be one book all three can read?",
+      "answer": "One student might read only Korean, another only English, and the third only Japanese. Finding a book for each reader leaves open whether one book works for everyone.",
+      "heading": "Assign models to two tasks",
+      "example": "Suppose only the first model recognizes pictures and only the second recognizes speech. Name a task first and you can point to a successful model. Name a model first and a task remains that it fails. Changing the order of the choices changes the claim."
+    },
+    "ko": {
+      "question": "학생 세 명이 저마다 읽을 수 있는 책을 한 권씩 골랐습니다. 셋 모두가 읽을 수 있는 책도 꼭 있을까요?",
+      "answer": "한 명은 한국어, 한 명은 영어, 한 명은 일본어 책만 읽을 수도 있습니다. 각자 고른 한 권과 모두에게 맞는 한 권은 다른 약속입니다.",
+      "heading": "두 과제에 모형을 배정하기",
+      "example": "사진에는 첫째 모형만, 음성에는 둘째 모형만 성공했다고 합시다. 과제 하나를 먼저 고르면 그 과제에 성공한 모형을 알려 줄 수 있습니다. 이번에는 모형 하나를 먼저 골라 보세요. 어느 모형을 고르든 실패하는 과제가 남습니다. 선택 순서 하나가 주장의 뜻을 바꿉니다."
+    }
+  },
+  "regularization": {
+    "en": {
+      "question": "A dial barely affects a reading. You turn it a long way to fit the last tiny measurement error. Will that setting be reliable?",
+      "answer": "A small change in the measurement could now require a very different setting. Charging a cost for very large settings lets you trade a little fit for stability. This is one form of regularization."
+    },
+    "ko": {
+      "question": "거의 반응하지 않는 손잡이를 아주 많이 돌려 눈금의 작은 오차까지 맞췄습니다. 다음 측정에서도 그 설정을 믿을 만할까요?",
+      "answer": "작은 측정 흔들림에도 필요한 회전량이 크게 바뀔 수 있습니다. 큰 설정값에 비용을 매기면 약간의 오차를 허용하는 대신 더 안정적인 설정을 고를 수 있습니다. 이것이 정규화의 한 예입니다."
+    }
+  },
+  "relations-orders": {
+    "en": {
+      "question": "You have to put on socks and gloves. Which has to come first?",
+      "answer": "Either can come first. A sock must go on before the shoe on that foot, but that rule puts no order on socks and gloves.",
+      "heading": "Apply two rules to the same clothes",
+      "example": "A red sock and a red glove are related by “has the same color.” Swap the two and the relation still holds. Now connect the sock and its shoe by “must go on first.” This arrow points from sock to shoe. The objects stay the same while the rule changes what their connection means."
+    },
+    "ko": {
+      "question": "양말 한 짝과 장갑 한 짝이 있습니다. 양말을 신는 일과 장갑을 끼는 일 중 무엇을 먼저 해야 할까요?",
+      "answer": "어느 쪽도 먼저 할 필요가 없습니다. 양말과 신발 사이에는 ‘먼저 해야 한다’는 순서가 있지만 모든 두 일 사이에 그런 순서가 있는 것은 아닙니다.",
+      "heading": "옷에 두 가지 규칙 적용하기",
+      "example": "빨간 양말과 빨간 장갑은 ‘같은 색’으로 연결됩니다. 두 물건을 바꾸어 말해도 관계는 같습니다. 이번에는 ‘먼저 입는다’로 양말과 신발을 연결하세요. 이 화살표는 양말에서 신발로 향합니다. 두 규칙은 같은 물건을 서로 다른 방식으로 정리합니다."
+    }
+  },
+  "research-methods": {
+    "en": {
+      "question": "A new model gets a higher score on one run. Does that establish better performance on the next dataset?",
+      "answer": "You have a result under the tested conditions. A broader claim needs a stated comparison, checks across relevant conditions, and a result that would count against it."
+    },
+    "ko": {
+      "question": "새 모형의 점수가 한 번 높게 나왔습니다. 그 한 번으로 다음 데이터에서도 더 좋다고 말할 수 있을까요?",
+      "answer": "지금 확인한 것은 그 조건에서 얻은 점수입니다. 더 넓은 주장을 하려면 무엇과 비교했는지, 조건을 바꿔도 효과가 남는지, 어떤 결과가 주장을 뒤집을지를 정해야 합니다."
+    }
+  },
+  "samples-parameters-estimators": {
+    "en": {
+      "question": "Two people toss the same coin ten times each. One gets six heads and the other gets four. Did the coin change?",
+      "answer": "Such a difference can arise with the same coin. Its chance of heads is a property of the coin. The fraction of heads in a particular set of tosses estimates that property."
+    },
+    "ko": {
+      "question": "같은 동전을 열 번씩 던졌는데 한 사람은 앞면을 여섯 번, 다른 사람은 네 번 보았습니다. 동전의 성질이 바뀐 걸까요?",
+      "answer": "같은 동전에서도 그 정도 차이는 생길 수 있습니다. 실제 앞면 확률은 동전의 성질이고, 던져서 구한 앞면 비율은 그 성질을 추정하는 값입니다."
+    }
+  },
+  "scalar-field-action-boundary-variation": {
+    "en": {
+      "question": "Can one height measurement describe the shape of a guitar string?",
+      "answer": "It gives only one point. Record a height at every position to describe the shape, and repeat over time to describe vibration. Assigning a value at each place and time is a field."
+    },
+    "ko": {
+      "question": "기타 줄이 어떻게 휘었는지 기록하려면 높이 하나만 재도 될까요?",
+      "answer": "한 지점의 높이만으로는 전체 모양이 정해지지 않습니다. 위치마다 높이를 적어야 하고, 진동까지 보려면 시각마다 그 기록을 반복합니다. 이렇게 위치와 시간에 값을 붙인 것이 장입니다."
+    }
+  },
+  "scalar-kalman-data-assimilation": {
+    "en": {
+      "question": "A heating model predicts 20 degrees, but a thermometer reads 24. If this thermometer usually fluctuates wildly, which end of the gap would you trust more?",
+      "answer": "If you know the model is more precise, stay closer to 20. Replace the thermometer with a more precise one and the estimate shifts toward 24.",
+      "heading": "How far toward the thermometer?",
+      "example": "A forecast of 20 degrees and a measurement of 24 leave a four-degree gap. Moving halfway toward the measurement gives 22 degrees. Moving only a quarter of the way gives 21. A Kalman filter sets this fraction using the uncertainties of the forecast and the measurement."
+    },
+    "ko": {
+      "question": "난방 모형은 실내 온도를 20도로 예상했는데 온도계는 24도를 가리킵니다. 온도계가 평소 크게 흔들린다면 어느 쪽에 더 가까운 값을 택할까요?",
+      "answer": "모형의 오차가 더 작다고 알고 있다면 20도 쪽에 가깝게 잡습니다. 더 정확한 온도계로 바꾸면 추정값은 24도 쪽으로 움직입니다.",
+      "heading": "온도계 쪽으로 얼마나 옮길까",
+      "example": "예측은 20도, 측정은 24도라면 둘 사이에는 4도 차이가 있습니다. 예측에서 측정 쪽으로 절반만 옮기면 22도, 4분의 1만 옮기면 21도입니다. 칼만 필터는 예측과 측정의 오차가 보통 얼마나 큰지로 이 비율을 정합니다."
+    }
+  },
+  "search-asymptotic-costs": {
+    "en": {
+      "question": "Which uses the fact that a dictionary is sorted, starting on the first page or opening it in the middle?",
+      "answer": "A middle entry tells you which half can contain your word. Discarding half at each comparison matters more as the dictionary grows."
+    },
+    "ko": {
+      "question": "사전에서 단어를 찾을 때 첫 장부터 넘기는 것과 가운데를 펴는 것 중 어떤 방법이 가나다순이라는 사실을 이용하나요?",
+      "answer": "가운데의 단어와 비교하면 찾을 단어가 어느 쪽에 있을지 알 수 있어 절반을 한꺼번에 제외합니다. 책이 두꺼워질수록 필요한 비교 횟수의 차이가 커집니다."
+    }
+  },
+  "sets-functions": {
+    "en": {
+      "question": "A sign-in sheet says Mina, Jun, Mina. How many people came today?",
+      "answer": "Two people came. Mina appears once in the set of visitors. To count visits, however, you would keep both of her entries.",
+      "heading": "From a register to a locker",
+      "example": "The names on the register form a set. Write down locker 12 for Mina and locker 18 for Jun. Picking one student now returns one number. An assignment like this is a function. Looking up the same student again must give the same locker."
+    },
+    "ko": {
+      "question": "출석부에 민지, 준호, 민지가 적혀 있습니다. 오늘 온 사람은 몇 명인가요?",
+      "answer": "두 명입니다. 누가 왔는지 모으면 민지는 한 번만 들어갑니다. 반면 출입 횟수를 알고 싶다면 민지의 두 기록을 모두 남겨야 합니다.",
+      "heading": "출석부에서 사물함 찾기",
+      "example": "출석한 학생 이름을 모으면 집합이 됩니다. 이제 민지는 12번, 준호는 18번 사물함을 쓴다고 적으세요. 학생을 한 명 고를 때마다 번호 하나가 나옵니다. 이런 대응을 함수라고 합니다. 이름을 한 번 더 입력해도 같은 학생이라면 같은 번호가 나와야 합니다."
+    }
+  },
+  "si-dimension-algebra": {
+    "en": {
+      "question": "Add three meters to two seconds and write down five. What would that five measure?",
+      "answer": "Length and time cannot be added on one scale. Dividing a length by a time, however, gives speed. Checking which kind of quantity each side measures is dimensional analysis."
+    },
+    "ko": {
+      "question": "길이 3미터와 시간 2초를 더해 5라고 적으면 그 5는 무엇을 재는 값일까요?",
+      "answer": "길이와 시간은 같은 눈금에 놓고 더할 수 없습니다. 대신 길이를 시간으로 나누면 속력이 됩니다. 식 양쪽에서 어떤 종류의 양을 재는지 확인하는 것이 차원 점검입니다."
+    }
+  },
+  "sigma-algebras-measures": {
+    "en": {
+      "question": "A covered die rolls, and a machine reports only odd or even. Can its record tell you whether the result was four?",
+      "answer": "An even report leaves two, four and six possible. The events this observation distinguishes are odd, even, all outcomes and no outcomes. Together they form a simple sigma-algebra."
+    },
+    "ko": {
+      "question": "주사위의 눈을 가리고 기계가 ‘홀수’ 또는 ‘짝수’만 알려 줍니다. 그 기록으로 4가 나왔는지 알 수 있을까요?",
+      "answer": "짝수였다는 사실까지는 알 수 있지만 2, 4, 6은 구별할 수 없습니다. 여기서 관측으로 구별할 수 있는 사건들을 모으면 홀수, 짝수, 전체, 빈 사건 네 가지입니다."
+    }
+  },
+  "sinusoidal-forcing-transient-response": {
+    "en": {
+      "question": "Push two swings with the same rhythm, but start one already moving. Will their first few swings match?",
+      "answer": "The initial motion can make them differ. With damping that difference decays, and the repeated drive increasingly determines the motion you see."
+    },
+    "ko": {
+      "question": "같은 박자로 두 그네를 밀기 시작했는데 한 그네는 원래 움직이고 있었습니다. 처음 흔들림도 같을까요?",
+      "answer": "처음에는 밀기 전의 움직임이 남아 두 그네가 다를 수 있습니다. 감쇠가 있으면 그 차이가 줄고 반복해서 미는 힘이 만드는 움직임이 두드러집니다."
+    }
+  },
+  "special-relativity-lorentz-boosts": {
+    "en": {
+      "question": "A lamp flashes once at the front of a moving train. Are the passenger and the observer on the platform describing two different flashes?",
+      "answer": "It is one event. Each observer assigns it a time and position using clocks and rulers in their own frame. A Lorentz transformation relates those coordinates."
+    },
+    "ko": {
+      "question": "달리는 기차의 앞칸에서 전등이 한 번 번쩍였습니다. 승객과 승강장의 관찰자는 서로 다른 두 번의 번쩍임을 본 걸까요?",
+      "answer": "번쩍임은 하나의 사건입니다. 두 관찰자는 각자 맞춰 둔 시계와 자로 그 사건에 시각과 위치를 붙입니다. 좌표가 어떻게 달라지는지 계산하는 규칙이 로런츠 변환입니다."
+    }
+  },
+  "state-space-coordinate-realizations": {
+    "en": {
+      "question": "Two cars pass the same marker now. Will they be at the same place a moment later?",
+      "answer": "One could be moving faster. Predicting their motion requires information such as velocity in addition to the position you see. A state collects the current information a model needs for prediction."
+    },
+    "ko": {
+      "question": "자동차 두 대가 지금 같은 지점을 지납니다. 다음 순간의 위치도 같을까요?",
+      "answer": "한 대가 더 빠를 수 있습니다. 앞으로의 움직임을 예측하려면 현재 보이는 위치 외에 속도도 알아야 합니다. 모형에서 미래 예측에 필요한 현재 정보의 묶음을 상태라고 합니다."
+    }
+  },
+  "stochastic-optimization": {
+    "en": {
+      "question": "Could you estimate a class’s common mistakes by sampling a few of its thousand exam papers?",
+      "answer": "The answer varies from sample to sample. With uniform sampling, the sample average points to the full average in expectation. Training can use a similarly sampled gradient to take cheaper steps."
+    },
+    "ko": {
+      "question": "시험지 천 장을 모두 읽기 전에 몇 장만 무작위로 뽑아 가장 흔한 실수를 짐작할 수 있을까요?",
+      "answer": "표본에 따라 답은 흔들립니다. 그래도 고르게 뽑으면 평균적으로 전체 경향을 가리킵니다. 학습에서도 일부 예제로 계산한 기울기를 써서 더 자주, 더 싸게 한 걸음씩 움직입니다."
+    }
+  },
+  "tensor-order-shapes": {
+    "en": {
+      "question": "What do you have to choose to read one red brightness value from a color photograph?",
+      "answer": "Pick a row, a column, and the red channel. Each choice is an axis. Listing how many choices each axis offers gives the shape of the array."
+    },
+    "ko": {
+      "question": "사진 한 장에서 빨강 밝기 하나를 찾으려면 무엇을 골라야 할까요?",
+      "answer": "이미 행과 열을 골랐어도 빨강·초록·파랑 중 하나를 더 골라야 합니다. 필요한 선택의 종류가 축이고, 각 축에서 고를 수 있는 개수를 차례로 적은 것이 배열의 모양입니다."
+    }
+  },
+  "thermodynamics": {
+    "en": {
+      "question": "You know that two of four particles are on the left of a box. Do you know which two?",
+      "answer": "Four distinguishable particles give six choices for the pair on the left. These different detailed arrangements are microstates that share the same coarse description."
+    },
+    "ko": {
+      "question": "상자 속 입자 네 개 중 두 개가 왼쪽에 있다고 들었습니다. 어느 두 개가 왼쪽인지도 알 수 있을까요?",
+      "answer": "서로 구별되는 네 입자라면 왼쪽에 둘을 고르는 방법이 여섯 가지입니다. 같은 큰 그림 뒤에 숨어 있는 여러 배치를 미시상태라고 부릅니다."
+    }
+  },
+  "two-state-continuous-time-generator-euler": {
+    "en": {
+      "question": "A light repeatedly turns on and off. If it switches off at a rate of two per minute while on, is two the probability of finding it off?",
+      "answer": "Two per minute is a rate. A probability cannot exceed one. How quickly a system leaves a state and how likely it is to occupy that state at a given time are different quantities."
+    },
+    "ko": {
+      "question": "전구가 켜졌다 꺼지기를 반복합니다. ‘1분에 평균 두 번 꺼진다’에서 2는 전구가 꺼져 있을 확률일까요?",
+      "answer": "2는 시간당 바뀌는 빠르기를 나타낼 수 있지만 확률은 1을 넘지 않습니다. 어떤 상태에서 얼마나 빨리 떠나는지와 어느 순간 그 상태에 있을 확률은 서로 다른 양입니다."
+    }
+  },
+  "vector-force-superposition-dynamics": {
+    "en": {
+      "question": "A puck is already sliding on ice. Equal pushes act in opposite directions. Does it stop immediately?",
+      "answer": "Ignoring friction, it keeps its velocity. Zero net force means zero change in velocity. The velocity it already had still matters."
+    },
+    "ko": {
+      "question": "얼음 위에서 이미 미끄러지는 퍽을 양쪽에서 같은 힘으로 반대로 밉니다. 퍽이 바로 멈출까요?",
+      "answer": "마찰을 무시하면 속도가 그대로 유지됩니다. 두 힘의 합이 0이라는 말은 속도의 변화가 0이라는 뜻입니다. 출발할 때 속도가 얼마였는지는 따로 알아야 합니다."
+    }
+  },
+  "vector-spaces-rank": {
+    "en": {
+      "question": "A game has one button to move one square right and another to move two squares right. Can either combination take you up a row?",
+      "answer": "Both buttons change only your horizontal position. Add an up button and you can also control your vertical position. Rank counts how many directions you can control independently.",
+      "heading": "Count the directions you can control",
+      "example": "Draw arrows for one square right and two squares right. Scale or reverse them however you like. Their endpoints still lie on one horizontal line, so the rank is one. Turn the second arrow upward and you can adjust horizontal and vertical displacement independently. The rank is now two."
+    },
+    "ko": {
+      "question": "게임 캐릭터에 오른쪽으로 한 칸 가는 버튼과 두 칸 가는 버튼이 있습니다. 두 버튼을 써서 위쪽 칸에도 갈 수 있을까요?",
+      "answer": "두 버튼 모두 가로 위치만 바꿉니다. 위로 한 칸 가는 버튼을 추가하면 세로 위치도 바꿀 수 있습니다. 랭크는 이렇게 따로 조절할 수 있는 방향의 수를 셉니다.",
+      "heading": "움직일 수 있는 방향 세기",
+      "example": "오른쪽 한 칸과 오른쪽 두 칸을 나타내는 화살표를 그리세요. 길이를 바꾸거나 거꾸로 잇더라도 도착점은 같은 가로선 위에 있습니다. 이 두 화살표의 랭크는 1입니다. 두 번째 화살표를 위로 돌리면 가로 이동과 세로 이동을 따로 조절할 수 있어 랭크가 2가 됩니다."
+    }
+  },
+  "vectors-and-forces": {
+    "en": {
+      "question": "Two people push a box equally hard in opposite directions. Which way will it speed up?",
+      "answer": "The pushes cancel. To add forces, draw each push as an arrow and keep track of both its length and its direction."
+    },
+    "ko": {
+      "question": "바닥에 선 상자를 오른쪽으로 밀면서 왼쪽으로도 같은 힘으로 밀면 어느 쪽으로 더 빨라질까요?",
+      "answer": "두 힘의 크기가 같고 방향이 반대라면 서로 상쇄됩니다. 힘을 더할 때에는 화살표의 길이와 방향을 함께 보아야 합니다."
+    }
+  }
+}

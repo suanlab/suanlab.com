@@ -1,7 +1,3 @@
-> A puck is already sliding on ice. Equal pushes act in opposite directions. Does it stop immediately?
->
-> Ignoring friction, it keeps its velocity. Zero net force means zero change in velocity. The velocity it already had still matters.
-
 ## The net force changes velocity, not just position
 
 A particle can keep moving while its forces balance. It can also have zero velocity at one instant while a nonzero force continues to accelerate it. These observations are compatible because Newton's second law relates net force to acceleration, the time derivative of velocity.

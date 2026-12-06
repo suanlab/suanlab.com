@@ -1,7 +1,3 @@
-> Two carousel horses turn through the same half revolution. Which travels farther, the inner or outer horse?
->
-> The outer one follows a longer arc. Equal angle changes mean larger distances farther from the center. That is why converting angular rate into travel speed requires the radius.
-
 ## Coordinates describe a configuration, not a second physical system
 
 A camera records a point at Cartesian position (x, y). A range-and-bearing sensor describes the same point by radius r and angle theta. These descriptions need not give the same numerical velocity components: a changing angle moves the point farther when the radius is larger. The physical velocity and kinetic energy must nevertheless agree after the coordinate map is applied correctly.

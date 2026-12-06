@@ -1,7 +1,3 @@
-> Add three meters to two seconds and write down five. What would that five measure?
->
-> Length and time cannot be added on one scale. Dividing a length by a time, however, gives speed. Checking which kind of quantity each side measures is dimensional analysis.
-
 ## Treat dimensions as structured information
 
 A scientific measurement is more than a bare floating-point number. A value needs a quantity definition, a unit, and a numerical coordinate in that unit. This lesson focuses on the dimension information that survives many changes of units. It extends the earlier conversion lesson into an algebra that can inspect a physical equation and reveal some mistakes before any model is trained or any numerical solver is run.

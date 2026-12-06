@@ -1,7 +1,3 @@
-> A dial barely affects a reading. You turn it a long way to fit the last tiny measurement error. Will that setting be reliable?
->
-> A small change in the measurement could now require a very different setting. Charging a cost for very large settings lets you trade a little fit for stability. This is one form of regularization.
-
 ## Fitting well can still be unstable
 
 A weakly measured direction can demand a very large coefficient to explain a small observation. Slight noise then changes the recovered coefficient substantially. Regularization adds a preference among solutions. It can stabilize inversion, but this preference can introduce bias and cannot manufacture missing observations.

@@ -1,7 +1,3 @@
-> A wire flips each transmitted bit independently half the time. Does the received bit tell you which bit was sent?
->
-> Either input produces a fifty-fifty output. The receiver gains no clue about the sent value, so this channel has zero capacity.
-
 ## A channel is a conditional law
 
 Consider a corrupted storage bit or a representation sent between GPUs. Sending X does not guarantee receiving the same Y. The channel W(y|x) specifies the probability of an output **after fixing an input**. It is different from P(X), the distribution of symbols sent.

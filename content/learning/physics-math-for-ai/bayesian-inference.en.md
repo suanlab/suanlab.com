@@ -1,7 +1,3 @@
-> A coin of unknown bias lands heads seven times in ten tosses. Must the next toss be heads?
->
-> The next toss is still uncertain. But this record is easier to obtain from some biases than from others. Bayes’ rule adjusts the weight you gave each possible bias before the tosses.
-
 ## Put parameter uncertainty into the model
 
 Seven successes in ten trials suggest a probability near 0.7, but finite observations leave many parameter values plausible. Bayesian inference specifies a prior distribution over the parameter and updates it with likelihood. The posterior is conditional on both the observed data and the assumed model; it is not an assumption-free statement about reality.

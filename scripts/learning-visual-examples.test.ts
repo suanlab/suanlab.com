@@ -115,9 +115,26 @@ test('each course domain starts with a question and explanation in both language
       const story = lesson.story?.[locale];
       assert(story, first + ': ' + locale);
       assert(story.question.endsWith('?') && story.answer.length > 20, first);
-      assert(!lesson[locale].includes('<blockquote>\n<p>' + story.question), first);
+      assert(!lesson[locale].includes(story.question), first + ': repeated question in the body');
       assert.equal((lesson[locale].match(/<details class="ai-reading-section"/g) || []).length, lesson.outline[locale].length, first);
       assert.equal((lesson[locale].match(/<details class="ai-reading-section" open>/g) || []).length, 1, first);
+    }
+  }
+});
+
+test('worked introductory paragraphs precede the complete original chapter', async () => {
+  const { getLearningContent } = await import('../src/lib/learning-content');
+  const { default: entries } = await import('../src/data/chapter-first-readings.json');
+  for (const [id, entry] of Object.entries(entries)) {
+    if (!('example' in entry.ko || 'example' in entry.en)) continue;
+    const original = await getLearningContent(id);
+    const reader = await getLearningContent(id, 'reader');
+    for (const locale of ['ko', 'en'] as const) {
+      const introduction = entry[locale];
+      assert('heading' in introduction && 'example' in introduction, id);
+      assert.equal(reader.outline[locale][0].title, introduction.heading, id);
+      assert.deepEqual(reader.outline[locale].slice(1), original.outline[locale], id);
+      assert(!reader[locale].includes('katex-error'), id);
     }
   }
 });

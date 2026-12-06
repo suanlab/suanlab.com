@@ -1,7 +1,3 @@
-> Two cars pass the same marker now. Will they be at the same place a moment later?
->
-> One could be moving faster. Predicting their motion requires information such as velocity in addition to the position you see. A state collects the current information a model needs for prediction.
-
 ## Internal memory and measured output
 
 A state is information sufficient to predict future system behavior when future inputs are specified. An output is what a chosen observation rule reports. They need not have the same dimension, and state coordinates are not unique. A controller or learned world model can use different internal coordinates while predicting the same input–output behavior.
