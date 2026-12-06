@@ -547,3 +547,9 @@
 .ai-object-control input { width: min(18rem, 100%); accent-color: var(--learning-blue); }
 .ai-object-lesson output { display: block; margin-top: 1rem; }
 @media (prefers-reduced-motion: no-preference) { .ai-counting-tile { transition: transform .45s ease, opacity .35s ease; } }
+
+.ai-lab-opening { scroll-margin-top: 7rem; }
+.ai-reader:lang(ko) :is(.ai-object-lesson, .ai-opening-calculation, .ai-lab-opening > h2, .ai-opening-preview figcaption) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

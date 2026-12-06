@@ -14,7 +14,7 @@
     "typecheck": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit",
     "test": "tsx --test --test-concurrency=2 scripts/*.test.ts scripts/blog/*.test.ts",
     "validate:content": "tsx scripts/validate-content.ts",
-    "check:export": "tsx scripts/check-export.ts",
+    "check:export": "tsx scripts/check-export.ts && node scripts/learning/check-reader-openings.cjs",
     "check": "npm run lint && npm run validate:content && npm test && npm run build && npm run typecheck && npm run check:export",
     "bot:retry": "tsx scripts/with-bot-lock.ts retry",
     "check:browser": "node scripts/check-browser.cjs && node scripts/check-navigation.cjs && node scripts/check-motion.cjs && npm run check:language",
