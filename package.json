@@ -22,6 +22,7 @@
     "preview": "node scripts/preview.cjs",
     "check:language": "node scripts/check-language.cjs",
     "check:learning": "node scripts/check-learning.cjs",
+    "check:graph-motion": "node scripts/learning/check-graph-motion.mjs",
     "check:foundations": "node scripts/check-foundations.cjs",
     "check:logic": "node scripts/check-logic.cjs",
     "check:elementary": "node scripts/check-elementary.cjs",

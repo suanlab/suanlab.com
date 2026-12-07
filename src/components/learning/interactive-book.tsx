@@ -279,6 +279,7 @@ import { LabReadingOpening, ManuscriptPreview } from './chapter-opening';
 import type { OpeningIllustration } from '@/lib/learning-opening-illustration';
 import type { LabReading } from '@/data/chapter-lab-readings';
 import ReaderProse from './reader-prose';
+import ChapterGraphMotion from './chapter-graph-motion';
 import type { WorkedCase } from '@/data/learning-worked-cases';
 import type { LearningContent } from '@/lib/learning-content';
 
@@ -335,6 +336,7 @@ export function InteractiveBookReader({ unit, html, workedCase, labReading, illu
             <a href="#experiment">{ko ? '실험' : 'Experiment'}</a>
             <a href="#check">{ko ? '확인 문제' : 'Practice'}</a>
           </nav>
+          <ChapterGraphMotion ko={ko} unit={unit.id} />
           {unit.prerequisites[language] && <div className="ai-prerequisite">
             <p>{ko ? '먼저 알아두면 좋은 내용' : 'Useful background'}</p>
             <p>{unit.prerequisites[language]}</p>

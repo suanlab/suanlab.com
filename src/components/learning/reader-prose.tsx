@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { SamplePlayButton, useSamplePlayback } from './sample-playback';
 import type { WorkedCase } from '@/data/learning-worked-cases';
 import { differenceTex, sampleTex, sampleValue } from '@/lib/learning-sample-values';
 import { LearningMath, LearningText } from './learning-math';
@@ -16,7 +17,8 @@ function Delta({ current, reference, ko }: { current: string; reference: string;
 
 function WorkedFigure({ unit, example, language }: { unit: string; example: WorkedCase; language: Locale }) {
   const [reference, setReference] = useState(0);
-  const [current, setCurrent] = useState(1);
+  const playback = useSamplePlayback(example.points.length, 1);
+  const { index: current, select: setCurrent } = playback;
   const caption = example[language];
   const ko = language === 'ko';
   const xs = example.points.map(([x]) => sampleValue(x));
@@ -62,13 +64,14 @@ function WorkedFigure({ unit, example, language }: { unit: string; example: Work
         <circle className="ai-worked-dot" cx={px(xs[i])} cy={py(v)} r="4" />
       </g>)}
       <circle className="ai-worked-reference" cx={px(xs[reference])} cy={py(ys[reference])} r="10" />
-      <circle className="ai-worked-selected" cx={px(xs[current])} cy={py(ys[current])} r="6" />
+      <circle key={current} className="ai-worked-selected" cx={px(xs[current])} cy={py(ys[current])} r="6" />
     </svg>
     <div className="ai-worked-axes ai-worked-x"><LearningText text={caption.input} /></div>
     <div className="ai-worked-controls" role="group" aria-label={caption.input}>
       {example.points.map(([value], index) => <button type="button" key={value} aria-pressed={index === current} onClick={() => setCurrent(index)}>
         <LearningMath tex={sampleTex(value)} />
       </button>)}
+      <SamplePlayButton playback={playback} ko={ko} />
     </div>
     <output className="ai-worked-reading" aria-live="polite">
       <LearningText text={caption.output} />{' '}<LearningMath tex={sampleTex(y)} />
@@ -103,7 +106,8 @@ interface TableSeries { titleHtml: string; rows: { label: string; mathLabelHtml?
 
 function RowComparison({ series, ko }: { series: TableSeries; ko: boolean }) {
   const [reference, setReference] = useState(0);
-  const [current, setCurrent] = useState(1);
+  const playback = useSamplePlayback(series.rows.length, 1);
+  const { index: current, select: setCurrent } = playback;
   const values = series.rows.map(r => sampleValue(r.value));
   const low = Math.min(0, ...values), high = Math.max(0, ...values);
   const position = (n: number) => 100 * (n - low) / (high - low || 1);
@@ -127,6 +131,7 @@ function RowComparison({ series, ko }: { series: TableSeries; ko: boolean }) {
   return <>
     {row(reference, setReference, ko ? '기준 행' : 'Reference row')}
     {row(current, setCurrent, ko ? '비교 행' : 'Comparison row')}
+    <SamplePlayButton playback={playback} ko={ko} />
     <Delta current={series.rows[current].value} reference={series.rows[reference].value} ko={ko} />
   </>;
 }

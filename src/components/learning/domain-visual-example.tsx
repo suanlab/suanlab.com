@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
+import { SamplePlayButton, useSamplePlayback } from './sample-playback';
 import { domainExample } from '@/data/domain-visual-examples';
 import { learningGuides, type BookLocale, type LearningUnitId } from '@/data/interactive-book';
 import { learningLocation } from '@/data/learning-paths';
@@ -9,38 +10,13 @@ import { LearningMath, LearningText } from './learning-math';
 export default function DomainVisualExample({ unitId, language }: { unitId: LearningUnitId; language: BookLocale }) {
   const location = learningLocation(unitId);
   const example = location && domainExample(location.domain.id);
-  const [index, setIndex] = useState(0);
+  const count = example?.points.length ?? 0;
+  const playback = useSamplePlayback(count, 0, 1500);
+  const { index, select: choose } = playback;
   const [activity, setActivity] = useState(0);
   const [showExplanation, setShowExplanation] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const section = useRef<HTMLElement>(null);
   const heading = useId();
-  const count = example?.points.length ?? 0;
   const ko = language === 'ko';
-  useEffect(() => {
-    if (!playing || index + 1 >= count) {
-      setPlaying(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setIndex(i => Math.min(count - 1, i + 1)), 1500);
-    return () => window.clearTimeout(timer);
-  }, [playing, index, count]);
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const stopIfReduced = () => { if (media.matches) setPlaying(false); };
-    media.addEventListener('change', stopIfReduced);
-    const stopWhenHidden = () => { if (document.hidden) setPlaying(false); };
-    const observer = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) setPlaying(false);
-    });
-    if (section.current) observer.observe(section.current);
-    document.addEventListener('visibilitychange', stopWhenHidden);
-    return () => {
-      media.removeEventListener('change', stopIfReduced);
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', stopWhenHidden);
-    };
-  }, []);
   if (!example || !location) return null;
 
   const { points } = example;
@@ -52,11 +28,10 @@ export default function DomainVisualExample({ unitId, language }: { unitId: Lear
   const py = (y: number) => 144 - 104 * (y - low) / (high - low || 1);
   const axis = py(0);
   const stagger = points.some((p, i) => i > 0 && px(p.x) - px(points[i - 1].x) < 65);
-  const choose = (next: number) => { setPlaying(false); setIndex(next); };
   const experiments = learningGuides[unitId].experiments;
   const experiment = experiments[activity];
 
-  return <section className="ai-domain-example" id="visual-example" ref={section} aria-labelledby={heading} data-example-domain={location.domain.id}>
+  return <section className="ai-domain-example" id="visual-example" aria-labelledby={heading} data-example-domain={location.domain.id}>
     <p className="ai-small">{location.domain.title[language]} · {ko ? '영역 기초 예제' : 'Domain warm-up'}</p>
     <h2 id={heading}>{example.question[language]}</h2>
     <div className="ai-domain-grid">
@@ -81,10 +56,7 @@ export default function DomainVisualExample({ unitId, language }: { unitId: Lear
         <p>{ko ? '입력값을 하나씩 골라 결과를 비교하세요.' : 'Select each input to compare the results.'}</p>
         <div role="group" aria-label={example.input[language]} className="ai-example-controls">
           {points.map((p, i) => <button type="button" key={p.x} aria-pressed={index === i} onClick={() => choose(i)}>{p.x}</button>)}
-          <button className="ai-example-play" type="button" onClick={() => {
-            if (index === count - 1) setIndex(0);
-            setPlaying(!playing);
-          }}>{playing ? (ko ? '일시 정지' : 'Pause') : (ko ? '순서대로 재생' : 'Play in order')}</button>
+          <SamplePlayButton playback={playback} ko={ko} className="ai-example-play" />
         </div>
         <p aria-live="polite">{example.input[language]} <strong>{current.x}</strong> → {example.output[language]} <strong>{current.y}</strong></p>
         <LearningMath display tex={example.tex} label={ko ? '그래프의 계산식' : 'Calculation behind the graph'}/>

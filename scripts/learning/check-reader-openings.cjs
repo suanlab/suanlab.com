@@ -31,6 +31,13 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   const nodes = Array.from(elements(parse(html.split('<script>self.__next_f')[0])));
   const opening = nodes.find(n => attr(n, 'data-opening-unit') === id);
   assert(opening, id + ': no lesson opening');
+  assert(nodes.some(n => hasClass(n, 'ai-graph-motion-option')), id + ': missing motion control');
+  const worked = nodes.find(n => hasClass(n, 'ai-worked-figure'));
+  if (worked) {
+    assert([...elements(worked)].some(n => hasClass(n, 'ai-sample-play')), id + ': missing sample playback');
+  } else {
+    assert(nodes.some(n => hasClass(n, 'ai-table-figure')), id + ': missing table graph');
+  }
   const domain = nodes.find(n => hasClass(n, 'ai-domain-review'));
   assert(domain && nodes.indexOf(opening) < nodes.indexOf(domain), id + ': shared example comes first');
   const contents = [...elements(opening)];
