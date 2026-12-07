@@ -24,7 +24,7 @@ function collectScenes(prose: Element) {
       heading = element.textContent ?? '';
       continue;
     }
-    const block = element.closest('p') ?? element;
+    const block = element.closest('p, .ai-manuscript-figure') ?? element;
     const context = block.previousElementSibling;
     const symbols = identifierNames(element);
     scenes.push({

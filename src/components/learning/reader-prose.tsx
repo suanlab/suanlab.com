@@ -46,7 +46,7 @@ function WorkedFigure({ unit, example, language }: { unit: string; example: Work
     event.preventDefault();
     setCurrent(Math.max(0, Math.min(last, positions[event.key])));
   }
-  return <figure className="ai-worked-figure" data-worked-unit={unit}>
+  return <figure id="worked-example" className="ai-worked-figure" data-worked-unit={unit}>
     <figcaption><LearningText text={caption.story} /></figcaption>
     <div className="ai-worked-axes"><LearningText text={caption.output} /></div>
     <svg className="ai-worked-plot" viewBox="0 0 380 155" role="slider" tabIndex={0}

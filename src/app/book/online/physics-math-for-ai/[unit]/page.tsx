@@ -4,7 +4,6 @@ import { site } from '@/config/site';
 import { bookPath, learningUnits } from '@/data/interactive-book';
 import { labReadingFor } from '@/data/chapter-lab-readings';
 import { workedCaseFor } from '@/data/learning-worked-cases';
-import { openingIllustration } from '@/lib/learning-opening-illustration';
 import { getLearningContent } from '@/lib/learning-content';
 import { InteractiveBookReader } from '@/components/learning/interactive-book';
 interface Props { params: { unit: string }; }
@@ -19,6 +18,5 @@ export default async function LearningUnitPage({ params }: Props) {
   const unit = learningUnits.find(item => item.id === params.unit);
   if (!unit) notFound();
   const html = await getLearningContent(unit.id, 'reader');
-  const illustrations = { ko: openingIllustration(html.ko), en: openingIllustration(html.en) };
-  return <InteractiveBookReader key={unit.id} unit={unit} labReading={labReadingFor(unit.id)} workedCase={workedCaseFor(unit.id)} illustrations={illustrations} html={html} />;
+  return <InteractiveBookReader key={unit.id} unit={unit} labReading={labReadingFor(unit.id)} workedCase={workedCaseFor(unit.id)} html={html} />;
 }

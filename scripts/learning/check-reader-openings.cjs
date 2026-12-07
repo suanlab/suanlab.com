@@ -43,7 +43,7 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   const contents = [...elements(opening)];
   const sections = nodes.filter(n => hasClass(n, 'ai-reading-section'));
   assert(sections.length && attr(sections[0], 'open') !== undefined, id + ': missing first reading section');
-  assert(sections.slice(1).every(n => attr(n, 'open') === undefined), id + ': later sections open on load');
+  assert(sections.every(n => attr(n, 'open') !== undefined), id + ': a manuscript section is hidden on load');
   const toc = nodes.find(n => hasClass(n, 'ai-lesson-contents'));
   assert(toc, id + ': missing lesson contents');
   const fragments = [...elements(toc)].filter(n => n.tagName === 'a' && attr(n, 'href').startsWith('#'))
@@ -60,7 +60,12 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     assert(href?.endsWith('/#lesson-opening'), id + ': missing link to a simpler example');
     primerLinks.push([id, href.split('/').at(-2)]);
   }
-  const preview = contents.find(n => hasClass(n, 'ai-opening-preview'));
+  const preview = nodes.find(n => hasClass(n, 'ai-chapter-plate'));
+  if (preview) {
+    const href = attr([...elements(preview)].find(n => n.tagName === 'a'), 'href');
+    const target = href?.startsWith('#') && decodeURIComponent(href.slice(1));
+    assert(headings.includes(target) || (target === 'worked-example' && worked && attr(worked, 'id') === target), id + ': invalid chapter preview link');
+  }
   const concept = contents.find(n => attr(n, 'id') === 'visual-intuition');
   assert(concept, id);
   const hasConceptPicture = [...elements(concept)].some(isPicture);

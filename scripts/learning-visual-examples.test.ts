@@ -84,13 +84,21 @@ test('independent lesson benchmarks reproduce each plotted sample', () => {
   execFileSync('python3', ['scripts/learning/check-worked-case-values.py']);
 });
 
-test('chapter opening uses the original localized description, including mathematical comparisons', async () => {
-  const { openingIllustration } = await import('../src/lib/learning-opening-illustration');
-  assert.deepEqual(openingIllustration('<p>&lt;img&gt;</p><img src="/a.svg" alt="a > b &amp; b &lt; c">'), {
-    src: '/a.svg', alt: 'a > b & b < c',
-  });
-  assert.equal(openingIllustration('<p>Only an equation</p>'), undefined);
-  assert.equal(openingIllustration('<img alt="" src="/empty.svg">'), undefined);
+test('chapter plates link localized figures or typeset equations to their source section', async () => {
+  const { getLearningContent } = await import('../src/lib/learning-content');
+  for (const [id, kind] of [['vectors-and-forces', 'image'], ['counting-permutations', 'equation']]) {
+    const lesson = await getLearningContent(id, 'reader');
+    for (const locale of ['ko','en'] as const) {
+      const plate = lesson.preview?.[locale];
+      assert(plate && plate.kind === kind);
+      assert(lesson.outline[locale].some(h => h.id === plate.heading.id && h.title === plate.heading.title));
+      if (plate.kind === 'image') {
+        assert(plate.alt.length && lesson[locale].includes(plate.src) && lesson[locale].includes('<figcaption'));
+      } else {
+        renderToString(plate.tex, { strict: 'error', throwOnError: true });
+      }
+    }
+  }
 });
 
 test('each lab-led chapter poses a bilingual question with a strictly typeset hand calculation', async () => {
@@ -117,7 +125,7 @@ test('each course domain starts with a question and explanation in both language
       assert(story.question.endsWith('?') && story.answer.length > 20, first);
       assert(!lesson[locale].includes(story.question), first + ': repeated question in the body');
       assert.equal((lesson[locale].match(/<details class="ai-reading-section"/g) || []).length, lesson.outline[locale].length, first);
-      assert.equal((lesson[locale].match(/<details class="ai-reading-section" open>/g) || []).length, 1, first);
+      assert.equal((lesson[locale].match(/<details class="ai-reading-section" open>/g) || []).length, lesson.outline[locale].length, first);
     }
   }
 });

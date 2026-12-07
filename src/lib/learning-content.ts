@@ -14,6 +14,9 @@ import type { Element, Root } from 'hast';
 import firstReadings from '@/data/chapter-first-readings.json';
 
 export interface LearningHeading { id: string; title: string; }
+export type ChapterPreview =
+  | { kind: 'image'; src: string; alt: string; heading: LearningHeading }
+  | { kind: 'equation'; tex: string; heading: LearningHeading };
 interface OpeningStory { question: string; answer: string }
 interface FirstReading extends OpeningStory { heading?: string; example?: string }
 const byUnit: Record<string, Record<'ko' | 'en', FirstReading> | undefined> = firstReadings;
@@ -21,21 +24,28 @@ export interface LearningContent {
   ko: string;
   en: string;
   outline: { ko: LearningHeading[]; en: LearningHeading[] };
+  preview?: Partial<Record<'ko' | 'en', ChapterPreview>>;
   story?: Partial<Record<'ko' | 'en', OpeningStory>>;
 }
 
-function foldReaderSections(tree: Root) {
+function layoutReaderSections(tree: Root) {
   const original = tree.children;
   tree.children = [];
   let section: Element | undefined;
   for (const node of original) {
     if (node.type === 'element' && node.tagName === 'h2') {
       const summary: Element = { type: 'element', tagName: 'summary', properties: {}, children: [node] };
-      const open = !section;
-      section = { type: 'element', tagName: 'details', properties: { className: ['ai-reading-section'], open }, children: [summary] };
+      section = { type: 'element', tagName: 'details', properties: { className: ['ai-reading-section'], open: true }, children: [summary] };
       tree.children.push(section);
     } else if (section && node.type !== 'doctype') {
-      section.children.push(node);
+      const image = node.type === 'element' && node.tagName === 'p' && node.children.length === 1 && node.children[0];
+      if (image && image.type === 'element' && image.tagName === 'img' && typeof image.properties.alt === 'string' && image.properties.alt) {
+        section.children.push({ type: 'element', tagName: 'figure', properties: { className: ['ai-manuscript-figure'] }, children: [
+          image, { type: 'element', tagName: 'figcaption', properties: { ariaHidden: 'true' }, children: [{ type: 'text', value: image.properties.alt }] },
+        ] });
+      } else {
+        section.children.push(node);
+      }
     } else {
       tree.children.push(node);
     }
@@ -47,6 +57,7 @@ export async function getLearningContent(unitId: string, layout: 'manuscript' | 
   const render = async (locale: 'ko' | 'en') => {
     const source = await fs.readFile(path.join(process.cwd(), 'content/learning/physics-math-for-ai', `${unitId}.${locale}.md`), 'utf8');
     const outline: LearningHeading[] = [];
+    let preview: ChapterPreview | undefined;
     const entry = layout === 'reader' ? byUnit[unitId]?.[locale] : undefined;
     const chapter = entry?.heading && entry.example ? `## ${entry.heading}\n\n${entry.example}\n\n${source}` : source;
     const file = await unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkRehype)
@@ -57,6 +68,11 @@ export async function getLearningContent(unitId: string, layout: 'manuscript' | 
           if (node.tagName === 'h2' && typeof node.properties.id === 'string') {
             const parts: string[] = []; visit(node, 'text', text => { parts.push(text.value); });
             outline.push({ id: node.properties.id, title: parts.join('') });
+          }
+          const heading = outline.at(-1);
+          if (layout === 'reader' && heading && preview?.kind !== 'image' && node.tagName === 'img') {
+            const { src, alt } = node.properties;
+            if (typeof src === 'string' && typeof alt === 'string' && alt) preview = { kind: 'image', src, alt, heading };
           }
           if (node.tagName === 'pre') {
             node.properties.tabIndex = 0;
@@ -69,17 +85,26 @@ export async function getLearningContent(unitId: string, layout: 'manuscript' | 
             if (unitId === 'real-time-phase-and-classical-limit' && table === 3) node.properties.className = ['ai-path-integral-comparison'];
           }
           if (Array.isArray(node.properties.className) && node.properties.className.includes('katex-display')) {
+            if (layout === 'reader' && heading && (!preview || (preview.kind === 'equation' && preview.tex.length > 48))) {
+              visit(node, 'element', element => {
+                const source = element.children[0];
+                if (element.tagName !== 'annotation' || source?.type !== 'text') return;
+                const tex = source.value.trim();
+                if (tex && tex.length <= (preview ? 48 : 90) && !tex.includes('\\begin')) preview = { kind: 'equation', tex, heading };
+              });
+            }
             node.properties.tabIndex = 0; node.properties.role = 'region';
             node.properties.ariaLabel = locale === 'ko' ? `수식 ${++equation}. 필요하면 좌우 화살표로 스크롤하세요.` : `Equation ${++equation}. Use arrow keys to scroll if needed.`;
           }
         });
-        if (layout === 'reader') foldReaderSections(tree);
+        if (layout === 'reader') layoutReaderSections(tree);
       }).use(rehypeStringify).process(chapter);
     if (file.messages.length) throw new Error(`Invalid math in ${unitId}.${locale}: ${file.messages[0].reason}`);
-    return { html: String(file), outline, story: entry && { question: entry.question, answer: entry.answer } };
+    return { html: String(file), outline, preview, story: entry && { question: entry.question, answer: entry.answer } };
   };
   const [ko, en] = await Promise.all([render('ko'), render('en')]);
   const content: LearningContent = { ko: ko.html, en: en.html, outline: { ko: ko.outline, en: en.outline } };
+  if (layout === 'reader') content.preview = { ko: ko.preview, en: en.preview };
   if (ko.story || en.story) content.story = { ko: ko.story, en: en.story };
   return content;
 }

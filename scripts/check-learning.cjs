@@ -52,8 +52,16 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
       nodes.length > 0 && nodes.every(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))));
     assert.ok(validAnchors);
     if (kind === 'vectors-and-forces') {
+      const plate = page.locator('.ai-chapter-plate');
+      assert.equal(await plate.locator('img').getAttribute('src'), await page.locator('.ai-manuscript-figure img').first().getAttribute('src'));
+      const caption = plate.locator('figcaption a');
+      const source = await caption.getAttribute('href');
+      await caption.click();
+      await page.waitForFunction(hash => location.hash === hash && document.getElementById(decodeURIComponent(hash.slice(1)))?.closest('details')?.open, source);
+      assert.ok(await page.locator('.ai-reading-section').evaluateAll(nodes => nodes.length > 1 && nodes.every(node => node.open)));
       const entry = toc.locator('ol ol a').nth(1);
       const href = await entry.getAttribute('href');
+      await page.evaluate(hash => { document.getElementById(decodeURIComponent(hash.slice(1))).closest('details').open = false; }, href);
       assert.ok(await toc.evaluate(el => el.open));
       const reader = page.locator('.ai-reader-body');
       const withContents = await reader.boundingBox();
@@ -152,6 +160,11 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
     }
     const ctx = await context(); const page = await ctx.newPage();
     await go(page, root); await page.screenshot({ path: '.runtime/learning/book-overview-en.png', fullPage: true });
+    await go(page, root + 'propositions-implications/');
+    const sample = page.locator('.ai-plate-samples');
+    assert.deepEqual(await sample.locator('tbody annotation').allTextContents(), ['0', '3', '1', '2']);
+    await page.locator('.ai-chapter-plate a[href="#worked-example"]').click();
+    await page.waitForFunction(() => location.hash === '#worked-example' && document.querySelector('#worked-example').getBoundingClientRect().top < innerHeight);
     await go(page, root + units[0] + '/'); await ready(page); await guidedLearning(page, units[0]);
     await page.locator('.ai-viewport').scrollIntoViewIfNeeded(); await page.locator('.ai-viewport[data-renderer="3d"]').waitFor({ timeout: 20000 });
     assert.ok((await readout(page)).includes('(3, 4, 0)')); assert.ok((await readout(page)).includes('(1.5, 2, 0)'));
