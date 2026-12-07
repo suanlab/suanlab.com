@@ -47,12 +47,28 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
     assert.equal(await steps.nth(count - 1).getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: 'EN', exact: true }).first().click(); await page.waitForFunction(() => document.documentElement.lang === 'en');
     await intuition.evaluate(node => node.scrollIntoView({ block: 'center' })); await intuition.screenshot({ path: `.runtime/learning/${kind}-concept-en.png` });
-    const menu = page.locator('.ai-reader-menu');
-    await menu.locator('summary').click();
-    const validAnchors = await menu.locator('nav a').evaluateAll(nodes =>
+    const toc = page.locator('.ai-lesson-contents');
+    const validAnchors = await toc.locator('a[href^="#"]').evaluateAll(nodes =>
       nodes.length > 0 && nodes.every(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))));
     assert.ok(validAnchors);
-    await menu.locator('summary').click();
+    if (kind === 'vectors-and-forces') {
+      const entry = toc.locator('ol ol a').nth(1);
+      const href = await entry.getAttribute('href');
+      assert.ok(await toc.evaluate(el => el.open));
+      const reader = page.locator('.ai-reader-body');
+      const withContents = await reader.boundingBox();
+      await toc.locator('summary').click();
+      assert.ok((await reader.boundingBox()).width > withContents.width + 100);
+      await toc.locator('summary').click();
+      await entry.click();
+      await page.waitForFunction(hash => location.hash === hash && document.getElementById(decodeURIComponent(hash.slice(1))).closest('details').open, href);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForFunction(() => !document.querySelector('.ai-lesson-contents').open);
+      await toc.locator('summary').click();
+      await toc.locator('a[href="#visual-example"]').click();
+      await page.waitForFunction(() => location.hash === '#visual-example' && document.querySelector('.ai-domain-review').open && !document.querySelector('.ai-lesson-contents').open);
+      await page.setViewportSize({ width: 1440, height: 1000 });
+    }
     const expected = { 'vectors-and-forces': ['(3, 4, 0)', '(2, 0, 0)', '25'], 'linear-transforms': ['(3, 2, 0)', '-1', 'None · dimensional collapse'], gradients: ['2.125', '(0.5, 0.125)', '9.125'], 'inner-products': ['(3, 0, 0)', '90°', '—'], 'least-squares': ['0.75', '0.179', '(1, 2, 3)'], eigenvalues: ['(3, 1)', '75%', '50%'], 'chain-rule': ['1.24', '0.04', '-0.36'], jacobians: ['(-0.12, 0.21)', '(-0.01, 0.02)', '(-0.01, 0.01)'], backpropagation: ['0.5', '-1', '0.5'] }[kind];
     const choices = page.locator('.ai-guided-choices button');
     for (let i = 0; i < expected.length; i++) {

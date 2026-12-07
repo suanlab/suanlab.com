@@ -280,6 +280,7 @@ import type { OpeningIllustration } from '@/lib/learning-opening-illustration';
 import type { LabReading } from '@/data/chapter-lab-readings';
 import ReaderProse from './reader-prose';
 import ChapterGraphMotion from './chapter-graph-motion';
+import LessonContents from './lesson-contents';
 import type { WorkedCase } from '@/data/learning-worked-cases';
 import type { LearningContent } from '@/lib/learning-content';
 
@@ -293,7 +294,7 @@ export function InteractiveBookLibrary() {
   const {language}=useLanguage();
   return <div className="ai-book" lang={language}>
     <PageHeader title="Interactive Book" subtitle={language==='ko'?'시각화와 실험으로 개념을 탐구하는 교재':'Explore concepts through visualizations and experiments'} breadcrumbs={[{label:'Book',href:'/book/'},{label:'Interactive Book'}]} />
-    <section className="py-16 md:py-20"><div className="container"><InteractiveBookEntry /></div></section>
+    <section className="py-16 md:py-20"><div className="container ai-book-wrap"><InteractiveBookEntry /></div></section>
   </div>;
 }
 export function InteractiveBookOverview() {
@@ -304,7 +305,7 @@ export function InteractiveBookOverview() {
       <header className="ai-book-hero">
         <div><h2>{ko ? '젖은 운동장을 보면 비가 왔다고 할 수 있을까요?' : 'Does a wet playing field mean it rained?'}</h2>
           <p className="ai-hero-note">{ko ? '첫 단원에서는 이 질문으로 수학의 ‘조건’을 익힙니다. 이미 공부하고 싶은 주제가 있다면 아래 과정 트리에서 바로 고르세요.' : 'Start with this question to learn what a mathematical condition means. If you have a topic in mind, choose it in the course tree below.'}</p>
-          <Button asChild size="lg"><Link href={`${bookPath}${learningUnits[0].id}/`}>{ko ? '첫 단원 읽기' : 'Read the first unit'}<ArrowRight size={17} aria-hidden="true" /></Link></Button>
+          <div className="ai-book-hero-actions"><Button asChild size="lg"><Link href={`${bookPath}${learningUnits[0].id}/`}>{ko ? '첫 단원 읽기' : 'Read the first unit'}<ArrowRight size={17} aria-hidden="true" /></Link></Button><a href="#course-contents">{ko ? '과정 목차 보기' : 'View course contents'}</a></div>
         </div>
         <div className="ai-hero-art"><BookArt kind={learningUnits[0].id}/></div>
       </header>
@@ -321,64 +322,59 @@ export function InteractiveBookReader({ unit, html, workedCase, labReading, illu
   const experiment = <section className="ai-experiment-column" aria-label={ko ? '인터랙티브 실험' : 'Interactive experiment'}>{unit.id === researchRecordsId ? <ResearchRecordsLab key={unit.id}/> : unit.id === evidenceRolesId ? <EvidenceRolesLab key={unit.id}/> : unit.id === dimensionConvergenceId ? <DimensionConvergenceLab key={unit.id}/> : unit.id === availabilityLeakageId ? <AvailabilityLeakageLab key={unit.id}/> : unit.id === pairedSignTestId ? <PairedSignTestLab key={unit.id}/> : unit.id === randomizedControlsId ? <RandomizedControlsLab key={unit.id}/> : unit.id === baselineBudgetsId ? <BaselineBudgetsLab key={unit.id}/> : unit.id === aggregationProofId ? <AggregationProofLab key={unit.id}/> : unit.id === contributionEvidenceId ? <ContributionEvidenceLab key={unit.id}/> : unit.id === researchHypothesesId ? <ResearchHypothesesLab key={unit.id}/> : unit.id === modelDiscrepancyId ? <ModelDiscrepancyLab key={unit.id}/> : unit.id === dynamicsResidualsId ? <DynamicsResidualsLab key={unit.id}/> : unit.id === uncertaintyPropagationId ? <UncertaintyPropagationLab key={unit.id}/> : unit.id === optimalSensorAllocationId ? <OptimalSensorAllocationLab key={unit.id}/> : unit.id === kalmanAssimilationId ? <KalmanAssimilationLab key={unit.id}/> : unit.id === discreteAdjointId ? <DiscreteAdjointLab key={unit.id}/> : unit.id === gaussianBayesianId ? <GaussianBayesianLab key={unit.id}/> : unit.id === tikhonovNoiseGainId ? <TikhonovNoiseGainLab key={unit.id}/> : unit.id === sensorIdentifiabilityId ? <SensorIdentifiabilityLab key={unit.id}/> : unit.id === illPosednessId ? <IllPosednessLab key={unit.id}/> : unit.id === coolingInverseId ? <CoolingInverseLab key={unit.id}/> : unit.id === physicalValidationId ? <PhysicalValidationLab key={unit.id}/> : unit.id === energyMeasurementId ? <EnergyMeasurementLab key={unit.id}/> : unit.id === landauerErasureId ? <LandauerErasureLab key={unit.id}/> : unit.id === taskEnergyId ? <TaskEnergyLab key={unit.id}/> : unit.id === memoryRooflineId ? <MemoryRooflineLab key={unit.id}/> : unit.id === photodiodeNoiseId ? <PhotodiodeNoiseLab key={unit.id}/> : unit.id === photonicInterferometerId ? <PhotonicInterferometerLab key={unit.id}/> : unit.id === photodiodeBandwidthId ? <PhotodiodeBandwidthLab key={unit.id}/> : unit.id === electronicBandsId ? <ElectronicBandsLab key={unit.id}/> : unit.id === phononDispersionId ? <PhononDispersionLab key={unit.id}/> : unit.id === weakFieldClockId ? <WeakFieldClockLab key={unit.id}/> : unit.id === rindlerObservablesId ? <RindlerObservablesLab key={unit.id}/> : unit.id === schwarzschildRedshiftId ? <SchwarzschildRedshiftLab key={unit.id}/> : unit.id === einsteinFluidCurvatureId ? <EinsteinFluidCurvatureLab key={unit.id}/> : unit.id === greatCircleGeodesicId ? <GreatCircleGeodesicLab key={unit.id}/> : unit.id === rotationalCurvatureId ? <RotationalCurvatureLab key={unit.id}/> : unit.id === fourMomentumId ? <FourMomentumLab key={unit.id}/> : unit.id === causalRelayId ? <CausalRelayLab key={unit.id}/> : unit.id === minkowskiPathId ? <MinkowskiPathLab key={unit.id}/> : unit.id === lorentzBoostId ? <LorentzBoostLab key={unit.id}/> : unit.id === slowFastMemoryId ? <SlowFastMemoryLab key={unit.id}/> : unit.id === heavyModeMatchingId ? <HeavyModeMatchingLab key={unit.id}/> : unit.id === isingDecimationId ? <IsingDecimationLab key={unit.id}/> : unit.id === isingCriticalityId ? <IsingCriticalityLab key={unit.id}/> : unit.id === legendreResponseUnitId ? <LegendreResponseLab key={unit.id}/> : unit.id === scalarGibbsUnitId ? <ScalarGibbsLab key={unit.id}/> : isBlockOrderTeachingId(unit.id) ? <BlockOrderReaderLab key={unit.id}/> : isThermalFieldTeachingId(unit.id) ? <ThermalFieldReaderLab key={unit.id}/> : isRealTimePhaseTeachingId(unit.id) ? <RealTimePhaseReaderLab key={unit.id}/> : isSaddleFluctuationTeachingId(unit.id) ? <SaddleFluctuationReaderLab key={unit.id}/> : isEuclideanKernelTeachingId(unit.id) ? <EuclideanKernelReaderLab key={unit.id}/> : isBrownianBridgeTeachingId(unit.id) ? <BrownianBridgeReaderLab key={unit.id}/> : isSpatialSpectrumTeachingId(unit.id) ? <SpatialSpectrumReaderLab key={unit.id}/> : isNongaussianFieldTeachingId(unit.id) ? <NongaussianFieldReaderLab key={unit.id}/> : isGaussianFieldTeachingId(unit.id) ? <GaussianFieldReaderLab key={unit.id}/> : isDuffingSecularTeachingId(unit.id) ? <DuffingSecularReaderLab key={unit.id}/> : isBoundaryLayerTeachingId(unit.id) ? <BoundaryLayerReaderLab key={unit.id}/> : isQuarticAsymptoticTeachingId(unit.id) ? <QuarticAsymptoticReaderLab key={unit.id}/> : isRegularPerturbationTeachingId(unit.id) ? <RegularPerturbationReaderLab key={unit.id}/> : isGraphGaussTeachingId(unit.id) ? <GraphGaussReaderLab key={unit.id}/> : isGaugeOrbitTeachingId(unit.id) ? <GaugeOrbitReaderLab key={unit.id}/> : isGraphGaugeTeachingId(unit.id) ? <GraphGaugeReaderLab key={unit.id}/> : isFieldModesTeachingId(unit.id) ? <FieldModesReaderLab key={unit.id}/> : isFieldBalanceTeachingId(unit.id) ? <FieldBalanceReaderLab key={unit.id}/> : isScalarFieldTeachingId(unit.id) ? <ScalarFieldReaderLab key={unit.id}/> : isInformationTeachingId(unit.id) ? <InformationReaderLab key={unit.id} kind={unit.id}/> : isQubitTeachingId(unit.id) ? <QubitReaderLab key={unit.id} kind={unit.id}/> : isManyBodyTeachingId(unit.id) ? <ManyBodyReaderLab key={unit.id} kind={unit.id}/> : isReversalKind(unit.id) ? <CycleReversalLab key={unit.id} kind={unit.id}/> : isQuantumVariationalKind(unit.id) ? <QuantumVariationalLab key={unit.id} kind={unit.id}/> : isEntanglementKind(unit.id) ? <TensorEntanglementLab key={unit.id} kind={unit.id}/> : isUncertaintyKind(unit.id) ? <UncertaintyLab key={unit.id} kind={unit.id}/> : isDensityKind(unit.id) ? <DensityLab key={unit.id} kind={unit.id}/> : isSpinKind(unit.id) ? <SpinLab key={unit.id} kind={unit.id}/> : isUnitaryKind(unit.id) ? <UnitaryLab key={unit.id} kind={unit.id}/> : isObservableKind(unit.id) ? <ObservableLab key={unit.id} kind={unit.id}/> : isHilbertKind(unit.id) ? <HilbertLab key={unit.id} kind={unit.id}/> : isCoarseKind(unit.id) ? <CoarseLab key={unit.id} kind={unit.id}/> : isSynchronizationKind(unit.id) ? <SynchronizationLab key={unit.id} kind={unit.id}/> : isThermalKind(unit.id) ? <ThermalLab key={unit.id} kind={unit.id}/> : isEntropyKind(unit.id) ? <EntropyProductionLab key={unit.id} kind={unit.id}/> : isLrKind(unit.id) ? <LinearResponseLab key={unit.id} kind={unit.id}/> : isFdtKind(unit.id) ? <FluctuationDissipationLab key={unit.id} kind={unit.id}/> : isCurrentKind(unit.id) ? <ProbabilityCurrentLab key={unit.id} kind={unit.id}/> : isFokkerKind(unit.id) ? <FokkerPlanckLab key={unit.id} kind={unit.id}/> : isMasterKind(unit.id) ? <MasterEquationLab key={unit.id} kind={unit.id}/> : isFiniteSizeKind(unit.id) ? <FiniteSizeLab key={unit.id} kind={unit.id}/> : isDetailedBalanceKind(unit.id) ? <DetailedBalanceLab key={unit.id} kind={unit.id}/> : isCorrelationKind(unit.id) ? <CorrelationsLab key={unit.id} kind={unit.id}/> : isPhaseKind(unit.id) ? <PhaseTransitionsLab key={unit.id} kind={unit.id}/> : isBoltzmannGibbsKind(unit.id) ? <BoltzmannGibbsLab key={unit.id} kind={unit.id}/> : isPartitionKind(unit.id) ? <PartitionLab key={unit.id} kind={unit.id}/> : isEnsembleKind(unit.id) ? <EnsembleLab key={unit.id} kind={unit.id}/> : isMicroMacroKind(unit.id) ? <MicroMacroLab key={unit.id} kind={unit.id}/> : isFreeEnergyKind(unit.id) ? <FreeEnergyLab key={unit.id} kind={unit.id}/> : isThermodynamicLawKind(unit.id) ? <ThermodynamicLawsLab key={unit.id} kind={unit.id}/> : isTemperatureHeatWorkKind(unit.id) ? <TemperatureHeatWorkLab key={unit.id} kind={unit.id}/> : isLogicKind(unit.id) ? <LogicLab key={unit.id} kind={unit.id}/> : (isElementaryKind(unit.id)||isDiscreteKind(unit.id)||isMatrixStructureKind(unit.id)||isAnalysisKind(unit.id)||isComplexKind(unit.id)||((((((isContinuumKind(unit.id)||isElectromagnetismKind(unit.id))||isWavesKind(unit.id))||isAnalyticalMechanicsKind(unit.id))||isClassicalMechanicsKind(unit.id))||isPhysicalModelingKind(unit.id))||isPrivacyKind(unit.id)||isGameKind(unit.id)||isCombinatorialKind(unit.id))||isControlKind(unit.id)||isCausalKind(unit.id)||isTheoryKind(unit.id)||isAlgorithmKind(unit.id)||isScientificKind(unit.id)||isStochasticKind(unit.id)||isDifferentialKind(unit.id)||isNumericalKind(unit.id)||isTransportKind(unit.id)||isVariationalKind(unit.id)||isOptimizationKind(unit.id)||isConvexKind(unit.id)||isSymmetryKind(unit.id)||isGeometryKind(unit.id)||isHarmonicKind(unit.id)||isApproximationKind(unit.id)||isFunctionalKind(unit.id)||isCodingKind(unit.id)||isGraphicalKind(unit.id)||isHighDimensionalKind(unit.id)||isInformationKind(unit.id)||isBayesKind(unit.id)||isStatisticsKind(unit.id)||isMeasureKind(unit.id)||isProbabilityKind(unit.id)||isAbstractAlgebraKind(unit.id)||isTensorKind(unit.id)) ? <FoundationsLab key={unit.id} kind={unit.id}/> : isFoundationKind(unit.id) ? <FoundationsLab key={unit.id} kind={unit.id} /> : isCalculusKind(unit.id) ? <CalculusLab key={unit.id} kind={unit.id} /> : isAlgebraKind(unit.id) ? <AlgebraLab key={unit.id} kind={unit.id} /> : <InteractiveLab key={unit.id} kind={unit.id} />}</section>;
   return <div className={`ai-book ai-reader ai-accent-${unit.accent}`} lang={language}>
     <PageHeader title={unit.title[language]} subtitle={story ? undefined : unit.subtitle[language]} breadcrumbs={[{ label: 'Interactive Book', href: '/book/interactive/' }, { label: interactiveBook.title[language], href: bookPath }]} />
-    <div className="container ai-book-wrap">
-      <div className="ai-reader-options">
-        {primer && <Link className="ai-primer-link" href={`${bookPath}${primer.id}/#lesson-opening`}>
-          {ko ? '쉬운 예제부터 읽기' : 'Start with a simpler example'} · {location?.domain.title[language]}
-        </Link>}
-        <details className="ai-reader-menu">
-          <summary>{ko ? '단원 메뉴' : 'Lesson menu'}</summary>
-          <nav className="ai-reading-tools" aria-label={ko ? '단원 바로가기' : 'Lesson shortcuts'}>
-            <a href="#lesson-opening">{ko ? '처음으로' : 'Start'}</a>
-            <a href="#visual-example">{ko ? '기초 예제' : 'Warm-up'}</a>
-            <a href="#visual-intuition">{ko ? '개념도' : 'Diagram'}</a>
-            <a href="#theory">{ko ? '본문 읽기' : 'Read'}</a>
-            <a href="#experiment">{ko ? '실험' : 'Experiment'}</a>
-            <a href="#check">{ko ? '확인 문제' : 'Practice'}</a>
-          </nav>
-          <ChapterGraphMotion ko={ko} unit={unit.id} />
-          {unit.prerequisites[language] && <div className="ai-prerequisite">
-            <p>{ko ? '먼저 알아두면 좋은 내용' : 'Useful background'}</p>
-            <p>{unit.prerequisites[language]}</p>
-            <div className="ai-prerequisite-links">{unit.prerequisiteIds.map(id => {
-              const prior = learningUnits.find(item => item.id === id)!;
-              return <Link key={id} href={`${bookPath}${id}/`}>{prior.title[language]}</Link>;
-            })}</div>
+    <div className="container ai-book-wrap ai-reader-layout">
+      <LessonContents key={unit.id} outline={html.outline[language]} ko={ko} openingLab={Boolean(labReading)} />
+      <div className="ai-reader-body">
+        <div className="ai-reader-options">
+          {primer && <Link className="ai-primer-link" href={`${bookPath}${primer.id}/#lesson-opening`}>
+            {ko ? '쉬운 예제부터 읽기' : 'Start with a simpler example'} · {location?.domain.title[language]}
+          </Link>}
+          <details className="ai-reader-menu">
+            <summary>{ko ? '읽기 설정과 선수 지식' : 'Reading settings and prerequisites'}</summary>
+            <ChapterGraphMotion ko={ko} unit={unit.id} />
+            {unit.prerequisites[language] && <div className="ai-prerequisite">
+              <p>{ko ? '먼저 알아두면 좋은 내용' : 'Useful background'}</p>
+              <p>{unit.prerequisites[language]}</p>
+              <div className="ai-prerequisite-links">{unit.prerequisiteIds.map(id => {
+                const prior = learningUnits.find(item => item.id === id)!;
+                return <Link key={id} href={`${bookPath}${id}/`}>{prior.title[language]}</Link>;
+              })}</div>
+            </div>}
+          </details>
+        </div>
+        <div id="lesson-opening" className="ai-chapter-opening" data-opening-unit={unit.id}>
+          {story && <section className="ai-opening-story">
+            <h2>{story.question}</h2>
+            <details><summary>{ko ? '생각해 본 뒤 답 보기' : 'Check your reasoning'}</summary><p>{story.answer}</p></details>
+          </section>}
+          {unit.id === 'counting-permutations' && <CountingPicture language={language} />}
+          {unit.id === 'vector-spaces-rank' && <RankPicture language={language} />}
+          {labReading && <LabReadingOpening reading={labReading} language={language}>{experiment}<ConceptWalkthrough key={unit.id} kind={unit.id} /></LabReadingOpening>}
+          {isFirstStepId(unit.id) && <LearningFirstSteps key={unit.id} kind={unit.id} language={language} />}
+          {unit.id === 'linear-transforms' && <ShearScene language={language}/>}
+          {!labReading && <div className="ai-chapter-concept">
+            <ManuscriptPreview image={illustrations?.[language]} />
+            <ConceptWalkthrough key={unit.id} kind={unit.id} />
           </div>}
+        </div>
+        <details className="ai-domain-review"><summary>{ko ? '영역 공통 기초 예제 복습' : 'Review the shared domain warm-up'}</summary>
+          <DomainVisualExample key={unit.id} unitId={unit.id} language={language}/>
         </details>
+        <div className="ai-reader-flow">
+          <article className="ai-theory" id="theory" aria-label={ko ? '단원 이론' : 'Unit theory'}>
+            <div className="ai-manuscript-header">
+              <h2 className="ai-manuscript-heading">{ko ? '본문 읽기' : 'Read the chapter'}</h2>
+              {!labReading && <a href="#experiment">{ko ? '실험으로 이동' : 'Jump to the experiment'}</a>}
+            </div>
+            <ReaderProse key={`prose-${unit.id}-${language}`} unit={unit.id} html={html[language]} language={language} workedCase={workedCase} />
+            <ManuscriptScenes key={`scenes-${unit.id}-${language}`} language={language}/>
+          </article>
+          {!labReading && experiment}
+          <LearningQuiz key={unit.id} unit={unit} />
+        </div>
+        <details className="ai-unit-selector"><summary>{ko ? '과정 트리에서 다른 단원 찾기' : 'Find another lesson in the course tree'}</summary><CurriculumMap currentUnitId={unit.id} compact /></details>
+        <nav className="ai-reader-bottom" aria-label={ko ? '이전 다음 단원' : 'Previous and next units'}><Link href={index > 0 ? `${bookPath}${learningUnits[index - 1].id}/` : bookPath}><ArrowLeft size={17} aria-hidden="true" /><span>{index > 0 ? learningUnits[index - 1].title[language] : (ko ? '교재 목차' : 'Book contents')}</span></Link>{index < learningUnits.length - 1 ? <Link href={`${bookPath}${learningUnits[index + 1].id}/`}><span>{learningUnits[index + 1].title[language]}</span><ArrowRight size={17} aria-hidden="true" /></Link> : <Link href={bookPath}><span>{ko ? '다른 단원 둘러보기' : 'Explore the other units'}</span><ArrowRight size={17} aria-hidden="true" /></Link>}</nav>
       </div>
-      <div id="lesson-opening" className="ai-chapter-opening" data-opening-unit={unit.id}>
-        {story && <section className="ai-opening-story">
-          <h2>{story.question}</h2>
-          <details><summary>{ko ? '생각해 본 뒤 답 보기' : 'Check your reasoning'}</summary><p>{story.answer}</p></details>
-        </section>}
-        {unit.id === 'counting-permutations' && <CountingPicture language={language} />}
-        {unit.id === 'vector-spaces-rank' && <RankPicture language={language} />}
-        {labReading && <LabReadingOpening reading={labReading} language={language}>{experiment}<ConceptWalkthrough key={unit.id} kind={unit.id} /></LabReadingOpening>}
-        {isFirstStepId(unit.id) && <LearningFirstSteps key={unit.id} kind={unit.id} language={language} />}
-        {unit.id === 'linear-transforms' && <ShearScene language={language}/>}
-        {!labReading && <div className="ai-chapter-concept">
-          <ManuscriptPreview image={illustrations?.[language]} />
-          <ConceptWalkthrough key={unit.id} kind={unit.id} />
-        </div>}
-      </div>
-      <details className="ai-domain-review"><summary>{ko ? '영역 공통 기초 예제 복습' : 'Review the shared domain warm-up'}</summary>
-        <DomainVisualExample key={unit.id} unitId={unit.id} language={language}/>
-      </details>
-      <div className="ai-reader-flow">
-        <article className="ai-theory" id="theory" aria-label={ko ? '단원 이론' : 'Unit theory'}>
-          <div className="ai-manuscript-header">
-            <h2 className="ai-manuscript-heading">{ko ? '본문 읽기' : 'Read the chapter'}</h2>
-            {!labReading && <a href="#experiment">{ko ? '실험으로 이동' : 'Jump to the experiment'}</a>}
-          </div>
-          <ReaderProse key={`prose-${unit.id}-${language}`} unit={unit.id} html={html[language]} language={language} workedCase={workedCase} />
-          <ManuscriptScenes key={`scenes-${unit.id}-${language}`} language={language}/>
-        </article>
-        {!labReading && experiment}
-        <LearningQuiz key={unit.id} unit={unit} />
-      </div>
-      <details className="ai-unit-selector"><summary>{ko ? '과정 트리에서 다른 단원 찾기' : 'Find another lesson in the course tree'}</summary><CurriculumMap currentUnitId={unit.id} compact /></details>
-      <nav className="ai-reader-bottom" aria-label={ko ? '이전 다음 단원' : 'Previous and next units'}><Link href={index > 0 ? `${bookPath}${learningUnits[index - 1].id}/` : bookPath}><ArrowLeft size={17} aria-hidden="true" /><span>{index > 0 ? learningUnits[index - 1].title[language] : (ko ? '교재 목차' : 'Book contents')}</span></Link>{index < learningUnits.length - 1 ? <Link href={`${bookPath}${learningUnits[index + 1].id}/`}><span>{learningUnits[index + 1].title[language]}</span><ArrowRight size={17} aria-hidden="true" /></Link> : <Link href={bookPath}><span>{ko ? '다른 단원 둘러보기' : 'Explore the other units'}</span><ArrowRight size={17} aria-hidden="true" /></Link>}</nav>
     </div>
   </div>;
 }

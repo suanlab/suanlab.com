@@ -44,6 +44,14 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   const sections = nodes.filter(n => hasClass(n, 'ai-reading-section'));
   assert(sections.length && attr(sections[0], 'open') !== undefined, id + ': missing first reading section');
   assert(sections.slice(1).every(n => attr(n, 'open') === undefined), id + ': later sections open on load');
+  const toc = nodes.find(n => hasClass(n, 'ai-lesson-contents'));
+  assert(toc, id + ': missing lesson contents');
+  const fragments = [...elements(toc)].filter(n => n.tagName === 'a' && attr(n, 'href').startsWith('#'))
+    .map(n => decodeURIComponent(attr(n, 'href').slice(1)));
+  const headings = sections.map(section => attr([...elements(section)].find(n => n.tagName === 'h2'), 'id'));
+  const targets = new Set(nodes.map(n => attr(n, 'id')));
+  assert(fragments.every(fragment => targets.has(fragment)), id + ': dead contents link');
+  assert.deepEqual(fragments.slice(fragments.indexOf('theory') + 1, fragments.indexOf('theory') + 1 + headings.length), headings, id + ': manuscript contents order');
   if (contents.some(n => hasClass(n, 'ai-opening-story'))) {
     stories.add(id);
   } else {
