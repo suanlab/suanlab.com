@@ -251,7 +251,7 @@ import { isDiscreteKind } from '@/lib/learning-discrete';
 import Link from 'next/link';
 import PageHeader from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { useLanguage } from '@/components/language-provider';
 import { bookPath, interactiveBook, learningUnits, type LearningUnit } from '@/data/interactive-book';
 import { domainUnits, learningLocation, unitById } from '@/data/learning-paths';
@@ -281,6 +281,7 @@ import type { LabReading } from '@/data/chapter-lab-readings';
 import ReaderProse from './reader-prose';
 import ChapterGraphMotion from './chapter-graph-motion';
 import LessonContents from './lesson-contents';
+import LessonSwitcher from './lesson-switcher';
 import type { WorkedCase } from '@/data/learning-worked-cases';
 import type { LearningContent } from '@/lib/learning-content';
 
@@ -323,7 +324,10 @@ export function InteractiveBookReader({ unit, html, workedCase, labReading, illu
   return <div className={`ai-book ai-reader ai-accent-${unit.accent}`} lang={language}>
     <PageHeader title={unit.title[language]} subtitle={story ? undefined : unit.subtitle[language]} breadcrumbs={[{ label: 'Interactive Book', href: '/book/interactive/' }, { label: interactiveBook.title[language], href: bookPath }]} />
     <div className="container ai-book-wrap ai-reader-layout">
-      <LessonContents key={unit.id} outline={html.outline[language]} ko={ko} openingLab={Boolean(labReading)} />
+      <div className="ai-reader-navigation" key={unit.id}>
+        <LessonSwitcher unitId={unit.id} language={language} />
+        <LessonContents outline={html.outline[language]} ko={ko} openingLab={Boolean(labReading)} />
+      </div>
       <div className="ai-reader-body">
         <div className="ai-reader-options">
           {primer && <Link className="ai-primer-link" href={`${bookPath}${primer.id}/#lesson-opening`}>
@@ -363,7 +367,7 @@ export function InteractiveBookReader({ unit, html, workedCase, labReading, illu
         <div className="ai-reader-flow">
           <article className="ai-theory" id="theory" aria-label={ko ? '단원 이론' : 'Unit theory'}>
             <div className="ai-manuscript-header">
-              <h2 className="ai-manuscript-heading">{ko ? '본문 읽기' : 'Read the chapter'}</h2>
+              <h2 className="ai-manuscript-heading"><BookOpen size={22} aria-hidden="true" />{ko ? '본문 읽기' : 'Read the chapter'}</h2>
               {!labReading && <a href="#experiment">{ko ? '실험으로 이동' : 'Jump to the experiment'}</a>}
             </div>
             <ReaderProse key={`prose-${unit.id}-${language}`} unit={unit.id} html={html[language]} language={language} workedCase={workedCase} />
@@ -373,7 +377,20 @@ export function InteractiveBookReader({ unit, html, workedCase, labReading, illu
           <LearningQuiz key={unit.id} unit={unit} />
         </div>
         <details className="ai-unit-selector"><summary>{ko ? '과정 트리에서 다른 단원 찾기' : 'Find another lesson in the course tree'}</summary><CurriculumMap currentUnitId={unit.id} compact /></details>
-        <nav className="ai-reader-bottom" aria-label={ko ? '이전 다음 단원' : 'Previous and next units'}><Link href={index > 0 ? `${bookPath}${learningUnits[index - 1].id}/` : bookPath}><ArrowLeft size={17} aria-hidden="true" /><span>{index > 0 ? learningUnits[index - 1].title[language] : (ko ? '교재 목차' : 'Book contents')}</span></Link>{index < learningUnits.length - 1 ? <Link href={`${bookPath}${learningUnits[index + 1].id}/`}><span>{learningUnits[index + 1].title[language]}</span><ArrowRight size={17} aria-hidden="true" /></Link> : <Link href={bookPath}><span>{ko ? '다른 단원 둘러보기' : 'Explore the other units'}</span><ArrowRight size={17} aria-hidden="true" /></Link>}</nav>
+        <nav className="ai-reader-bottom" aria-label={ko ? '이전 다음 단원' : 'Previous and next units'}>
+          <Link href={index > 0 ? bookPath + learningUnits[index - 1].id + '/' : bookPath}>
+            <ArrowLeft size={17} aria-hidden="true" /><span>
+              {index > 0 && <small>{ko ? '이전 단원' : 'Previous lesson'}</small>}
+              {index > 0 ? learningUnits[index - 1].title[language] : (ko ? '교재 목차' : 'Book contents')}
+            </span>
+          </Link>
+          <Link href={index < learningUnits.length - 1 ? bookPath + learningUnits[index + 1].id + '/' : bookPath}>
+            <span>
+              {index < learningUnits.length - 1 && <small>{ko ? '다음 단원' : 'Next lesson'}</small>}
+              {index < learningUnits.length - 1 ? learningUnits[index + 1].title[language] : (ko ? '다른 단원 둘러보기' : 'Explore the other units')}
+            </span><ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </nav>
       </div>
     </div>
   </div>;

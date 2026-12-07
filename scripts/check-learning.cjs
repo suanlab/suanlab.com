@@ -81,6 +81,46 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
     scenarios.push(`${kind}: concept steps, locale preservation, valid theory contents, and three reproducible guided examples.`);
   }
 
+  async function browseLessons(page, lang) {
+    const ko = lang === 'ko';
+    await page.setViewportSize(ko ? { width: 320, height: 640 } : { width: 1440, height: 900 });
+    await page.locator('#theory').evaluate(node => node.scrollIntoView());
+    const trigger = page.getByRole('button', { name: ko ? '단원 이동' : 'Browse lessons', exact: true });
+    assert.ok(await trigger.evaluate(button => {
+      const rect = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    }), 'The switcher stays reachable while reading');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog', { name: ko ? '과정과 단원 선택' : 'Choose a path and lesson' });
+    const path = dialog.getByRole('combobox', { name: ko ? '과정' : 'Path', exact: true });
+    const domain = dialog.getByRole('combobox', { name: ko ? '영역' : 'Domain', exact: true });
+    await dialog.waitFor();
+    const current = dialog.locator('a[aria-current="page"]');
+    assert.equal(await current.getAttribute('href'), new URL(page.url()).pathname);
+    assert.equal(await path.locator('option').count(), 7);
+    assert.ok(await path.evaluate(select => document.activeElement === select));
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert.ok(await trigger.evaluate(button => document.activeElement === button));
+    await trigger.click();
+    await path.selectOption('language');
+    await domain.selectOption('discrete-math');
+    const audit = await new AxeBuilder({ page }).include('.ai-lesson-switcher').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    assert.deepEqual(audit.violations.map(v => v.id), []);
+    assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+    const target = root + 'counting-permutations/';
+    await dialog.locator(`a[href="${target}"]`).click();
+    await page.waitForURL('**' + target);
+    await page.locator('[data-opening-unit="counting-permutations"]').waitFor();
+    await trigger.click();
+    assert.equal(await path.inputValue(), 'language');
+    assert.equal(await domain.inputValue(), 'discrete-math');
+    assert.equal(await current.getAttribute('href'), target);
+    await dialog.getByRole('button', { name: ko ? '닫기' : 'Close', exact: true }).click();
+    scenarios.push(lang + ': switched paths and lessons from the sticky navigation and verified dialog access and focus.');
+  }
+
   try {
     for (const lang of ['ko', 'en']) {
       const ctx = await context(lang); const page = await ctx.newPage();
@@ -107,6 +147,7 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
           assert.deepEqual(violations, [], `${lang} ${width} ${route}`);
         }
       }
+      await browseLessons(page, lang);
       await ctx.close();
     }
     const ctx = await context(); const page = await ctx.newPage();
