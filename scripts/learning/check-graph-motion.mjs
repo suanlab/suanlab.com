@@ -27,6 +27,8 @@ async function run() {
     await page.waitForFunction(() => document.querySelector('.ai-worked-plot').getAttribute('aria-valuenow') === '2');
     await play.click();
     assert.equal(await play.innerText(), 'Play in order');
+    await page.getByRole('button', { name: 'Input 0', exact: true }).click();
+    assert.equal(await slider.getAttribute('aria-valuenow'), '1');
     await slider.press('End');
     const last = await slider.getAttribute('aria-valuemax');
     assert.equal(await slider.getAttribute('aria-valuenow'), last);
@@ -83,6 +85,10 @@ async function run() {
     assert.equal(await play.isVisible(), false);
     await slider.press('Home');
     assert.equal(await slider.getAttribute('aria-valuenow'), '1');
+    await page.getByRole('button', { name: 'EN', exact: true }).first().click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
+    assert.equal(await page.locator('.ai-unit-manuscript').count(), 1);
+    assert.equal(await play.textContent(), 'Play in order');
     assert.deepEqual(errors, []);
     console.log('Verified sample playback, manual selection, offscreen pause, motion preferences, mobile table comparison and manuscript drawing.');
   } finally {

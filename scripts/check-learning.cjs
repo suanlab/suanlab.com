@@ -27,6 +27,7 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
     const response = await page.goto(base + route); assert.equal(response.status(), 200);
     await page.waitForFunction(lang => document.documentElement.lang === lang, lang);
     if (allUnits.some(id => route.endsWith(id + '/'))) await page.locator('.ai-presets button').first().waitFor({ state: 'visible' });
+    await page.locator('main h1').waitFor();
     await page.evaluate(() => document.fonts.ready);
   }
   async function readout(page) { return page.locator('[data-testid="lab-readout"]').innerText(); }
@@ -46,9 +47,12 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
     assert.equal(await steps.nth(count - 1).getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: 'EN', exact: true }).first().click(); await page.waitForFunction(() => document.documentElement.lang === 'en');
     await intuition.evaluate(node => node.scrollIntoView({ block: 'center' })); await intuition.screenshot({ path: `.runtime/learning/${kind}-concept-en.png` });
-    await page.locator('.ai-unit-outline > summary').click();
-    const validAnchors = await page.locator('.ai-unit-outline a').evaluateAll(nodes => nodes.every(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))));
-    assert.ok(validAnchors); await page.locator('.ai-unit-outline > summary').click();
+    const menu = page.locator('.ai-reader-menu');
+    await menu.locator('summary').click();
+    const validAnchors = await menu.locator('nav a').evaluateAll(nodes =>
+      nodes.length > 0 && nodes.every(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))));
+    assert.ok(validAnchors);
+    await menu.locator('summary').click();
     const expected = { 'vectors-and-forces': ['(3, 4, 0)', '(2, 0, 0)', '25'], 'linear-transforms': ['(3, 2, 0)', '-1', 'None · dimensional collapse'], gradients: ['2.125', '(0.5, 0.125)', '9.125'], 'inner-products': ['(3, 0, 0)', '90°', '—'], 'least-squares': ['0.75', '0.179', '(1, 2, 3)'], eigenvalues: ['(3, 1)', '75%', '50%'], 'chain-rule': ['1.24', '0.04', '-0.36'], jacobians: ['(-0.12, 0.21)', '(-0.01, 0.02)', '(-0.01, 0.01)'], backpropagation: ['0.5', '-1', '0.5'] }[kind];
     const choices = page.locator('.ai-guided-choices button');
     for (let i = 0; i < expected.length; i++) {

@@ -68,7 +68,7 @@ function WorkedFigure({ unit, example, language }: { unit: string; example: Work
     </svg>
     <div className="ai-worked-axes ai-worked-x"><LearningText text={caption.input} /></div>
     <div className="ai-worked-controls" role="group" aria-label={caption.input}>
-      {example.points.map(([value], index) => <button type="button" key={value} aria-pressed={index === current} onClick={() => setCurrent(index)}>
+      {example.points.map(([value], index) => <button type="button" key={value} aria-label={(ko ? '입력값 ' : 'Input ') + value} aria-pressed={index === current} onClick={() => setCurrent(index)}>
         <LearningMath tex={sampleTex(value)} />
       </button>)}
       <SamplePlayButton playback={playback} ko={ko} />

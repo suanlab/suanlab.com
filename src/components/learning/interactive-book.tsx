@@ -371,8 +371,8 @@ export function InteractiveBookReader({ unit, html, workedCase, labReading, illu
             <h2 className="ai-manuscript-heading">{ko ? '본문 읽기' : 'Read the chapter'}</h2>
             {!labReading && <a href="#experiment">{ko ? '실험으로 이동' : 'Jump to the experiment'}</a>}
           </div>
-          <ReaderProse key={unit.id + language} unit={unit.id} html={html[language]} language={language} workedCase={workedCase} />
-          <ManuscriptScenes key={unit.id + language} language={language}/>
+          <ReaderProse key={`prose-${unit.id}-${language}`} unit={unit.id} html={html[language]} language={language} workedCase={workedCase} />
+          <ManuscriptScenes key={`scenes-${unit.id}-${language}`} language={language}/>
         </article>
         {!labReading && experiment}
         <LearningQuiz key={unit.id} unit={unit} />
