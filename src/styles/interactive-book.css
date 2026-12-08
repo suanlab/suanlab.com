@@ -796,12 +796,11 @@ html:has(.ai-lesson-switcher[open]) { overflow: hidden; }
 .ai-manuscript-heading { display: flex; align-items: center; gap: .6rem; }
 .ai-manuscript-heading svg { flex: none; color: hsl(var(--primary)); }
 .ai-manuscript-header a { color: hsl(var(--primary)); font-size: .925rem; text-decoration: underline; text-underline-offset: .2em; }
-.ai-unit-manuscript { --line-length: 46rem; }
-.ai-reading-section { min-width: 0; max-width: 68rem; margin-inline: auto; }
+.ai-reading-section { min-width: 0; }
 .ai-reading-section + .ai-reading-section { margin-top: clamp(1.75rem, 4vw, 3.5rem); border-top: 1px solid hsl(var(--border)); }
 .ai-reading-section > summary {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; list-style: none;
-  max-width: var(--line-length); margin-inline: auto; padding-block: clamp(1.15rem, 2.6vw, 2rem) .5rem;
+  padding-block: clamp(1.15rem, 2.6vw, 2rem) .5rem;
 }
 .ai-reading-section > summary::-webkit-details-marker { display: none; }
 .ai-reading-section > summary::after {
@@ -811,18 +810,16 @@ html:has(.ai-lesson-switcher[open]) { overflow: hidden; }
 .ai-reading-section > summary:hover h2 { color: hsl(var(--primary)); }
 .ai-reading-section > summary h2 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.85rem); line-height: 1.4; text-wrap: pretty; }
 .ai-reading-section[open] > summary::after { border-color: hsl(var(--primary)); transform: rotate(225deg); }
-.ai-reading-section > :is(h3, h4, p, ul, ol, blockquote):not(:has(img, .katex-display)) { max-width: var(--line-length); margin-inline: auto; }
 .ai-reading-section > :is(p, ul, ol, blockquote) { font-size: clamp(1rem, 1.18vw, 1.15rem); line-height: 1.85; }
 .ai-reading-section > h3 { margin-block: 1.75rem .65rem; font-size: 1.18rem; font-weight: 650; }
 .ai-reading-section > h4 { margin-block: 1.25rem .5rem; font-weight: 650; }
 .ai-reading-section > blockquote { border-inline-start: 3px solid hsl(var(--primary)); background: hsl(var(--primary) / .045); }
 .ai-reading-section .katex-display { background: hsl(var(--primary) / .04); border: 0; border-inline-start: 3px solid hsl(var(--primary) / .6); border-radius: 0; padding: 1.25rem 1rem; }
-.ai-manuscript-figure { margin: clamp(1.5rem, 3vw, 2.75rem) auto; max-width: 58rem; }
-.ai-manuscript-figure figcaption { max-width: var(--line-length); margin: .65rem auto 0; color: hsl(var(--muted-foreground)); font-size: .92rem; line-height: 1.65; }
+.ai-manuscript-figure { margin: clamp(1.5rem, 3vw, 2.75rem) 0; }
+.ai-manuscript-figure figcaption { margin-top: .65rem; color: hsl(var(--muted-foreground)); font-size: .92rem; line-height: 1.65; }
 .ai-reading-section table thead { background: hsl(var(--muted)); }
 .ai-reading-section table tbody tr:nth-child(even) { background: hsl(var(--muted) / .4); }
-.ai-reading-section > table { width: fit-content; min-width: min(100%, var(--line-length)); margin-inline: auto; }
-.ai-reading-section > .ai-table-figure { max-width: var(--line-length); margin-inline: auto; }
+.ai-reading-section > table { width: 100%; }
 .ai-reader .ai-intuition-lead, .ai-reader .ai-concept-explanation p { font-size: 1rem; max-width: 70ch; }
 .ai-reader .ai-concept-content figcaption { font-size: .875rem; line-height: 1.65; }
 .ai-reader-menu summary:focus-visible, .ai-opening-story summary:focus-visible, .ai-reading-section > summary:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
