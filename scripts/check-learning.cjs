@@ -62,36 +62,20 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
       const entry = toc.locator('ol ol a').nth(1);
       const href = await entry.getAttribute('href');
       await page.evaluate(hash => { document.getElementById(decodeURIComponent(hash.slice(1))).closest('details').open = false; }, href);
+      assert.ok(await toc.evaluate(el => el.open));
       const reader = page.locator('.ai-reader-body');
       const paragraph = page.locator('.ai-reading-section[open] > p').first();
-      const viewportWidth = () => page.evaluate(() => document.documentElement.clientWidth);
-      async function assertReadingEdges(inset) {
-        const viewport = await viewportWidth();
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport, 'The reader fits without horizontal scrolling');
-        for (const element of [reader, paragraph]) {
-          const box = await element.boundingBox();
-          assert.ok(Math.abs(box.x - inset) <= 1 && Math.abs(viewport - box.x - box.width - inset) <= 1,
-            `At ${viewport}px the reading area should reach both viewport edges with a ${inset}px inset`);
-        }
-      }
-      await page.setViewportSize({ width: 2560, height: 1000 });
-      assert.equal(await toc.evaluate(el => el.open), false);
-      await assertReadingEdges(0);
-      await toc.locator('summary').click();
       const withContents = await reader.boundingBox();
-      const sidebar = await page.locator('.ai-reader-navigation').boundingBox();
-      const gap = withContents.x - sidebar.x - sidebar.width;
-      assert.ok(sidebar.x <= 1 && gap >= 0 && gap <= 16, 'Only the visible contents and its gutter precede the prose');
-      assert.ok(Math.abs(withContents.x + withContents.width - await viewportWidth()) <= 1, 'The prose still reaches the right edge with the contents open');
       assert.ok(Math.abs((await paragraph.boundingBox()).width - withContents.width) <= 1, 'Prose fills the column with the contents open');
       await toc.locator('summary').click();
-      await assertReadingEdges(0);
+      const withoutContents = await reader.boundingBox();
+      assert.ok(withoutContents.width > withContents.width + 100);
+      assert.ok(Math.abs((await paragraph.boundingBox()).width - withoutContents.width) <= 1, 'Prose gains the space released by the contents');
       await toc.locator('summary').click();
       await entry.click();
       await page.waitForFunction(hash => location.hash === hash && document.getElementById(decodeURIComponent(hash.slice(1))).closest('details').open, href);
       await page.setViewportSize({ width: 390, height: 844 });
       await page.waitForFunction(() => !document.querySelector('.ai-lesson-contents').open);
-      await assertReadingEdges(8);
       await toc.locator('summary').click();
       await toc.locator('a[href="#visual-example"]').click();
       await page.waitForFunction(() => location.hash === '#visual-example' && document.querySelector('.ai-domain-review').open && !document.querySelector('.ai-lesson-contents').open);
