@@ -21,10 +21,11 @@ export default function LessonContents({ outline, ko, openingLab }: {
     const element = menu.current;
     if (!element) return;
     const wide = window.matchMedia(wideLayout);
-    const setLayout = () => { element.open = wide.matches; };
-    setLayout();
-    wide.addEventListener('change', setLayout);
-    return () => wide.removeEventListener('change', setLayout);
+    const closeOnNarrowScreen = (event: MediaQueryListEvent) => {
+      if (!event.matches) element.open = false;
+    };
+    wide.addEventListener('change', closeOnNarrowScreen);
+    return () => wide.removeEventListener('change', closeOnNarrowScreen);
   }, []);
 
   useEffect(() => {
