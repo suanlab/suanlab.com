@@ -15,6 +15,11 @@ function ratio(raw: string) {
   return [BigInt(n.replace('.', '')), BigInt(d) * BigInt('1' + '0'.repeat(scale))];
 }
 
+export function sameSampleValue(first: string, second: string) {
+  const [a,b]=ratio(first), [c,d]=ratio(second);
+  return a*d===b*c;
+}
+
 export function differenceTex(current: string, reference: string) {
   const [a, b] = ratio(current);
   const [c, d] = ratio(reference);

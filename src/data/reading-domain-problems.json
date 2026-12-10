@@ -1,0 +1,563 @@
+{
+  "logic-proof": {
+    "question": {
+      "ko": "모델이 답한 세 문항을 모두 맞혔습니다. 모든 문항을 맞힌다고 결론지을 수 있을까요?",
+      "en": "A model got three questions right. Does it get every question right?"
+    },
+    "tex": "3/3=1,\\qquad 3/4=0.75",
+    "interpretation": {
+      "ko": "네 번째 문항에서 틀리면 전체 정답률은 75%입니다. “모두 맞힌다”는 주장은 오답 하나로 뒤집히지만, 세 번의 성공만으로 증명되지는 않습니다.",
+      "en": "One wrong fourth answer takes accuracy to 75%. One counterexample settles a universal claim, while three successes leave unseen questions open."
+    }
+  },
+  "elementary-math": {
+    "question": {
+      "ko": "센서가 0.2초마다 한 번 측정합니다. 3초 길이의 구간을 같은 폭으로 나누면 몇 칸일까요?",
+      "en": "A sensor samples every 0.2 seconds. How many sampling intervals fit into three seconds?"
+    },
+    "tex": "3\\,\\mathrm{s}/(0.2\\,\\mathrm{s})=15",
+    "interpretation": {
+      "ko": "시간 단위가 지워져 칸 수가 남습니다. 양 끝 시각에서 모두 측정했다면 관측값은 16개입니다. 시계열 모델의 입력 길이를 정할 때 칸과 점을 구별하세요.",
+      "en": "The time units cancel, leaving 15 intervals. Sampling both endpoints produces 16 readings. This distinction matters when defining the input length of a time-series model."
+    }
+  },
+  "discrete-math": {
+    "question": {
+      "ko": "서로 다른 문장 세 개에서 첫 번째와 두 번째로 읽을 문장을 고릅니다. 순서를 바꿔도 같은 입력일까요?",
+      "en": "From three distinct sentences, choose two to read in sequence. Does reversing them give the same input?"
+    },
+    "tex": "3\\cdot2=6,\\qquad {3\\choose2}=3",
+    "interpretation": {
+      "ko": "순서 있는 쌍은 여섯 개이고 두 문장의 집합은 세 개입니다. 순서에 민감한 모델과 문서 집합을 처리하는 모델이 보는 경우의 수가 다릅니다.",
+      "en": "There are six ordered pairs but three two-element sets. A sequence model and a model of unordered documents see different input spaces."
+    }
+  },
+  "linear-algebra": {
+    "question": {
+      "ko": "특징 벡터가 오른쪽으로 3, 위로 4만큼 뻗습니다. 센서가 수평 성분만 읽으면 무엇이 사라질까요?",
+      "en": "A feature vector points three units right and four up. What does a horizontal sensor discard?"
+    },
+    "tex": "(3,4)=(3,0)+(0,4),\\qquad 3^2+4^2=25",
+    "interpretation": {
+      "ko": "수평 센서는 3만 읽습니다. 세로 성분을 임의로 바꿔도 그 값은 같습니다. 특징을 압축할 때 보존한 정보와 복원할 수 없는 정보를 따로 물어보세요.",
+      "en": "The sensor reads three. Any vertical component gives the same reading. When compressing features, identify what survives and what can no longer be recovered."
+    }
+  },
+  "analysis": {
+    "question": {
+      "ko": "매번 오차를 절반으로 줄이면 세 번 뒤의 오차는 얼마일까요? 0에 도착했을까요?",
+      "en": "If each iteration halves its error, what is the error after three steps? Has it reached zero?"
+    },
+    "tex": "e_0=1,\\quad e_3=2^{-3}=1/8",
+    "interpretation": {
+      "ko": "오차는 1/8이고, 유한 번 반복하면 여전히 양수입니다. 학습을 멈출 때는 수열의 극한과 실제 허용 오차를 구별해야 합니다.",
+      "en": "The error is one eighth and remains positive after every finite number of steps. A stopping tolerance is a practical choice distinct from the mathematical limit."
+    }
+  },
+  "matrix-calculus": {
+    "question": {
+      "ko": "예측이 입력의 두 배입니다. 입력을 0.1 키우면 예측과 제곱 손실은 각각 얼마나 변할까요?",
+      "en": "A model doubles its input. Raise the input from 1 to 1.1. How much do its output and its squared output change?"
+    },
+    "tex": "y=2x,\\quad \\Delta y=0.2,\\quad 2.2^2-2^2=0.84",
+    "interpretation": {
+      "ko": "입력의 작은 변화가 출력을 거쳐 손실에 전달됩니다. 출발점의 미분으로는 손실 변화가 0.8이고, 0.04는 두 번째 차수의 항입니다. 자동미분 값과 유한 변화의 차이를 확인할 수 있습니다.",
+      "en": "The input change travels through the output to the loss. The starting derivative predicts 0.8, with 0.04 left by the quadratic term. This compares an autodiff derivative with a finite change."
+    }
+  },
+  "complex-analysis": {
+    "question": {
+      "ko": "두 신호의 크기가 각각 1이라면 합의 크기는 반드시 2일까요?",
+      "en": "Two signals each have magnitude one. Must their sum have magnitude two?"
+    },
+    "tex": "|1+1|=2,\\qquad |1+(-1)|=0",
+    "interpretation": {
+      "ko": "같은 위상이면 더해지고 반대 위상이면 지워집니다. 음성 특징을 크기만으로 기록하면 두 경우의 차이를 잃습니다.",
+      "en": "Equal phases reinforce and opposite phases cancel. Audio features that retain magnitude alone lose the information needed to distinguish these mixtures."
+    }
+  },
+  "tensor-methods": {
+    "question": {
+      "ko": "두 장의 흑백 영상에 각각 세 줄, 네 칸이 있습니다. 첫 번째 축을 평균내면 어떤 배열이 남을까요?",
+      "en": "Two grayscale images each have three rows and four columns. What shape remains after averaging over images?"
+    },
+    "tex": "(2,3,4)\\longrightarrow(3,4)",
+    "interpretation": {
+      "ko": "각 위치에서 두 영상의 픽셀을 평균냅니다. 너비 축으로 평균내면 두 장의 줄별 평균이 남습니다. 같은 평균 연산이라도 축의 의미가 결과를 결정합니다.",
+      "en": "Each output pixel averages the two images at the same location. Averaging across width instead produces per-row means in each image. The meaning of the axis determines what the model computes."
+    }
+  },
+  "abstract-algebra": {
+    "question": {
+      "ko": "정사각형 이미지를 90도씩 세 번 돌렸습니다. 원본으로 돌아가려면 같은 회전을 몇 번 더 해야 할까요?",
+      "en": "A square image is rotated by 90 degrees three times. How many more identical turns restore it?"
+    },
+    "tex": "R^3R=R^4=I",
+    "interpretation": {
+      "ko": "한 번 더 돌리면 됩니다. 회전한 입력마다 정답이 그대로여야 하는지, 정답도 함께 돌아야 하는지는 분류와 위치 예측에서 다릅니다.",
+      "en": "One more turn restores the image. A class label may stay fixed through rotation, while a predicted location should turn with the input."
+    }
+  },
+  "probability": {
+    "question": {
+      "ko": "동전 두 개를 던졌는데 첫 동전이 앞면이라고 알려줬습니다. 두 동전 모두 앞면일 확률은 얼마일까요?",
+      "en": "Two fair independent coins are tossed. Given that the first is heads, what is the chance both are heads?"
+    },
+    "tex": "P(HH\\mid H_1)=\\frac{1/4}{1/2}=1/2",
+    "interpretation": {
+      "ko": "남은 경우는 앞·앞과 앞·뒤입니다. 두 동전이 함께 움직이도록 붙어 있다면 같은 계산을 쓸 수 없습니다. 모델에 넣은 독립 가정을 확인하세요.",
+      "en": "The remaining possibilities are HH and HT. Coins physically coupled to move together have a different answer. Identify where independence enters a probabilistic model."
+    }
+  },
+  "measure-probability": {
+    "question": {
+      "ko": "0과 1 사이에서 균일하게 점을 뽑습니다. 0.2에서 0.3 사이와 정확히 0.25가 나올 확률은 각각 얼마일까요?",
+      "en": "Draw uniformly from the unit interval. What probabilities belong to the interval from 0.2 to 0.3 and to the single value 0.25?"
+    },
+    "tex": "P(0.2\\le X\\le0.3)=0.1,\\quad P(X=0.25)=0",
+    "interpretation": {
+      "ko": "구간 확률은 길이입니다. 한 점에서 밀도는 1이지만 점의 길이는 0입니다. 생성 모델의 밀도를 특정 표본 하나의 확률로 읽으면 안 됩니다.",
+      "en": "An interval receives its length in probability. The density is one at a point, but the point has zero length. A generative model’s density is different from probability mass on a single sample."
+    }
+  },
+  "statistics": {
+    "question": {
+      "ko": "처리 시간이 2, 2, 8초였습니다. 다음 사용자가 느낄 시간을 한 숫자로 말한다면 무엇을 고를까요?",
+      "en": "Three requests took 2, 2 and 8 seconds. Which single number would you report to a user?"
+    },
+    "tex": "\\bar x=(2+2+8)/3=4,\\qquad \\operatorname{median}=2",
+    "interpretation": {
+      "ko": "평균은 전체 처리 비용을, 중앙값은 가운데 요청을 설명합니다. 모델 속도를 비교할 때에는 꼬리 지연까지 어떤 성능을 말하는지 정해야 합니다.",
+      "en": "The mean tracks aggregate processing cost. The median describes the middle request. When comparing model latency, decide whether a typical request or a slow tail is the concern."
+    }
+  },
+  "bayesian-inference": {
+    "question": {
+      "ko": "빨간 공과 파란 공 중 하나가 들어 있는 상자입니다. 빨간 공일 가능성이 처음에 반반이고, 관측은 빨간 경우에 두 배 더 잘 나타납니다. 이제 빨간 확률은 얼마일까요?",
+      "en": "A hidden ball is equally likely to be red or blue. An observation is twice as likely under red. What probability should red receive now?"
+    },
+    "tex": "\\frac{2\\cdot(1/2)}{2\\cdot(1/2)+1\\cdot(1/2)}=\\frac23",
+    "interpretation": {
+      "ko": "처음 가중치에 관측의 상대 가능도를 곱한 뒤 합을 1로 맞춥니다. 다른 사전확률에서는 같은 센서 관측도 다른 사후확률을 줍니다.",
+      "en": "Multiply the starting weights by relative likelihoods, then normalize. With a different prior, the same sensor reading gives a different posterior."
+    }
+  },
+  "information-theory": {
+    "question": {
+      "ko": "다음 토큰의 예측 확률이 1/2일 때와 1/8일 때, 실제로 그 토큰을 보면 어느 쪽이 더 놀라울까요?",
+      "en": "A token actually appears. Would a prediction of one half or one eighth make it more surprising?"
+    },
+    "tex": "-\\log_2(1/2)=1,\\qquad -\\log_2(1/8)=3",
+    "interpretation": {
+      "ko": "가능성을 낮게 준 모델은 그 관측에서 2비트 더 큰 손실을 냅니다. 여러 토큰에 대한 평균을 낼 때도 로그의 밑을 통일해야 합니다.",
+      "en": "The less confident prediction costs two extra bits on this observation. Keep the log base fixed when averaging over a sequence."
+    }
+  },
+  "high-dimensional": {
+    "question": {
+      "ko": "각 좌표를 0.1씩 틀렸습니다. 좌표가 하나일 때와 백 개일 때의 거리는 얼마나 다를까요?",
+      "en": "Each coordinate is off by 0.1. Compare the total distance in one dimension and in a hundred."
+    },
+    "tex": "\\sqrt{1(0.1)^2}=0.1,\\qquad \\sqrt{100(0.1)^2}=1",
+    "interpretation": {
+      "ko": "좌표 하나의 작은 오차도 모이면 커집니다. 임베딩의 거리를 비교할 때 차원 수, 단위, 정규화 방식을 함께 확인해야 합니다.",
+      "en": "Many small coordinate errors add up in Euclidean distance. To compare embeddings, check the dimension, units and normalization as well as the distance itself."
+    }
+  },
+  "graphical-models": {
+    "question": {
+      "ko": "동전을 고른 뒤 그 동전으로 두 번 던집니다. 결과가 앞면이라는 소식을 들으면 두 번째 예측도 바뀔까요?",
+      "en": "Choose a coin, then toss it twice. Can seeing heads on the first toss change the prediction for the next one?"
+    },
+    "tex": "P(H_2\\mid C,H_1)=P(H_2\\mid C)",
+    "interpretation": {
+      "ko": "어느 동전인지 알고 각 던지기가 독립이라면 예측은 그대로입니다. 동전 종류를 숨기면 첫 결과가 동전 종류에 대한 단서가 됩니다. 잠재 변수가 모델의 독립 관계를 바꿉니다.",
+      "en": "Given the coin and conditionally independent tosses, the prediction stays fixed. When the coin is hidden, the first toss informs you about its identity. A latent variable changes the independence structure."
+    }
+  },
+  "coding-algorithmic-information": {
+    "question": {
+      "ko": "0을 세 번 반복해 000으로 전송했고 한 비트가 뒤집혔습니다. 원래 값을 복구할 수 있을까요?",
+      "en": "Encode a zero as 000 and flip one bit in transmission. Can the receiver recover the original value?"
+    },
+    "tex": "000\\to010,\\qquad d(010,000)=1<2=d(010,111)",
+    "interpretation": {
+      "ko": "가까운 부호어는 000입니다. 두 비트가 뒤집히면 다수결이 반대로 갑니다. 중복은 전송 비용과 바꾸어 제한된 오류를 견디게 합니다.",
+      "en": "The closer codeword is 000. Two flipped bits would reverse the majority. Redundancy trades transmission cost for protection within a specific error budget."
+    }
+  },
+  "functional-analysis": {
+    "question": {
+      "ko": "두 예측 곡선이 딱 한 시각에서만 다릅니다. 평균 제곱 오차와 최악 오차가 같은 판단을 할까요?",
+      "en": "Two prediction curves differ at a single instant. Do integrated squared error and worst-case error give the same verdict?"
+    },
+    "tex": "\\int_0^1|f-g|^2\\,dt=0,\\qquad \\sup_t|f-g|=1",
+    "interpretation": {
+      "ko": "한 점에서만 차이가 1이라면 적분 손실은 0이고 최악 오차는 1입니다. 센서 경보처럼 순간 오차가 중요한 문제에서는 함수 사이의 거리를 목적에 맞게 골라야 합니다.",
+      "en": "If the discrepancy is one only at a single point, integrated loss is zero and worst-case error is one. A sensor alarm can make that instant matter. The norm determines what model error means."
+    }
+  },
+  "approximation-kernels": {
+    "question": {
+      "ko": "제곱 함수를 양 끝점 0과 1만 보고 직선으로 이어 봅시다. 중간값 예측은 얼마나 틀릴까요?",
+      "en": "Fit a straight line to the square function using only its values at zero and one. How far off is the midpoint?"
+    },
+    "tex": "f(1/2)=1/4,\\quad \\hat f(1/2)=1/2",
+    "interpretation": {
+      "ko": "훈련점 두 곳의 오차는 0이지만 중간에서는 1/4만큼 큽니다. 보간 방법을 정할 때는 관측하지 않은 곳의 매끄러움 가정도 함께 선택합니다.",
+      "en": "Training error is zero at both endpoints, yet the midpoint is overestimated by one quarter. An interpolation rule also chooses assumptions about the unobserved space between samples."
+    }
+  },
+  "harmonic-analysis": {
+    "question": {
+      "ko": "일정한 신호와 부호가 번갈아 바뀌는 신호가 있습니다. 이웃한 두 값을 평균내면 어느 쪽이 남을까요?",
+      "en": "Compare a constant signal with one that alternates in sign. Which survives averaging adjacent samples?"
+    },
+    "tex": "(1+1)/2=1,\\qquad (1-1)/2=0",
+    "interpretation": {
+      "ko": "같은 필터가 느린 변화는 통과시키고 가장 빠른 교대 성분은 지웁니다. 오디오나 영상의 합성곱을 주파수별로 읽는 간단한 출발점입니다.",
+      "en": "The filter passes the constant component and cancels the fastest alternation. This is a small frequency-by-frequency test for a convolution in audio or imaging."
+    }
+  },
+  "geometry-topology": {
+    "question": {
+      "ko": "원 위의 방향 359도와 1도를 숫자 그대로 빼면 실제 회전 거리일까요?",
+      "en": "Are headings of 359 and 1 degrees separated by their ordinary numerical difference?"
+    },
+    "tex": "\\min(358^\\circ,360^\\circ-358^\\circ)=2^\\circ",
+    "interpretation": {
+      "ko": "원을 감아 돌아가는 짧은 길은 2도입니다. 자세를 예측하는 모델에서는 좌표의 경계가 공간 자체의 경계인지 확인하세요.",
+      "en": "The shorter path wraps around and measures two degrees. In pose prediction, check whether a coordinate boundary represents a real boundary of the underlying space."
+    }
+  },
+  "symmetry-groups": {
+    "question": {
+      "ko": "사진을 뒤집으면 고양이라는 분류와 고양이의 위치는 각각 어떻게 바뀌어야 할까요?",
+      "en": "Flip a picture left to right. What should happen to the class label and to the cat’s predicted location?"
+    },
+    "tex": "c(Rx)=c(x),\\qquad p(Rx)=R\\,p(x)",
+    "interpretation": {
+      "ko": "종류는 그대로이고 위치는 함께 뒤집혀야 합니다. 같은 변환이라도 출력이 무엇이냐에 따라 불변성과 등변성이 갈립니다.",
+      "en": "The species stays fixed while the position flips. The intended output determines whether invariance or equivariance is the appropriate test."
+    }
+  },
+  "convex-optimization": {
+    "question": {
+      "ko": "볼록한 손실에서 손실이 각각 2와 6인 두 지점의 정중앙은 얼마나 나쁠 수 있을까요?",
+      "en": "Two points in a convex domain have convex-loss values two and six. How bad can the midpoint be?"
+    },
+    "tex": "f((a+b)/2)\\le (2+6)/2=4",
+    "interpretation": {
+      "ko": "중앙값은 4 이하입니다. 실제 값이 1일 수도 있습니다. 모델 매개변수를 평균했을 때 이 보장을 쓰려면 두 점 사이에서 손실이 볼록한지 먼저 확인하세요.",
+      "en": "Four is an upper bound, and the actual loss could be one. Applying this guarantee to parameter averaging requires convexity along the segment."
+    }
+  },
+  "stochastic-optimization": {
+    "question": {
+      "ko": "두 표본에서 기울기가 각각 6과 −2입니다. 하나만 뽑아 학습할 때와 둘 다 쓸 때 방향이 같을까요?",
+      "en": "Two examples give gradients six and minus two. Does a one-example update always point in the full-batch direction?"
+    },
+    "tex": "(6-2)/2=2",
+    "interpretation": {
+      "ko": "균등하게 뽑으면 기울기 추정값의 평균은 2이지만 한 번의 추출에서는 부호도 달라집니다. 작은 배치 학습 곡선의 흔들림을 해석할 때 유용합니다.",
+      "en": "Uniform sampling gives mean gradient two, yet a single sample can have the opposite sign. This explains one source of variation in small-batch training curves."
+    }
+  },
+  "variational-geometry": {
+    "question": {
+      "ko": "시작과 끝 위치가 정해진 두 걸음짜리 경로에서 중간점을 어디에 놓으면 움직임 비용이 작을까요?",
+      "en": "A path goes from zero to two in two steps. Where should its intermediate point lie to minimize squared movement?"
+    },
+    "tex": "J(x)=x^2+(2-x)^2=2(x-1)^2+2",
+    "interpretation": {
+      "ko": "중간점 1에서 비용이 가장 작습니다. 경로를 통째로 고르는 문제도 중간값 하나만 움직여 보면 작동 원리를 확인할 수 있습니다. 경로 계획 모델에서 양 끝 조건이 이 역할을 합니다.",
+      "en": "The cost is smallest at one. Varying one interior point gives a small experiment in choosing an entire path. The endpoints impose the boundary conditions in a planning model."
+    }
+  },
+  "optimal-transport": {
+    "question": {
+      "ko": "점 0에 모인 질량 1을 점 3으로 옮깁니다. 절반만 옮기면 거리와 운송 비용 중 어느 것이 변할까요?",
+      "en": "Move one unit of mass from zero to three. What changes if only half the mass travels and the rest stays?"
+    },
+    "tex": "1\\cdot3=3,\\qquad (1/2)\\cdot3=1.5",
+    "interpretation": {
+      "ko": "옮겨진 질량 한 단위당 거리는 같지만 총비용은 절반입니다. 분포를 비교할 때에는 값의 차이와 그 차이가 적용되는 질량을 함께 셉니다.",
+      "en": "The distance per unit moved stays three while total linear cost halves. Comparing distributions requires both displacement and the mass affected by it."
+    }
+  },
+  "numerical-computing": {
+    "question": {
+      "ko": "소수 첫째 자리까지만 저장하는 계산기에서 0.14를 두 번 더하면 어떤 값이 남을까요?",
+      "en": "On a calculator that stores one decimal place, what happens when you add 0.14 twice?"
+    },
+    "tex": "0.1+0.1=0.2,\\qquad \\operatorname{round}_{0.1}(0.28)=0.3",
+    "interpretation": {
+      "ko": "입력을 먼저 반올림하면 0.2, 마지막에만 반올림하면 0.3입니다. 연산 순서와 정밀도가 모델 수치 검산의 일부입니다.",
+      "en": "Rounding the inputs first gives 0.2. Rounding only the exact sum gives 0.3. Precision and operation order belong in a numerical reproducibility check."
+    }
+  },
+  "differential-equations": {
+    "question": {
+      "ko": "남은 양의 절반에 비례하는 속도로 양이 줄어듭니다. 시작 때의 감소율을 한 시간 내내 쓰면 어떻게 될까요?",
+      "en": "A quantity decays at half its current value per hour. What if you use the initial rate for the whole first hour?"
+    },
+    "tex": "y(0)=1,\\quad y_{\\mathrm{Euler}}(1)=1-0.5=0.5,\\quad y(1)=e^{-1/2}",
+    "interpretation": {
+      "ko": "실제로는 양이 줄수록 감소 속도도 느려져 약 0.607이 남습니다. 시간 간격을 줄여 예측이 어떻게 수렴하는지 보는 것이 동역학 모델 검산의 첫 단계입니다.",
+      "en": "As the quantity shrinks, decay slows, leaving about 0.607. Reducing the step size tests convergence of a dynamics model's numerical prediction."
+    }
+  },
+  "stochastic-processes": {
+    "question": {
+      "ko": "매 순간 왼쪽이나 오른쪽으로 한 칸씩 같은 확률로 걷습니다. 두 걸음 뒤의 평균 위치가 0이면 항상 원점에 있을까요?",
+      "en": "Take two independent fair steps left or right. If the mean final position is zero, must every walker be back at the origin?"
+    },
+    "tex": "P(X_2=0)=1/2,\\quad E[X_2]=0,\\quad E[X_2^2]=2",
+    "interpretation": {
+      "ko": "절반은 원점이고 나머지는 양끝에 나뉩니다. 확률 경로를 생성하는 모델에서는 평균 궤적과 실제 표본 경로를 따로 그려 보세요.",
+      "en": "Half return to zero and the rest split between the extremes. For a generative process, plot sample paths separately from their average."
+    }
+  },
+  "numerical-simulation": {
+    "question": {
+      "ko": "같은 시뮬레이터로 격자 폭을 절반으로 줄였더니 오차가 0.08에서 0.02가 됐습니다. 무엇을 시험한 걸까요?",
+      "en": "Halve a simulator’s grid spacing and observe the error fall from 0.08 to 0.02. What does this comparison test?"
+    },
+    "tex": "0.08/0.02=4=2^2",
+    "interpretation": {
+      "ko": "이번 두 격자는 2차 수렴과 맞습니다. 세 번째 격자로 같은 비율이 이어지는지 확인하세요. 수치 수렴과 물리 모형의 타당성은 서로 다른 검증입니다.",
+      "en": "These two grids agree with second-order convergence. Try a third grid to see whether the ratio persists. Numerical convergence and physical model validity need separate evidence."
+    }
+  },
+  "algorithms-complexity": {
+    "question": {
+      "ko": "항목마다 다른 모든 항목과 한 번씩 비교합니다. 항목을 3개에서 6개로 늘리면 비교 횟수도 두 배일까요?",
+      "en": "Compare each unordered pair once. If the number of items doubles from three to six, do comparisons merely double?"
+    },
+    "tex": "{3\\choose2}=3,\\qquad {6\\choose2}=15",
+    "interpretation": {
+      "ko": "다섯 배가 됩니다. 모든 쌍을 처리하는 모델에서는 작은 입력 한 건의 실행 시간과 입력 크기에 따른 연산 증가율을 함께 살펴야 합니다.",
+      "en": "The count rises fivefold. For models that process all pairs, measure growth with input size as well as runtime on one small example."
+    }
+  },
+  "learning-theory": {
+    "question": {
+      "ko": "훈련 100건을 모두 맞힌 모델이 새 표본 10건 중 8건을 맞혔습니다. 두 숫자는 각각 무엇을 측정할까요?",
+      "en": "A model gets all 100 training examples right and eight of ten fresh examples right. What do the two figures measure?"
+    },
+    "tex": "\\hat R_{\\mathrm{train}}=0,\\qquad \\hat R_{\\mathrm{test}}=2/10",
+    "interpretation": {
+      "ko": "훈련 오차는 적합한 데이터의 결과이고 테스트 오차는 새 표본의 추정값입니다. 새 표본 10건이 목표 모집단을 어떻게 대표하는지가 일반화 주장의 조건입니다.",
+      "en": "Training error describes the fitted examples. Test error is an estimate on fresh data. Its relevance depends on how those ten examples represent the target population."
+    }
+  },
+  "causality": {
+    "question": {
+      "ko": "두 부류에서 각각 처치 효과가 1과 3입니다. 새 모집단에서 두 부류 비율이 반반이면 평균 효과는 얼마일까요?",
+      "en": "Treatment effects are one and three in two groups. What is the average effect in a target population split evenly between them?"
+    },
+    "tex": "(1/2)\\cdot1+(1/2)\\cdot3=2",
+    "interpretation": {
+      "ko": "두 부류의 효과가 모집단을 옮겨도 같다는 가정에서 답은 2입니다. 단순 관측 차이를 효과로 바꾸거나 다른 모집단에 옮길 때는 각 단계에 근거가 필요합니다.",
+      "en": "The answer is two if the group-specific effects carry over. Identifying effects from observations and transporting them to a target population each require their own assumptions."
+    }
+  },
+  "control-decision": {
+    "question": {
+      "ko": "지금 보상 1을 받는 행동과 다음 한 번에 보상 2를 받는 행동이 있습니다. 미래 보상을 절반으로 평가하면 어느 쪽이 클까요?",
+      "en": "Compare one unit of reward now with two units one step later. What happens if future reward is discounted by one half?"
+    },
+    "tex": "1=(1/2)\\cdot2",
+    "interpretation": {
+      "ko": "다른 보상과 상태 변화가 없으면 두 행동의 가치는 같습니다. 강화학습에서 할인율을 바꾸면 최적 행동 자체가 달라질 수 있습니다.",
+      "en": "With no other rewards or state effects the choices tie. Changing the discount factor in reinforcement learning can change the preferred action itself."
+    }
+  },
+  "discrete-optimization": {
+    "question": {
+      "ko": "용량이 3인 가방에 무게가 각각 2인 물건 두 개를 넣을 수 있을까요? 반쪽을 허용하면요?",
+      "en": "Can two objects weighing two each fit into a bag of capacity three? What changes if fractions are allowed?"
+    },
+    "tex": "2+2>3,\\qquad 2+(1/2)\\cdot2=3",
+    "interpretation": {
+      "ko": "정수 선택으로는 하나만 담습니다. 연속 완화에서는 하나 반을 담을 수 있습니다. 연속 모델의 좋은 점수가 실제 배치 가능성을 보장하지 않는 이유입니다.",
+      "en": "An integral choice admits only one object. The relaxation admits one and a half. A good relaxed score may therefore describe a deployment that cannot actually be built."
+    }
+  },
+  "game-theory": {
+    "question": {
+      "ko": "상대가 앞면을 낼 확률을 절반으로 고정했습니다. 앞면을 맞히면 1, 틀리면 −1인 게임의 평균 보상은 얼마일까요?",
+      "en": "An opponent plays heads with probability one half. You gain one for guessing correctly and lose one otherwise. What is the expected payoff?"
+    },
+    "tex": "(1/2)\\cdot1+(1/2)\\cdot(-1)=0",
+    "interpretation": {
+      "ko": "상대의 분포가 고정되면 늘 앞면을 골라도 평균은 0입니다. 다른 학습자가 정책을 바꾸면 같은 행동의 보상도 바뀔 수 있습니다.",
+      "en": "Against that fixed distribution, always guessing heads yields zero in expectation. If another learner adapts its policy, the payoff of the very same action may change."
+    }
+  },
+  "statistical-privacy": {
+    "question": {
+      "ko": "100명의 0 또는 1 응답을 평균냅니다. 한 사람의 응답만 바꿀 때 결과는 최대 얼마나 달라질까요?",
+      "en": "Average 100 binary answers. How much can changing one person’s answer alter the result?"
+    },
+    "tex": "|\\bar x-\\bar x'|\\le1/100",
+    "interpretation": {
+      "ko": "분모를 고정하고 한 응답을 교체하는 조건에서 상한은 0.01입니다. 이 민감도는 집계 통계의 성질이며, 그것만으로 공개 결과의 프라이버시 보장까지 정해지지는 않습니다.",
+      "en": "With a fixed denominator and one replacement, the bound is 0.01. Sensitivity describes the statistic. A privacy guarantee additionally depends on the release mechanism."
+    }
+  },
+  "physical-modeling": {
+    "question": {
+      "ko": "길이 2m를 4초 동안 일정하게 이동했습니다. 모델에 센티미터와 초를 넣었다면 속도 숫자는 어떻게 달라져야 할까요?",
+      "en": "A marker travels two metres uniformly in four seconds. If a model uses centimetres and seconds, how should the numerical speed change?"
+    },
+    "tex": "2/4=0.5\\,\\mathrm{m/s}=50\\,\\mathrm{cm/s}",
+    "interpretation": {
+      "ko": "측정한 움직임은 같고 숫자와 단위가 함께 변합니다. 물리 데이터를 학습시키기 전에 관측량, 좌표계, 변환 단위를 명시하세요.",
+      "en": "One motion has two numerical descriptions. Specify the observable, coordinates and units before fitting a model to physical measurements."
+    }
+  },
+  "classical-mechanics": {
+    "question": {
+      "ko": "마찰 없는 수레 둘 중 하나의 질량만 두 배입니다. 같은 힘을 같은 시간 동안 가하면 속도 변화도 같을까요?",
+      "en": "One of two frictionless carts has twice the mass of the other. Apply the same force for the same time. Do their velocities change equally?"
+    },
+    "tex": "\\Delta v=F\\Delta t/m",
+    "interpretation": {
+      "ko": "같은 충격량에서 무거운 수레의 속도 변화는 절반입니다. 영상만으로 힘을 추정하는 모델에는 질량이나 그에 해당하는 정보가 더 필요합니다.",
+      "en": "With equal impulse, the heavier cart changes speed half as much. Inferring force from video requires mass or equivalent information about the object."
+    }
+  },
+  "analytical-mechanics": {
+    "question": {
+      "ko": "같은 직선을 위치 좌표와 그 두 배인 좌표로 기록합니다. 좌표의 속도가 두 배가 되면 실제 운동에너지도 네 배일까요?",
+      "en": "Label the same line by position or by twice that position. If coordinate speed doubles, does physical kinetic energy quadruple?"
+    },
+    "tex": "q=2x,\\qquad T=\\tfrac12m\\dot x^2=\\tfrac18m\\dot q^2",
+    "interpretation": {
+      "ko": "표현이 바뀌면 에너지식의 계수도 바뀝니다. 다른 좌표에서 학습한 역학 모델을 비교할 때는 같은 물리 상태가 같은 에너지로 대응되는지 보세요.",
+      "en": "The energy coefficient changes with the coordinates. Compare learned dynamical models by mapping the same physical state into both coordinate systems."
+    }
+  },
+  "waves-optics": {
+    "question": {
+      "ko": "같은 세기의 파동 두 개가 한 점에서 만납니다. 마루끼리 만날 때와 마루·골이 만날 때 센서는 무엇을 읽을까요?",
+      "en": "Two equal-amplitude waves meet at a point. What changes between crest-on-crest and crest-on-trough?"
+    },
+    "tex": "|1+1|^2=4,\\qquad |1-1|^2=0",
+    "interpretation": {
+      "ko": "먼저 진폭을 더한 뒤 제곱해야 합니다. 결맞은 빛의 영상에서는 개별 세기를 합산하는 모델이 간섭 무늬를 놓칠 수 있습니다.",
+      "en": "Add amplitudes before squaring. A model that adds individual intensities can miss the interference pattern in a coherent image."
+    }
+  },
+  "electromagnetism": {
+    "question": {
+      "ko": "같은 전하가 2초와 4초에 걸쳐 각각 센서를 통과했습니다. 두 경우의 평균 전류가 같을까요?",
+      "en": "The same charge passes a sensor in two seconds or in four. Are the average currents equal?"
+    },
+    "tex": "I_{\\mathrm{avg}}=\\Delta Q/\\Delta t,\\qquad 1\\,\\mathrm C/2\\,\\mathrm s=0.5\\,\\mathrm A",
+    "interpretation": {
+      "ko": "4초라면 평균은 0.25A입니다. 전자 센서 신호에서 순간값, 누적 전하, 시간평균을 다른 관측량으로 구분하세요.",
+      "en": "Over four seconds the average is 0.25 A. Distinguish an instantaneous sensor reading, accumulated charge and a time average."
+    }
+  },
+  "continuum-physics": {
+    "question": {
+      "ko": "한 격자 칸에 물이 10만큼 있습니다. 한 시간 간격에 3이 들어오고 2가 나갔다면 다음 값은 얼마일까요?",
+      "en": "A simulation cell contains ten units of water. Three units enter and two leave during one step. What should the next cell total be?"
+    },
+    "tex": "10+3-2=11",
+    "interpretation": {
+      "ko": "안에서 생기거나 사라지는 양이 없다면 11입니다. 이웃한 두 칸에서는 같은 경계 흐름을 반대 부호로 세야 전체 질량이 보존됩니다. 학습한 흐름도 이렇게 검산할 수 있습니다.",
+      "en": "With no internal sources the answer is eleven. Adjacent cells must count their shared flux with opposite signs. The same balance checks a learned flow prediction."
+    }
+  },
+  "thermo-statmech": {
+    "question": {
+      "ko": "에너지가 높은 상태와 낮은 상태가 각각 하나입니다. 높은 상태의 가중치가 낮은 상태의 절반이면 높은 상태가 나올 확률도 절반일까요?",
+      "en": "There is one low-energy state and one high-energy state. The high state's weight is half the low state's weight. Is its probability one half?"
+    },
+    "tex": "P_{\\mathrm{high}}=\\frac{1/2}{1+1/2}=1/3",
+    "interpretation": {
+      "ko": "가중치는 합이 1이 되도록 나누어야 합니다. 상태 수가 달라지면 합도 달라집니다. 에너지 기반 모델의 점수를 확률로 읽을 때 같은 정규화가 필요합니다.",
+      "en": "Normalize by the total weight, including how many states carry each weight. Scores from energy-based models need the same distinction before being read as probabilities."
+    }
+  },
+  "nonequilibrium": {
+    "question": {
+      "ko": "세 상태가 고리처럼 연결되어 있고 매초 각 경계로 시계 방향 3, 반대 방향 1의 흐름이 있습니다. 각 상태의 개수가 일정하면 흐름도 없을까요?",
+      "en": "Around a ring of three states, every edge carries three units clockwise and one counterclockwise per second. Does a constant population imply zero flow?"
+    },
+    "tex": "J=3-1=2",
+    "interpretation": {
+      "ko": "각 상태로 들어오는 순흐름과 나가는 순흐름이 같아 개수는 일정합니다. 시간순 데이터를 버리면 정상 분포만으로는 이 순환을 알아내기 어렵습니다.",
+      "en": "Net inflow and outflow balance at each state, so populations stay fixed. Discarding time order can hide this circulation from a model of the stationary distribution."
+    }
+  },
+  "quantum-physics": {
+    "question": {
+      "ko": "두 경로의 확률 진폭이 각각 1/2과 −1/2입니다. 두 경로를 구분할 수 없는 같은 결과의 확률은 얼마일까요?",
+      "en": "Two indistinguishable paths to the same outcome contribute amplitudes one half and minus one half. What is the outcome probability?"
+    },
+    "tex": "|1/2-1/2|^2=0",
+    "interpretation": {
+      "ko": "먼저 진폭을 더합니다. 어느 경로였는지 기록하여 구별하면 같은 방식으로 상쇄되지 않습니다. 예측에 필요한 정보는 개별 확률뿐 아니라 상대 위상과 측정 조건입니다.",
+      "en": "Sum the amplitudes first. Recording which path was taken changes the interference calculation. Relative phase and measurement conditions matter alongside individual probabilities."
+    }
+  },
+  "field-multiscale": {
+    "question": {
+      "ko": "값이 1과 −1인 이웃한 두 칸을 평균내면 무엇이 사라질까요?",
+      "en": "Average neighboring field values one and minus one. Which information disappears?"
+    },
+    "tex": "(1-1)/2=0,\\qquad (1^2+(-1)^2)/2=1",
+    "interpretation": {
+      "ko": "평균장이 0이어도 제곱의 평균은 1입니다. 거친 격자의 학습 모델은 작은 규모의 변동이 여전히 출력에 영향을 주는지 확인해야 합니다.",
+      "en": "The coarse mean vanishes while mean square remains one. A model on a coarse grid must check whether unresolved fluctuations still affect its target."
+    }
+  },
+  "relativity": {
+    "question": {
+      "ko": "우주선 시계로 4초가 지났습니다. 지상 관측자의 시간 지연 계수가 1.25라면 지상에서는 두 사건 사이가 몇 초일까요?",
+      "en": "A moving clock records four seconds. In an inertial laboratory its time-dilation factor is 1.25. How far apart in lab time are those two events?"
+    },
+    "tex": "\\Delta t=\\gamma\\Delta\\tau=1.25\\cdot4=5\\,\\mathrm s",
+    "interpretation": {
+      "ko": "두 사건은 움직이는 시계 위의 사건입니다. 어떤 시계에서 잰 값인지 알아야 기록을 비교할 수 있습니다. 센서 시각을 결합할 때도 기준을 명시해야 합니다.",
+      "en": "Both events lie on the moving clock's worldline. Identify the clock and frame before comparing records or combining sensor timestamps."
+    }
+  },
+  "matter-computation": {
+    "question": {
+      "ko": "칩의 평균 전력이 2W이고 추론에 0.1초가 걸렸습니다. 추론 한 번의 에너지는 얼마일까요?",
+      "en": "A chip draws an average of two watts during a 0.1-second inference. How much energy does that inference use?"
+    },
+    "tex": "E=P_{\\mathrm{avg}}\\Delta t=0.2\\,\\mathrm J",
+    "interpretation": {
+      "ko": "전력만 낮추고 시간이 길어지면 에너지가 줄지 않을 수 있습니다. 하드웨어를 비교할 때 같은 작업, 측정 경계, 대기 전력 처리 방식을 맞추세요.",
+      "en": "Lower power can be offset by a longer runtime. Compare hardware on the same task with consistent measurement boundaries and idle-power treatment."
+    }
+  },
+  "inverse-problems": {
+    "question": {
+      "ko": "센서가 두 방의 온도 합 40도만 알려줍니다. 두 방의 온도를 하나씩 복원할 수 있을까요?",
+      "en": "A sensor reports only the sum of two room temperatures, forty degrees on the chosen scale. Can you recover both readings?"
+    },
+    "tex": "20+20=18+22=40",
+    "interpretation": {
+      "ko": "서로 다른 상태가 같은 관측을 만듭니다. 두 번째 센서나 신뢰할 만한 제약 없이 특정 해를 고른다면, 그 선택은 데이터 밖의 가정에 의존합니다.",
+      "en": "Different states produce the same observation. Picking a unique reconstruction requires another measurement or a justified constraint beyond this datum."
+    }
+  },
+  "research-methods": {
+    "question": {
+      "ko": "새 모델이 세 실행에서 각각 1, 1, −2점 앞섰습니다. 세 번 중 두 번 이겼다면 평균 성능도 좋아졌을까요?",
+      "en": "A new model wins by one point twice and loses by two points once. Do two wins imply a positive average improvement?"
+    },
+    "tex": "(1+1-2)/3=0",
+    "interpretation": {
+      "ko": "평균 차이는 0입니다. 승리 횟수와 평균 개선량은 다른 질문입니다. 연구 가설에 맞는 요약량을 먼저 정하고 불확실성과 실행 조건도 기록하세요.",
+      "en": "The average difference is zero. Win count and mean improvement answer different questions. Choose the summary to match the hypothesis and record uncertainty and run conditions."
+    }
+  }
+}

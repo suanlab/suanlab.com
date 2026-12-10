@@ -1,6 +1,8 @@
 ## Does knowing the slope take you straight to the answer?
 
-Learning in AI is often expressed as changing parameters to reduce an objective. Which direction should we take, and how far? This experiment separates **gradient direction from learning-rate magnitude**.
+Suppose a model makes two prediction errors, $x$ and $y$. The best outcome is zero for each. What happens if the first error costs more than the second?
+
+Set $a=2$ and $b=1$ in the expression below. The loss is $L=x^2+y^2/2$. At $(2,2)$ it is $4+2=6$. Move one unit horizontally to $(1,2)$ and the loss is $3$. Move one unit vertically from the same start to $(2,1)$ and it is $4.5$. The distance was the same, yet the improvement was different. A contour joins points of equal loss. Picture these two moves crossing a set of contours spaced at equal loss intervals.
 
 $$
 L(x,y)=\tfrac12(ax^2+by^2),\qquad a>0,\ b>0.

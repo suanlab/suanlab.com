@@ -141,17 +141,19 @@
   },
   "content/learning/physics-math-for-ai/gradients.ko.md": {
     "previousHashes": [
-      "0dd499a20946e37f732e5d454e0662c309597576b28ad3ee7c13fd9eb80d6bda"
+      "0dd499a20946e37f732e5d454e0662c309597576b28ad3ee7c13fd9eb80d6bda",
+      "eec907491a39edbaf39fa87e9527bfb49868654bacacd73bdae756b717c8c2c9"
     ],
-    "reviewedHash": "eec907491a39edbaf39fa87e9527bfb49868654bacacd73bdae756b717c8c2c9",
-    "review": "docs/online-learning/physics-math-for-ai/matrix-calculus-topic-review.md"
+    "reviewedHash": "07fd708632c79fade0b51eacba47613d5404fe439113715a2055390cdd2e10bd",
+    "review": "docs/online-learning/physics-math-for-ai/reading-edition-review.md"
   },
   "content/learning/physics-math-for-ai/gradients.en.md": {
     "previousHashes": [
+      "1d8223f01e4a954b0df610e127ab65c96ec31e8abc8f0872d31ae9c74b5271d3",
       "91eaeefda0db4ad0524588a56882dbc836b631bd9be8766c575954e54958bbdc"
     ],
-    "reviewedHash": "1d8223f01e4a954b0df610e127ab65c96ec31e8abc8f0872d31ae9c74b5271d3",
-    "review": "docs/online-learning/physics-math-for-ai/matrix-calculus-topic-review.md"
+    "reviewedHash": "617dca3e8692b3811bea4d318120b095e8e903024efc9fcf55ffbce606971123",
+    "review": "docs/online-learning/physics-math-for-ai/reading-edition-review.md"
   },
   "content/learning/physics-math-for-ai/jacobians.ko.md": {
     "previousHashes": [
@@ -6607,11 +6609,26 @@
   },
   "src/lib/learning-content.ts": {
     "previousHashes": [
-      "ca120289607233b67ec70295827dc4ef26a3e40c79541be87e9a8323994d35a5",
+      "3d1c8c887249f822a55a00e2d242a37fa2f2c787f9c12db2d112ba8c14170393",
       "416ebed677acbaf3d97da2f7d1bf26fc32013dbbd88331c8bff9fe1c4f7dbbaa",
-      "3d1c8c887249f822a55a00e2d242a37fa2f2c787f9c12db2d112ba8c14170393"
+      "ca120289607233b67ec70295827dc4ef26a3e40c79541be87e9a8323994d35a5",
+      "cfc3c706c4693afb23c860e0ffac4c83407f35db35f28270b6180f5b503db2f6"
     ],
-    "reviewedHash": "cfc3c706c4693afb23c860e0ffac4c83407f35db35f28270b6180f5b503db2f6",
-    "review": "docs/online-learning/physics-math-for-ai/visual-content-review.md"
+    "reviewedHash": "ac9bf8ac4e1d45864a35be33fe5a3e34a83fe19f935b75977df3c4a4d1ffb6c5",
+    "review": "docs/online-learning/physics-math-for-ai/reading-edition-review.md"
+  },
+  "content/learning/physics-math-for-ai/conditional-probability-independence.en.md": {
+    "previousHashes": [
+      "713c3a8088e296121aa3370bc03bb7b5592d3c6ca5ff4bdc50ee741d0525f81b"
+    ],
+    "reviewedHash": "06c4c111900915c2f5cce4ff6afc4ddd5261605fa7f2e57bc2f918574aab13f0",
+    "review": "docs/online-learning/physics-math-for-ai/reading-edition-review.md"
+  },
+  "content/learning/physics-math-for-ai/conditional-probability-independence.ko.md": {
+    "previousHashes": [
+      "f7c3eb1388f03da1e3ef0bddaf9f56b5a67b90db3d7c449d49eeebab165ce958"
+    ],
+    "reviewedHash": "1b4cac7bf3a015be3ba2dc84d16fc343060c1de86789bb2591a990e556e82689",
+    "review": "docs/online-learning/physics-math-for-ai/reading-edition-review.md"
   }
 }

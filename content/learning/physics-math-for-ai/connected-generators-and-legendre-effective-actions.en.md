@@ -1,6 +1,8 @@
 ## 1. Ask what a small field changes
 
-In the quartic Gibbs chapter we computed a mean and a covariance at a fixed external field. Here we vary the field and read both observables from one function. Imagine tuning a source until a material reaches a target average. In the source description you specify the control and observe the mean. The Legendre transform lets you specify the mean and recover the source.
+Imagine a single spin that can read only $s=-1$ or $s=+1$. If the two readings are equally frequent, the mean is zero. If three out of four readings are positive on average, the mean is $(3-1)/4=1/2$. No individual spin ever takes that intermediate value. The frequencies changed.
+
+A field $h$ gives positive spins more weight. The ratio of the two weights is $e^{2h}$, so a $3:1$ ratio requires $h=(\log 3)/2$. Now ask the same experiment two ways. Which mean follows from a specified field? Which field produces a **specified mean**? Below, the slope of a log normalizer answers the first question, and a Legendre transform organizes the second.
 
 ## 2. The connected generating function
 
