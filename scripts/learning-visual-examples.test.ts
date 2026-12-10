@@ -130,7 +130,7 @@ test('each course domain starts with a question and explanation in both language
   }
 });
 
-test('worked introductory paragraphs precede the complete original chapter', async () => {
+test('worked introductions precede the complete original chapter and its final research exercise', async () => {
   const { getLearningContent } = await import('../src/lib/learning-content');
   const { default: entries } = await import('../src/data/chapter-first-readings.json');
   for (const [id, entry] of Object.entries(entries)) {
@@ -141,7 +141,10 @@ test('worked introductory paragraphs precede the complete original chapter', asy
       const introduction = entry[locale];
       assert('heading' in introduction && 'example' in introduction, id);
       assert.equal(reader.outline[locale][0].title, introduction.heading, id);
-      assert.deepEqual(reader.outline[locale].slice(1), original.outline[locale], id);
+      const exercise = locale === 'ko'
+        ? { id: '조건을-바꾸어-다시-풀기', title: '조건을 바꾸어 다시 풀기' }
+        : { id: 'try-a-different-condition', title: 'Try a different condition' };
+      assert.deepEqual(reader.outline[locale].slice(1), [...original.outline[locale], exercise], id);
       assert(!reader[locale].includes('katex-error'), id);
     }
   }
