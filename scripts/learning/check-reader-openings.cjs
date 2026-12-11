@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { parse } = require('parse5');
 const readings = require('../../src/data/chapter-lab-readings.json');
+const beginnerScenes = require('../../src/data/first-reading-scenes.json');
 const root = 'out/book/online/physics-math-for-ai';
 
 const attr = (n, key) => n.attrs?.find(a => a.name === key)?.value;
@@ -66,6 +67,23 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     const target = href?.startsWith('#') && decodeURIComponent(href.slice(1));
     assert(headings.includes(target) || (target === 'worked-example' && worked && attr(worked, 'id') === target), id + ': invalid chapter preview link');
   }
+  const levels = nodes.find(n => hasClass(n, 'ai-chapter-links'));
+  const levelTargets = [...elements(levels)].filter(n => n.tagName === 'a')
+    .map(n => decodeURIComponent(attr(n, 'href').slice(1)));
+  assert.equal(levelTargets[0], 'lesson-opening', id);
+  assert.equal(new Set(levelTargets).size, 3, id);
+  assert(levelTargets.every(target => targets.has(target)), id + ': broken reading level');
+  assert(contents.some(n => hasClass(n, 'ai-first-application')), id + ': missing AI application');
+  const comparison = contents.find(n => hasClass(n, 'ai-first-comparison'));
+  assert.equal(Boolean(comparison), Object.hasOwn(beginnerScenes, id), id);
+  if (comparison) {
+    const figure = [...elements(comparison)].find(n => hasClass(n, 'ai-compare-plot'));
+    assert(['count', 'share', 'position'].includes(attr(figure, 'data-view')), id);
+    const solution = [...elements(comparison)].filter(n => n.tagName === 'details').at(-1);
+    assert([...elements(solution)].some(n => n.tagName === 'annotation'), id + ': missing hand calculation');
+    const href = attr([...elements(solution)].find(n => n.tagName === 'a'), 'href');
+    assert(targets.has(decodeURIComponent(href.slice(1))), id + ': broken example source');
+  }
   const concept = contents.find(n => attr(n, 'id') === 'visual-intuition');
   assert(concept, id);
   const hasConceptPicture = [...elements(concept)].some(isPicture);
@@ -91,4 +109,15 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 assert.equal(totals.inlineLabs, Object.keys(readings).length);
 assert.equal(totals.units, fs.readFileSync('docs/online-learning/physics-math-for-ai/visual-content-audit.csv', 'utf8').trim().split('\n').length - 1);
 for (const [unit, primer] of primerLinks) assert(stories.has(primer), unit + ': primer has no opening story');
+const overview = parse(fs.readFileSync(path.join(root, 'index.html'), 'utf8').split('<script>self.__next_f')[0]);
+const trails = [...elements(overview)].find(n => hasClass(n, 'ai-reading-trails'));
+assert(trails, 'Missing interest-based routes');
+assert.equal([...elements(trails)].filter(n => n.tagName === 'article').length, 3);
+const stops = [...elements(trails)].filter(n => n.tagName === 'a');
+assert.equal(stops.length, 11);
+for (const stop of stops) {
+  const href = attr(stop, 'href');
+  const [, unit] = href.match(/^\/book\/online\/physics-math-for-ai\/([a-z0-9-]+)\/#lesson-opening$/) ?? [];
+  assert(stories.has(unit), 'Broken interest-based route: ' + href);
+}
 console.log({ ...totals, stories: stories.size, primerLinks: primerLinks.length });

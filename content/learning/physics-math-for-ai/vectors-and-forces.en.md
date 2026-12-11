@@ -1,8 +1,12 @@
 ## Same numbers, different directions
 
-If an object is pushed with 3 N to the right and 4 N upward, is the total 7 N? Force has both magnitude and direction. **Add components in a common coordinate system before computing magnitude.**
+Imagine a map with one metre per square. From your front door, walk three squares east, turn the corner and walk four squares north. Your step counter reports **seven metres**. What would a friend measure with a ruler laid straight across the map from your door to where you stand?
 
-The goal is to distinguish components, direction, and magnitude, then relate net force to acceleration. Start with coordinates and basic arithmetic.
+Draw one arrow from the door to your destination. The eastward and northward legs meet at a right angle, so the square of the arrow’s length is $3^2+4^2=25$. Since $5^2=25$, the two places are **five metres** apart. Your walk turned a corner. The arrow records only the direction and distance of the destination from the start. This change of position is called **displacement**.
+
+Agree to write east first and north second. The displacement is then $(3,4)$ metres. This pair of changes along named directions is a **vector**. A map app that stores just the starting and ending positions can recover the displacement. To tell which corner you turned, it would also need positions along the way.
+
+Try the same idea with a push of $3\,\mathrm N$ to the right and $4\,\mathrm N$ upward. The combined force has magnitude $5\,\mathrm N$. Here a square represents an amount of force, measured in newtons ($\mathrm N$).
 
 ## How to read this unit
 
@@ -158,6 +162,10 @@ $$
 The coefficients scale the arrows; addition combines the representations. This invented example illustrates weighted-sum arithmetic, not an experimental claim that representation quality improves. If the models' coordinates mean different things, first reconsider whether combining matching components is meaningful.
 
 Normalization by length can help compare directions. The zero vector has length zero, so this operation cannot define its direction. Features with different units also require attention to preprocessing and scale. A numerically large contribution to length does not automatically mean greater importance for the research question.
+
+## Can changing a scale change the nearest neighbour?
+
+On the map, a square meant the same distance on both axes. When an AI system uses two features as coordinates, the units on the axes are a modelling choice. Which record, $A=(1,4)$ or $B=(3,1)$, is closer to a reference at $(0,0)$? Their squared distances are $1^2+4^2=17$ and $3^2+1^2=10$, so $B$ is closer. Double the numbers used to record only the first feature and apply the same distance rule. Now $A$ scores $2^2+4^2=20$ and $B$ scores $6^2+1^2=37$. The closer record is $A$. When testing an AI system that predicts from nearby examples, record the unit and scale of each feature and check which predictions change when you rescale one axis.
 
 ## Common misconceptions
 

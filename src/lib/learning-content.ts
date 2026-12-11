@@ -15,18 +15,27 @@ import { chapterTableCases, chooseReadingCase, type ReadingCase } from './learni
 import { workbookProblem } from './learning-workbooks';
 import { openingPrediction, readingTransfer } from './learning-reading-transfer';
 import { formatReadingNotation, prepareReadingProse } from './learning-reading-prose';
-import { unitById } from '@/data/learning-paths';
+import { learningLocation, unitById } from '@/data/learning-paths';
 import type { LearningUnitId } from '@/data/interactive-book';
 import { workedCaseFor } from '@/data/learning-worked-cases';
+import firstReadingApplications from '@/data/first-reading-applications.json';
+import firstReadingScenes from '@/data/first-reading-scenes.json';
 import firstReadings from '@/data/chapter-first-readings.json';
 
 export interface LearningHeading { id: string; title: string; }
 export type ChapterPreview =
   | { kind: 'image'; src: string; alt: string; heading: LearningHeading }
   | { kind: 'equation'; tex: string; heading: LearningHeading };
-interface OpeningStory { question: string; answer: string; setup?: string; exampleTitle?: string; options?: string[] }
+export interface FirstReadingPath {
+  deck: string;
+  undergrad: string;
+  research: string;
+}
+export interface FirstReadingScene { question: string; answer: string }
+interface OpeningStory { application?: string; scene?: FirstReadingScene; readingPath?: FirstReadingPath; question: string; answer: string; setup?: string; exampleTitle?: string; options?: string[] }
 interface FirstReading extends OpeningStory { heading?: string; example?: string }
 const byUnit: Record<string, Record<'ko' | 'en', FirstReading> | undefined> = firstReadings;
+const scenes: Record<string, Record<'ko' | 'en', FirstReadingScene> | undefined> = firstReadingScenes;
 export interface LearningContent {
   ko: string;
   en: string;
@@ -116,8 +125,22 @@ export async function getLearningContent(unitId: string, layout: 'manuscript' | 
         if (layout === 'reader') layoutReaderSections(tree);
       }).use(rehypeStringify).process(chapter);
     if (file.messages.length) throw new Error(`Invalid math in ${unitId}.${locale}: ${file.messages[0].reason}`);
-    return { html: String(file), outline, preview, tables, story: entry ? { question: entry.question, answer: entry.answer } :
-      layout === 'reader' && unit ? openingPrediction(unit, locale) : undefined };
+    let story: OpeningStory | undefined;
+    if (layout === 'reader' && unit) {
+      story = entry ? { question: entry.question, answer: entry.answer, readingPath: entry.readingPath } : openingPrediction(unit, locale);
+      const domain = learningLocation(unit.id)!.domain.id as keyof typeof firstReadingApplications;
+      story.application = firstReadingApplications[domain][locale];
+      const scene = scenes[unitId]?.[locale];
+      if (scene) {
+        const manuscript = outline.slice(entry?.heading && entry.example ? 1 : 0, -1);
+        const foundations = manuscript.slice(0, Math.ceil(manuscript.length / 2)).filter(h => !/연구|직접 풀기|연습|research|exercise/i.test(h.title));
+        const mathematics = foundations.find(h => /정의|공식|유도|기호|방정식|정리|deriv|definition|equation|theorem|notation/i.test(h.title)) ?? foundations[0] ?? manuscript[0];
+        const research = manuscript.slice(manuscript.indexOf(mathematics) + 1).find(h => /연구|research/i.test(h.title)) ?? outline[outline.length - 1];
+        story.readingPath = { deck: scene.question, undergrad: mathematics.id, research: research.id };
+        story.scene = scene;
+      }
+    }
+    return { html: String(file), outline, preview, tables, story };
   };
   const [ko, en] = await Promise.all([render('ko'), render('en')]);
   const content: LearningContent = { ko: ko.html, en: en.html, outline: { ko: ko.outline, en: en.outline } };

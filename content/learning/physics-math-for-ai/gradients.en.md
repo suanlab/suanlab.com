@@ -1,14 +1,18 @@
 ## Does knowing the slope take you straight to the answer?
 
-Suppose a model makes two prediction errors, $x$ and $y$. The best outcome is zero for each. What happens if the first error costs more than the second?
+The bus app predicted a 13-minute wait. You timed it at 10 minutes. The estimate was three minutes too long. If you train the app on this one record, which estimate would you try next, 12 minutes or 14?
 
-Set $a=2$ and $b=1$ in the expression below. The loss is $L=x^2+y^2/2$. At $(2,2)$ it is $4+2=6$. Move one unit horizontally to $(1,2)$ and the loss is $3$. Move one unit vertically from the same start to $(2,1)$ and it is $4.5$. The distance was the same, yet the improvement was different. A contour joins points of equal loss. Picture these two moves crossing a set of contours spaced at equal loss intervals.
+Move from 13 to 12 on a number line. The distance to the actual wait shrinks from three minutes to two. Now score an estimate by squaring its error. A late estimate and an early estimate both get a nonnegative score, and an exact prediction scores zero. This score is called the **loss**. Changing the prediction to 12 minutes brings the loss down from $3^2=9$ to $2^2=4$. This loss is measured in minutes squared.
+
+Should you keep moving left? Jump from the same starting estimate of 13 to 6. You have gone past the target of 10. The error is $6-10=-4$ minutes and the loss is $(-4)^2=16$. The slope tells you **which way the score changes for a small move from here**. You still have to choose how far to move.
+
+An AI model can adjust several numbers that contribute to its prediction. Call two adjustable values $x,y$ and wiggle each one separately. The slopes along those directions, listed in order, form the **gradient**. In this next example the errors have no units and the first one carries a larger penalty.
 
 $$
 L(x,y)=\tfrac12(ax^2+by^2),\qquad a>0,\ b>0.
 $$
 
-The parameters x and y and the objective L are dimensionless. This positive quadratic has its minimum at the origin. It is not a reproduction of an entire neural network's complex loss landscape.
+With $a=2$ and $b=1$, the starting loss at $(2,2)$ is $4+2=6$. Lower only the first value to one and $L(1,2)=3$. Lower only the second from the same start and $L(2,1)=4.5$. A **contour** connects positions with the same loss. You can compare these two moves on a contour map.
 
 ## What you will gain
 

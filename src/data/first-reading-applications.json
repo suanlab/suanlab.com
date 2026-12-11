@@ -1,0 +1,206 @@
+{
+  "logic-proof": {
+    "ko": "AI가 언제나 정답을 낸다는 주장을 시험할 때는 조건을 만족하는 오답 하나가 결정적인 단서입니다.",
+    "en": "One eligible wrong answer is enough to refute a claim that an AI always answers correctly."
+  },
+  "elementary-math": {
+    "ko": "서로 다른 카메라의 영상 크기를 맞추려면 가로·세로의 비율과 좌표의 단위를 먼저 정합니다.",
+    "en": "Resizing images from different cameras starts with aspect ratios and consistent coordinate units."
+  },
+  "discrete-math": {
+    "ko": "학습 작업의 순서를 정할 때 데이터 준비와 학습을 점으로, 먼저 해야 하는 일을 화살표로 그릴 수 있습니다.",
+    "en": "A training pipeline can draw data preparation and fitting as nodes, with arrows for tasks that must finish first."
+  },
+  "linear-algebra": {
+    "ko": "추천기는 사용자의 취향과 영화의 특징을 숫자 목록으로 적고 서로 잘 맞는 정도를 계산할 수 있습니다.",
+    "en": "A recommender can compare a list of user preferences with a film's list of features."
+  },
+  "analysis": {
+    "ko": "학습 손실이 줄어드는 그래프를 볼 때 값이 안정되는 것과 최선의 값에 도달하는 것은 따로 확인합니다.",
+    "en": "When a training-loss curve flattens, ask separately whether it has settled and whether it has reached the best available value."
+  },
+  "matrix-calculus": {
+    "ko": "사진 분류기가 틀렸을 때 최종 점수가 각 가중치의 작은 변화에 얼마나 반응하는지 계산해 가중치를 고칩니다.",
+    "en": "An image classifier can correct its weights by tracing how its final score responds to small weight changes."
+  },
+  "complex-analysis": {
+    "ko": "음성 인식에서는 같은 세기의 진동도 박자가 어긋날 수 있어 복소수의 크기와 위상이 유용합니다.",
+    "en": "In audio processing, equally strong vibrations can be out of step. Complex magnitudes and phases describe both effects."
+  },
+  "tensor-methods": {
+    "ko": "영상 모델에서 시간 축과 색상 축을 혼동하면 모양이 맞는 계산도 전혀 다른 값을 섞을 수 있습니다.",
+    "en": "Swapping the time and colour axes in a video model can mix up unrelated readings even if the array sizes happen to fit."
+  },
+  "abstract-algebra": {
+    "ko": "이미지 모델에서 회전 명령 두 개를 합쳤을 때 실제 사진에 순서대로 적용한 것과 결과가 맞는지 시험합니다.",
+    "en": "For an image model, composing rotation commands should agree with applying those rotations in sequence to the picture."
+  },
+  "functional-analysis": {
+    "ko": "입력이 센서 파형 전체라면 오차를 최대 진폭으로 잴지, 전체 시간에 걸친 크기로 잴지에 따라 모델 평가가 달라집니다.",
+    "en": "For models that take entire sensor traces, peak error and error accumulated over time answer different questions."
+  },
+  "approximation-kernels": {
+    "ko": "근처 관측으로 온도를 예측할 때 닮음의 기준과 매끄러움의 강도를 바꿔 새 지점에서 시험합니다.",
+    "en": "To predict temperature from nearby readings, vary the similarity rule and smoothing strength, then test on unseen locations."
+  },
+  "harmonic-analysis": {
+    "ko": "음성 모델은 짧은 시간마다 어느 주파수의 소리가 강한지 계산해 말소리의 변화를 입력으로 쓸 수 있습니다.",
+    "en": "A speech model can use the changing strength of individual frequencies across short time windows as its input."
+  },
+  "geometry-topology": {
+    "ko": "센서 기록이 하루마다 원을 그리듯 반복된다면 자정 직전과 직후를 가까운 상태로 표현할 수 있습니다.",
+    "en": "A daily cycle in sensor data can be represented so that readings just before and after midnight remain neighbours."
+  },
+  "symmetry-groups": {
+    "ko": "영상 속 물체를 돌렸을 때 분류 이름은 유지되고 위치 좌표는 함께 돌아가는지 확인합니다.",
+    "en": "Rotate a test image and check that an object label stays fixed while the predicted position rotates with the object."
+  },
+  "probability": {
+    "ko": "스팸 경보를 평가할 때는 전체 메일 중 경보가 뜬 비율과 경보 메일 중 진짜 스팸인 비율을 따로 셉니다.",
+    "en": "To assess a spam alert, count the share of all mail flagged separately from the share of flagged mail that really is spam."
+  },
+  "measure-probability": {
+    "ko": "모델 평균 오차를 구할 때 누가 어떤 비율로 등장하는지 정해야 다른 표본에서의 평균을 해석할 수 있습니다.",
+    "en": "A model's average error depends on which examples appear and how often. Changing those weights can change the reported risk."
+  },
+  "statistics": {
+    "ko": "두 모델의 점수 차이를 해석하려면 같은 시험 자료로 비교하고 표본을 바꿨을 때의 흔들림도 추정합니다.",
+    "en": "Compare two models on matched test cases and estimate how much their score difference varies with the sample."
+  },
+  "bayesian-inference": {
+    "ko": "새 센서값이 들어올 때 남아 있는 여러 원인 후보의 비중을 조정하면 예측과 그 불확실성을 함께 갱신할 수 있습니다.",
+    "en": "A new sensor reading can reweight possible causes, updating both a prediction and its uncertainty."
+  },
+  "information-theory": {
+    "ko": "다음 단어를 예측하는 모델이 실제 등장한 단어에 낮은 확률을 주면 그 사례의 로그 손실이 커집니다.",
+    "en": "When a language model assigns low probability to the actual next word, its log loss on that example is large."
+  },
+  "high-dimensional": {
+    "ko": "사진 한 장의 많은 픽셀을 작은 특징 목록으로 줄인 뒤에도 이웃 사진 사이 거리가 유지되는지 시험할 수 있습니다.",
+    "en": "After reducing image pixels to a short feature vector, check whether neighbouring images remain close."
+  },
+  "graphical-models": {
+    "ko": "음성의 각 순간에 가능한 음절을 연결하면 앞뒤 소리의 단서로 중간의 불확실한 음절을 추정할 수 있습니다.",
+    "en": "Linking possible speech states across time lets earlier and later sounds inform an uncertain syllable."
+  },
+  "coding-algorithmic-information": {
+    "ko": "학습된 압축기를 비교할 때는 데이터 파일뿐 아니라 받는 쪽이 복원에 필요한 모델의 크기도 확인합니다.",
+    "en": "When comparing learned compressors, count the model the receiver needs as well as the compressed data."
+  },
+  "stochastic-processes": {
+    "ko": "시간별 수요를 예측할 때 한 시점의 분포와 이웃 시점 사이 의존성을 각각 확인합니다.",
+    "en": "For demand forecasts, check both the distribution at each time and the dependence between successive times."
+  },
+  "causality": {
+    "ko": "추천을 본 사용자가 더 많이 구매했다는 기록만으로 추천 효과를 정하기 어렵습니다. 원래의 구매 의향도 관련될 수 있습니다.",
+    "en": "Purchases after a recommendation may reflect pre-existing interest. Estimating the recommendation's effect requires accounting for how it was shown."
+  },
+  "convex-optimization": {
+    "ko": "예산 안에서 예측 오차를 줄이는 문제라면 후보 해와 달성 가능한 최선의 하한을 비교해 남은 개선 여지를 잴 수 있습니다.",
+    "en": "For a convex fitting problem with a budget, compare a candidate cost with a lower bound to see how much improvement remains possible."
+  },
+  "stochastic-optimization": {
+    "ko": "신경망을 훈련할 때 한 묶음의 사례가 권하는 방향과 실제 갱신 크기를 기록하면 손실이 출렁인 이유를 조사할 수 있습니다.",
+    "en": "During network training, record the direction suggested by a batch and the step actually taken to investigate an oscillating loss."
+  },
+  "variational-geometry": {
+    "ko": "모델의 확률을 고칠 때 숫자 하나의 이동 거리 대신 예측 분포 전체가 달라진 정도로 보폭을 정할 수 있습니다.",
+    "en": "A model can choose an update size by how far its entire prediction distribution moves."
+  },
+  "optimal-transport": {
+    "ko": "서로 다른 날의 수요 지도를 비교할 때 수요량 차이와 그 수요가 옮겨간 거리까지 함께 셀 수 있습니다.",
+    "en": "When comparing demand maps, transport cost accounts for how much demand moved and how far it moved."
+  },
+  "numerical-computing": {
+    "ko": "같은 모델도 계산 정밀도와 연산 순서에 따라 출력이 조금 달라질 수 있어 작은 기준 예제로 먼저 검산합니다.",
+    "en": "A model's output can depend on numerical precision and operation order. A small reference case helps check the implementation."
+  },
+  "differential-equations": {
+    "ko": "공장 센서의 다음 값을 예측할 때 현재 상태에서 어떤 변화율을 내야 하는지 학습하는 모델을 만들 수 있습니다.",
+    "en": "A sensor model can learn the rate of change at a given state and use that rate to forecast the next reading."
+  },
+  "numerical-simulation": {
+    "ko": "시뮬레이터로 AI 훈련 자료를 만들 때 시간 간격을 바꾸어도 중요한 무늬가 남는지 시험합니다.",
+    "en": "When simulation generates training data, vary the time step to check that important patterns survive numerical refinement."
+  },
+  "algorithms-complexity": {
+    "ko": "모델 추론을 빠르게 하려면 연산 횟수, 순서 의존성, 메모리 이동 중 무엇이 시간을 잡아먹는지 측정합니다.",
+    "en": "To speed up inference, measure whether arithmetic, sequential dependencies or memory traffic sets the limit."
+  },
+  "discrete-optimization": {
+    "ko": "배송 추천은 일부만 고를 수 있는 경로, 예산, 시간대를 다룹니다. 제안한 경로가 모든 제약을 지키는지 검산합니다.",
+    "en": "A delivery planner picks among discrete routes, budgets and time slots. Check the proposed schedule against each constraint."
+  },
+  "physical-modeling": {
+    "ko": "센서로 학습한 예측기가 단위를 바꿨을 때도 같은 물리적 결과를 내는지 간단한 단위 변환으로 시험합니다.",
+    "en": "Convert sensor units and check that a learned predictor still describes the same physical outcome."
+  },
+  "classical-mechanics": {
+    "ko": "로봇이 예측한 이동 경로를 힘, 운동량, 에너지와 견주면 그럴듯한 그림 속 물리적 오류를 찾을 수 있습니다.",
+    "en": "Compare a robot's predicted trajectory with force, momentum and energy balances to catch errors in a plausible-looking path."
+  },
+  "analytical-mechanics": {
+    "ko": "진자의 다음 상태를 학습할 때 어느 좌표와 보존량을 쓸지 정하면 긴 예측에서 생긴 오차를 진단하기 쉽습니다.",
+    "en": "Choosing coordinates and conserved quantities for a pendulum model helps diagnose drift in long predictions."
+  },
+  "waves-optics": {
+    "ko": "카메라 학습 모델이 만든 가는 줄이 실물인지 판별하려면 렌즈와 픽셀 간격이 그 무늬를 기록할 수 있었는지 봅니다.",
+    "en": "Before trusting fine detail in a reconstructed photo, check whether the lens and pixel spacing could have recorded it."
+  },
+  "electromagnetism": {
+    "ko": "센서 예측 모델의 출력은 센서가 실제로 모으는 전압이나 선속과 비교해야 측정할 수 있는 오차가 됩니다.",
+    "en": "Compare a sensor model's output with the voltage or flux the instrument actually collects to obtain an observable error."
+  },
+  "continuum-physics": {
+    "ko": "유동을 예측하는 AI가 만든 그림을 칸별로 검사해 한 칸에서 사라진 물질이 옆 칸에 들어왔는지 확인할 수 있습니다.",
+    "en": "Check an AI flow forecast cell by cell to see whether matter leaving one cell actually enters its neighbour."
+  },
+  "thermo-statmech": {
+    "ko": "모델이 후보마다 에너지 점수를 줄 때는 부호와 온도를 정한 뒤 전체 가중치로 나누어 선택 확률을 만듭니다.",
+    "en": "An energy-based model turns candidate energies into probabilities by choosing a temperature and normalizing the resulting weights."
+  },
+  "nonequilibrium": {
+    "ko": "센서 분포가 그대로여도 시간 순서에는 흐름이 남을 수 있습니다. 예측기에는 기록 순서를 뒤집은 비교가 단서가 됩니다.",
+    "en": "A steady sensor distribution can hide a directional flow. Comparing forward and reversed records can help evaluate a sequence model."
+  },
+  "quantum-physics": {
+    "ko": "양자 측정 데이터를 학습하는 모델은 검출기의 한 번 출력과 같은 준비를 반복했을 때의 결과 분포를 구별해야 합니다.",
+    "en": "A model trained on quantum measurements must distinguish one detector reading from the distribution over repeated preparations."
+  },
+  "field-multiscale": {
+    "ko": "격자 데이터를 줄여 모델에 넣을 때 작은 칸을 묶기 전후로 어떤 상관과 경계 효과가 보존되는지 비교합니다.",
+    "en": "When downsampling grid data for a model, check which correlations and boundary effects survive grouping the cells."
+  },
+  "relativity": {
+    "ko": "서로 다른 시계의 위치·시각 기록을 합쳐 경로를 추정할 때 기준 좌표계와 시계 보정을 일치시켜야 합니다.",
+    "en": "Combining position-and-time records for a trajectory estimate requires consistent reference frames and clock corrections."
+  },
+  "matter-computation": {
+    "ko": "AI 가속기를 평가할 때 정확도와 함께 작업당 에너지, 메모리 이동, 센서 잡음을 실제 장치에서 측정합니다.",
+    "en": "For an AI accelerator, measure energy per task, memory traffic and sensor noise alongside accuracy on the device."
+  },
+  "learning-theory": {
+    "ko": "훈련 점수와 새 데이터 점수의 차이를 측정해 모델이 예시를 외운 정도와 다른 사례에 적용되는 정도를 살핍니다.",
+    "en": "Comparing training and held-out scores helps investigate how far a fitted rule carries beyond its training examples."
+  },
+  "control-decision": {
+    "ko": "추천이나 로봇 조작은 다음 관측도 바꿉니다. 한 번의 점수뿐 아니라 선택 뒤에 이어질 결과를 계산합니다.",
+    "en": "Recommendations and robot actions change later observations. Evaluate consequences along the sequence as well as the immediate score."
+  },
+  "game-theory": {
+    "ko": "두 학습자가 서로의 정책을 바꾸는 환경에서는 한쪽을 고정한 평가와 둘을 함께 갱신한 결과를 비교합니다.",
+    "en": "When two learners respond to each other, compare evaluations against a fixed partner with outcomes while both partners update."
+  },
+  "statistical-privacy": {
+    "ko": "평가 보고서를 공개하기 전에 한 사람의 기록을 바꾸었을 때 공개 수치나 집단별 결론이 얼마나 달라지는지 살핍니다.",
+    "en": "Before releasing an evaluation, examine how one changed record could affect published scores and conclusions for each group."
+  },
+  "inverse-problems": {
+    "ko": "흐린 영상에서 복원한 두 물체가 모두 센서값을 설명한다면 새로운 각도의 측정이 둘을 구별할 수 있는지 시험합니다.",
+    "en": "If two reconstructions explain a blurred sensor reading, test whether another viewing angle could distinguish them."
+  },
+  "research-methods": {
+    "ko": "새 AI 방법의 개선을 주장할 때 가설, 비교 조건, 실패한 실행까지 남기면 다른 사람이 같은 주장을 시험할 수 있습니다.",
+    "en": "Document the hypothesis, comparison conditions and failed runs so another researcher can test a claimed AI improvement."
+  }
+}

@@ -12,12 +12,14 @@ import { getLearningContent } from '../../src/lib/learning-content';
 import { transferFor } from '../../src/lib/learning-reading-transfer';
 import { sampleValue } from '../../src/lib/learning-sample-values';
 import labelsKo from '../../src/data/learning-guide-labels.ko.json';
+import scenes from '../../src/data/first-reading-scenes.json';
+import firstReadings from '../../src/data/chapter-first-readings.json';
+import applications from '../../src/data/first-reading-applications.json';
 import problems from '../../src/data/reading-domain-problems.json';
 
 const root = 'docs/online-learning/physics-math-for-ai/';
 const reportPath = root + 'reading-edition-coverage.csv';
 const locales = ['ko', 'en'] as const;
-const pilots = new Set(['conditional-probability-independence','gradients','connected-generators-and-legendre-effective-actions']);
 const all = learningPaths.flatMap(pathUnits);
 const order: typeof all = [], done = new Set<string>();
 while (order.length < all.length) {
@@ -73,8 +75,14 @@ const hasClass = (el: DefaultTreeAdapterMap['element'], name: string) =>
 
 async function main() {
   let formulas = 0, labels = 0;
+  const pilots = Object.entries(firstReadings).filter(([, entry]) => 'readingPath' in entry.en).map(([id]) => id);
+  assert.equal(pilots.length, 4);
+  assert.equal(new Set([...Object.keys(scenes), ...pilots]).size, order.length);
+  assert.equal(Object.keys(scenes).length + pilots.length, order.length);
+  assert.deepEqual(Object.keys(applications).sort(), Object.keys(problems).sort());
+  const questions = { ko: new Set<string>(), en: new Set<string>() };
   const counts = {holdout:0, sign:0};
-  const rows: (string|number)[][] = [['order','path','domain','unit','prerequisites','ko opening','en opening','practice source','ko measured quantity','en measured quantity','source cases','guided experiments','transfer prompt (EN)','dedicated pilot','research exercise','verification']];
+  const rows: (string|number)[][] = [['order','path','domain','unit','prerequisites','ko opening','en opening','practice source','ko measured quantity','en measured quantity','source cases','guided experiments','transfer prompt (EN)','opening activity','ko first question','en first question','ko mathematics target','en mathematics target','ko research target','en research target','research exercise','verification']];
   for (const id of order) {
     const unit = learningUnits.find(u=>u.id===id)!;
     const location = learningLocation(id)!;
@@ -120,11 +128,35 @@ async function main() {
         !el.attrs.some(a => a.name === 'open') && el.childNodes.some(c => 'tagName' in c && c.tagName === 'summary')),id);
       assert(solutions.some(el => elements(el).some(child => hasClass(child, 'ai-table-figure'))),id+' workbook graph');
       const ids = new Set(nodes.flatMap(el => el.attrs.filter(a => a.name === 'id').map(a => a.value)));
+      const path = chapter.story?.[l]?.readingPath;
+      assert(path && path.deck.trim(), id + ' missing first-reading introduction');
+      assert(!questions[l].has(path.deck), id + ' repeated first-reading question');
+      questions[l].add(path.deck);
+      assert.notEqual(path.undergrad, path.research, id + ' overlapping reading paths');
+      for (const target of [path.undergrad, path.research]) assert(ids.has(target), id + ' missing reading path ' + target);
+      const story = chapter.story![l]!;
+      assert.equal(story.application, applications[location.domain.id as keyof typeof applications][l]);
+      if (!pilots.includes(id)) {
+        assert.equal(story.scene?.question, path.deck, id);
+        assert(story.scene.answer.trim().length > 12 && story.scene.question.endsWith('?'), id);
+      }
+      const firstReading = path.deck + (story.scene?.answer ?? story.answer) + story.application;
+      if (l === 'en') assert.doesNotMatch(firstReading, /[가-힣]/, id);
+      else assert.match(firstReading, /[가-힣]/, id);
       for (const target of example.rowTargets ?? []) assert(ids.has(target), id + ' missing ' + target);
       const reference = problem.markdown.match(/\]\(#([^\n)]+)\)\s*$/);
       assert(reference && decodeURIComponent(reference[1]) === example.source, id+' workbook reference');
     }
-    rows.push([rows.length,location.path.id,location.domain.id,id,unit.prerequisiteIds.join(' '),chapter.outline.ko[0].title,chapter.outline.en[0].title,cases.en.tex?'formula and plotted points':'matched manuscript column',cases.ko.output,cases.en.output,cases.en.rows.length,learningGuides[id].experiments.length,prompt.question.en,pilots.has(id)?'yes':'',enProblem.kind,'bilingual content, source links and arithmetic verified']);
+    const koPath = chapter.story!.ko!.readingPath!, enPath = chapter.story!.en!.readingPath!;
+    rows.push([
+      rows.length, location.path.id, location.domain.id, id, unit.prerequisiteIds.join(' '),
+      chapter.outline.ko[0].title, chapter.outline.en[0].title,
+      cases.en.tex ? 'formula and plotted points' : 'matched manuscript column',
+      cases.ko.output, cases.en.output, cases.en.rows.length, learningGuides[id].experiments.length, prompt.question.en,
+      pilots.includes(id) ? 'dedicated experiment' : 'chapter data comparison',
+      koPath.deck, enPath.deck, koPath.undergrad, enPath.undergrad, koPath.research, enPath.research,
+      enProblem.kind, 'bilingual content, source links and arithmetic verified',
+    ]);
   }
   assert.equal(done.size,learningUnits.length);
   const csvText=rows.map(r=>r.map(csv).join(',')).join('\n')+'\n';

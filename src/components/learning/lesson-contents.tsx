@@ -4,18 +4,20 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, List } from 'lucide-react';
 import { bookPath } from '@/data/interactive-book';
-import type { LearningHeading } from '@/lib/learning-content';
+import type { FirstReadingPath, LearningHeading } from '@/lib/learning-content';
 
 const wideLayout = '(min-width: 78rem)';
 
-export default function LessonContents({ outline, ko, openingLab }: {
+export default function LessonContents({ outline, ko, readingPath, openingLab }: {
   outline: LearningHeading[];
   ko: boolean;
   openingLab: boolean;
+  readingPath?: FirstReadingPath;
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const [current, setCurrent] = useState('lesson-opening');
   const previousOutline = useRef(outline);
+  const previousPath = useRef(readingPath);
 
   useEffect(() => {
     const element = menu.current;
@@ -31,12 +33,15 @@ export default function LessonContents({ outline, ko, openingLab }: {
     const element = menu.current;
     if (!element) return;
     const previous = previousOutline.current;
+    const priorPath = previousPath.current;
     previousOutline.current = outline;
+    previousPath.current = readingPath;
     if (previous !== outline && location.hash) {
       const index = previous.findIndex(h => '#' + encodeURIComponent(h.id) === location.hash);
       if (index >= 0 && !document.getElementById(previous[index].id)) {
         // Some translations divide the manuscript into a different number of sections.
-        const next = previous.length === outline.length ? outline[index].id : 'theory';
+        const role = (['undergrad', 'research'] as const).find(key => priorPath?.[key] === previous[index].id);
+        const next = role && readingPath ? readingPath[role] : previous.length === outline.length ? outline[index].id : 'theory';
         location.replace('#' + encodeURIComponent(next));
       }
     }
@@ -68,7 +73,7 @@ export default function LessonContents({ outline, ko, openingLab }: {
       resize.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [outline, openingLab]);
+  }, [outline, openingLab, readingPath]);
 
   useEffect(() => {
     const nav = menu.current?.querySelector('nav');

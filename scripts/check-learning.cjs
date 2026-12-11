@@ -165,6 +165,7 @@ const legendreUnit = 'connected-generators-and-legendre-effective-actions';
     const ctx = await context(); const page = await ctx.newPage();
     await go(page, root); await page.screenshot({ path: '.runtime/learning/book-overview-en.png', fullPage: true });
     await go(page, root + 'propositions-implications/');
+    await page.locator('.ai-pilot-extra > summary').click();
     const sample = page.locator('.ai-plate-samples');
     assert.deepEqual(await sample.locator('tbody annotation').allTextContents(), ['0', '3', '1', '2']);
     await page.locator('.ai-chapter-plate a[href="#worked-example"]').click();

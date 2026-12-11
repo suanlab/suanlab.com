@@ -1,8 +1,12 @@
 ## 1. Ask what a small field changes
 
-Imagine a single spin that can read only $s=-1$ or $s=+1$. If the two readings are equally frequent, the mean is zero. If three out of four readings are positive on average, the mean is $(3-1)/4=1/2$. No individual spin ever takes that intermediate value. The frequencies changed.
+Picture a token with a score on each side. One side scores $+1$ and the other $-1$. Four readings of $+1,+1,+1,-1$ add up to two. The average is $\tfrac24=\tfrac12$. You can average half a point even though no individual reading ever scored half a point.
 
-A field $h$ gives positive spins more weight. The ratio of the two weights is $e^{2h}$, so a $3:1$ ratio requires $h=(\log 3)/2$. Now ask the same experiment two ways. Which mean follows from a specified field? Which field produces a **specified mean**? Below, the slope of a log normalizer answers the first question, and a Legendre transform organizes the second.
+Now imagine a tiny physical system with these same two possible readings, a **spin**. A dial at its centre makes the two readings equally likely. Turning it to the right favours the positive reading. In this model we call the dial setting the **field** $h$, and write $m$ for the expected average. If the positive reading has probability $\tfrac34$, the expected score is $(+1)\tfrac34+(-1)\tfrac14=\tfrac12$. Any particular batch of four can still give a different mix.
+
+**Turn the question around.** Where would you set the dial for an average of zero? At the centre, where the two readings are equally likely. For a mean of $\tfrac12$, turn it right until the positive and negative outcomes have odds of $3:1$. The same question arises when adjusting a model with two possible outputs to produce a chosen proportion of each.
+
+To put a number on the dial, this model gives the two outcomes a weight ratio of $e^{2h}$. Odds of $3:1$ therefore need $h=\tfrac12\log 3$. In the next section the slope of a function $W$ gives the mean. The Legendre transform goes a step further and builds a new function $\Gamma$ of the mean. Reading its slope gives back the required field.
 
 ## 2. The connected generating function
 
@@ -27,6 +31,10 @@ $$
 The subtraction removes the contribution from the means. For any direction $v$, $v^\mathsf T\chi v=\operatorname{Var}_h(v\cdot x)$. This proves convexity. Positive density throughout a finite-dimensional Euclidean space makes that variance positive for $v\ne 0$, because the linear observable varies across the support. The fourth derivative in a single direction is the fourth central moment minus three times the variance squared.
 
 ## 4. Trade source coordinates for mean coordinates
+
+We started by finding the dial setting for a given mean. The Legendre transform goes further: it assigns a **new function value** to each slope. To calculate one, switch to a simpler model with the curve $W(h)=h^2/2$. Its slope $m$ equals $h$. Here $m$ is the slope of this new curve, so the range of means for the earlier two-state spin does not apply.
+
+Choose a slope of $m=2$. The vertical gap between the straight line $2h$ through the origin and the curve $W(h)$ is $2h-h^2/2$. At $h=1$ the gap is $2-1/2=1.5$. At $h=2$ it is $4-2=2$, and at $h=3$ it falls back to $6-9/2=1.5$. Could another point give a larger gap? Rewrite it as $2-(h-2)^2/2$. A square is always nonnegative, so the largest gap is exactly two. Record that number as $\Gamma(2)=2$. Repeat for other slopes to build the function $\Gamma$. The symbol $\sup$ below denotes the least upper bound of the possible gaps.
 
 Define the Legendre–Fenchel transform
 

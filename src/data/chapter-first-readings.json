@@ -99,6 +99,46 @@
       "answer": "한 번 던지면 비율은 0이나 1뿐입니다. 독립적으로 많이 던지면 앞뒤의 흔들림이 평균에서 서로 상쇄되는 일이 많아집니다. 이것이 평균의 집중입니다."
     }
   },
+  "conditional-probability-independence": {
+    "ko": {
+      "question": "사진 앱이 사진 세 장에 ‘고양이’ 표시를 붙였습니다. 직접 보니 표시된 세 장 중 두 장에 고양이가 있고, 앨범 전체에는 고양이 사진이 네 장입니다. 표시된 사진에 실제 고양이가 있을 확률과 앱이 고양이 사진을 찾아낸 비율은 각각 얼마일까요?",
+      "answer": "먼저 표시된 세 장을 펼치면 고양이가 두 장이므로 $2/3$입니다. 실제 고양이 사진 네 장을 펼치면 표시가 있는 것은 두 장이므로 $2/4=1/2$입니다. 분수를 쓰기 전에 어느 묶음에서 고르는지 말해 보세요.",
+      "readingPath": {
+        "deck": "표시된 메일을 하나 골라 엽니다. 그 안에 스팸이 있을 확률과 필터가 스팸을 찾아낼 확률은 어떻게 다를까요?",
+        "undergrad": "조건-방향을-뒤집는-bayes",
+        "research": "받은편지함이-바뀌면"
+      }
+    },
+    "en": {
+      "question": "A photo app tags three pictures as cats. Two of the tagged pictures really show cats, and the album contains four cat pictures in all. How reliable is a tag, and how much of the cat collection did the app find?",
+      "answer": "Lay out the three tagged pictures first. Two show cats, so the first answer is $2/3$. Lay out the four actual cat pictures and two have tags, so the second answer is $2/4=1/2$. Name the pile you are choosing from before writing either fraction.",
+      "readingPath": {
+        "deck": "Open one flagged email. How does the chance that it is spam differ from the chance that the filter catches a spam message?",
+        "undergrad": "reverse-the-conditional-with-bayes",
+        "research": "moving-the-filter-to-another-inbox"
+      }
+    }
+  },
+  "connected-generators-and-legendre-effective-actions": {
+    "ko": {
+      "question": "이번에는 목표 평균이 음의 반 점입니다. 양수와 음수 중 어느 쪽이 더 자주 나와야 하고, 손잡이는 가운데에서 어느 쪽으로 돌려야 할까요?",
+      "answer": "음수가 네 번 중 세 번꼴이면 평균은 $(1-3)/4=-1/2$입니다. 양수를 더 드물게 하려면 손잡이를 왼쪽으로 돌립니다. 목표 평균을 먼저 맞춘 뒤 외부장 모드로 바꿔도 두 상태의 확률은 같습니다.",
+      "readingPath": {
+        "deck": "한 번 읽을 때 점수는 +1 또는 −1입니다. 평균 반 점을 만들려면 어느 쪽이 얼마나 자주 나와야 할까요?",
+        "undergrad": "4-외부장-좌표를-평균-좌표로-바꾸기",
+        "research": "7-제한-자유에너지와-볼록-유효작용"
+      }
+    },
+    "en": {
+      "question": "This time you want a mean of minus half a point. Which score should appear more often, and which way should you turn the dial from the centre?",
+      "answer": "If three in four readings are negative on average, the mean is $(1-3)/4=-1/2$. Turn left to make positive readings rarer. Set that target mean and switch back to field mode. Both probabilities stay the same.",
+      "readingPath": {
+        "deck": "Each reading scores +1 or −1. To average half a point, which outcome should appear more often, and by how much?",
+        "undergrad": "4-trade-source-coordinates-for-mean-coordinates",
+        "research": "7-constrained-free-energy-and-convex-effective-action"
+      }
+    }
+  },
   "counting-permutations": {
     "en": {
       "question": "Choose two of three people. Is Mina presenting with Jun taking notes a different outcome from Jun presenting with Mina taking notes?",
@@ -199,16 +239,26 @@
   },
   "gradients": {
     "en": {
-      "question": "In fog, one small step east takes you sharply uphill. The same step north takes you slightly uphill. Where would you first look for a way down?",
-      "answer": "Try a small step west. Combining the slopes in both directions gives the steepest local descent. You still have to choose how long a step to take.",
+      "question": "A delivery took 20 minutes. The original estimate was 17. Which new estimate gives the smaller squared error, 18 minutes or 25?",
+      "answer": "The starting loss is $(17-20)^2=9$. At 18 minutes it is $(18-20)^2=4$. At 25 minutes it is $(25-20)^2=25$. Both moves increased the estimate, but the longer move went so far past the target that its error grew.",
       "heading": "Lower the loss in one step",
-      "example": "Suppose the target is zero and the prediction is two. The squared error is $2^2=4$. Lowering the prediction to one reduces it to $1^2=1$. Move too far in that same direction, to $-3$, and the squared error rises to nine. Choosing a downhill direction and choosing a step length are separate decisions."
+      "example": "Your bus took ten minutes. A twelve-minute estimate is two minutes too long and an eight-minute estimate is two minutes too short. Both score a loss of $2^2=4$. The score tells you the size of the miss but leaves the direction of the correction open. Increase each estimate by one minute. At thirteen minutes the loss rises to nine, while at nine minutes it falls to one.",
+      "readingPath": {
+        "deck": "Adjust a bus arrival estimate by one minute. If its score improves, will a longer move in the same direction help again?",
+        "undergrad": "a-partial-derivative-asks-about-one-direction",
+        "research": "why-is-there-a-learning-rate-boundary"
+      }
     },
     "ko": {
-      "question": "안개 낀 언덕에서 동쪽으로 한 발 가니 높이가 크게 오르고, 북쪽으로 한 발 가니 조금 올랐습니다. 내려가려면 어느 쪽을 먼저 살펴볼까요?",
-      "answer": "서쪽으로 조금 가 보면 높이가 낮아질 것으로 예상할 수 있습니다. 두 방향의 기울기를 함께 쓰면 그 자리에서 가장 가파르게 내려가는 방향도 찾을 수 있습니다. 얼마나 크게 내디딜지는 별도로 정합니다.",
+      "question": "실제 배달에 20분이 걸렸고 처음 예측은 17분이었습니다. 예측을 18분 또는 25분으로 바꾼다면 어느 쪽의 제곱 오차가 작을까요?",
+      "answer": "처음 손실은 $(17-20)^2=9$입니다. 18분을 고르면 $(18-20)^2=4$, 25분을 고르면 $(25-20)^2=25$입니다. 둘 다 큰 숫자 쪽으로 움직였지만 목표를 지나 멀리 간 쪽은 처음보다 오차가 커졌습니다.",
       "heading": "손실을 한 걸음 줄이기",
-      "example": "모형이 맞히려는 수는 0이고 지금 예측은 2라고 합시다. 오차를 제곱한 손실은 $2^2=4$입니다. 예측을 1로 바꾸면 손실은 $1^2=1$로 줄지만, 같은 방향으로 너무 멀리 가서 예측이 $-3$이 되면 손실은 9로 커집니다. 내리막 방향을 고르는 일과 보폭을 고르는 일이 따로 필요한 이유입니다."
+      "example": "버스를 실제로 10분 기다렸습니다. 12분 예측은 2분 길고 8분 예측은 2분 짧습니다. 둘 다 손실은 $2^2=4$입니다. 손실만 알면 얼마나 빗나갔는지는 알지만 어느 쪽으로 고쳐야 할지는 알 수 없습니다. 두 예측을 각각 1분씩 늘렸을 때의 손실을 비교해 보세요. 13분에서는 9로 커지고, 9분에서는 1로 줄어듭니다.",
+      "readingPath": {
+        "deck": "버스 도착 예측을 1분 고쳐 보세요. 점수가 좋아진 방향으로 더 멀리 움직여도 계속 좋아질까요?",
+        "undergrad": "편미분은-한-방향씩-물어보는-질문",
+        "research": "왜-학습률에-경계가-생길까"
+      }
     }
   },
   "groups-rings-fields": {
@@ -639,12 +689,22 @@
   },
   "vectors-and-forces": {
     "en": {
-      "question": "Two people push a box equally hard in opposite directions. Which way will it speed up?",
-      "answer": "The pushes cancel. To add forces, draw each push as an arrow and keep track of both its length and its direction."
+      "question": "A courier leaves the shop and walks six metres north, then eight metres east. How far did they walk, and how far are they from the shop in a straight line?",
+      "answer": "The route is $6+8=14$ metres long. The two directions meet at a right angle, so the straight distance squared is $6^2+8^2=100$ and the distance is ten metres. The displacement points eight metres east and six metres north.",
+      "readingPath": {
+        "deck": "Turn a corner on a map. The length of your walk and the arrow from your starting point answer different questions.",
+        "undergrad": "add-the-components",
+        "research": "can-changing-a-scale-change-the-nearest-neighbour"
+      }
     },
     "ko": {
-      "question": "바닥에 선 상자를 오른쪽으로 밀면서 왼쪽으로도 같은 힘으로 밀면 어느 쪽으로 더 빨라질까요?",
-      "answer": "두 힘의 크기가 같고 방향이 반대라면 서로 상쇄됩니다. 힘을 더할 때에는 화살표의 길이와 방향을 함께 보아야 합니다."
+      "question": "가게에서 출발한 배달원이 북쪽으로 6미터, 동쪽으로 8미터 걸었습니다. 이동 경로의 길이와 가게에서 본 배달원까지의 곧은 거리는 각각 얼마일까요?",
+      "answer": "걸은 길이는 $6+8=14$미터입니다. 두 방향이 직각이므로 곧은 거리의 제곱은 $6^2+8^2=100$이고 거리는 10미터입니다. 도착점을 가리키는 변위는 동쪽 8미터, 북쪽 6미터입니다.",
+      "readingPath": {
+        "deck": "지도 위에서 모퉁이를 돌아 보세요. 걸은 길과 출발점에서 그은 화살표는 서로 다른 질문에 답합니다.",
+        "undergrad": "성분으로-더하기",
+        "research": "자릿수가-바뀌면-가장-가까운-이웃도-바뀔까"
+      }
     }
   }
 }
