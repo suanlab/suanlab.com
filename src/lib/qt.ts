@@ -223,6 +223,10 @@ function parseQTContent(filename: string, content: string): QTEntry {
     const line = lines[i];
 
     if (refPattern.test(line)) {
+      // An emphasized reference is also a visible caption below the verses.
+      if (!pastReference && inVerses && line.trim() === `*(${bibleReference})*`) {
+        verseLines.push(line);
+      }
       pastReference = true;
       continue;
     }
