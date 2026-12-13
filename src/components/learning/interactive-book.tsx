@@ -262,6 +262,7 @@ import ManuscriptScenes from './manuscript-scenes';
 import DomainVisualExample from './domain-visual-example';
 import ShearScene from './shear-scene';
 import { FirstReadingComparison } from './first-reading-comparison';
+import { SceneEntry } from './campus-robot/scene-entry';
 import { ReadingTrails } from './reading-trails';
 import CurriculumMap from './curriculum-map';
 import InteractiveLab from './interactive-lab';
@@ -299,7 +300,7 @@ export function InteractiveBookLibrary() {
   const {language}=useLanguage();
   return <div className="ai-book" lang={language}>
     <PageHeader title="Interactive Book" subtitle={language==='ko'?'시각화와 실험으로 개념을 탐구하는 교재':'Explore concepts through visualizations and experiments'} breadcrumbs={[{label:'Book',href:'/book/'},{label:'Interactive Book'}]} />
-    <section className="py-16 md:py-20"><div className="container ai-book-wrap"><InteractiveBookEntry /></div></section>
+    <section className="py-16 md:py-20"><div className="container ai-book-wrap"><InteractiveBookEntry /><SceneEntry language={language} /></div></section>
   </div>;
 }
 export function InteractiveBookOverview() {
@@ -314,6 +315,7 @@ export function InteractiveBookOverview() {
         </div>
         <div className="ai-hero-art"><BookArt kind={learningUnits[0].id}/></div>
       </header>
+      <SceneEntry language={language} />
       <ReadingTrails language={language} />
       <CurriculumMap/>
     </div>

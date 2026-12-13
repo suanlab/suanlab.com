@@ -21,7 +21,7 @@
     "qt:register": "tsx scripts/register-qt-slugs.ts",
     "preview": "node scripts/preview.cjs",
     "check:language": "node scripts/check-language.cjs",
-    "check:learning": "node scripts/check-learning.cjs && node scripts/learning/check-reading-interactions.cjs",
+    "check:learning": "node scripts/check-learning.cjs && node scripts/learning/check-reading-interactions.cjs && node scripts/learning/check-campus-robot.cjs",
     "check:reading-edition": "tsx scripts/learning/check-reading-edition.ts",
     "check:graph-motion": "node scripts/learning/check-graph-motion.mjs",
     "check:foundations": "node scripts/check-foundations.cjs",
