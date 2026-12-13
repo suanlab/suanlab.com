@@ -232,12 +232,12 @@ function parseQTContent(filename: string, content: string): QTEntry {
       if (/^\d+\.?\s/.test(line.trim())) {
         inVerses = true;
         verseLines.push(line);
-      } else if (inVerses && line.trim()) {
+      } else if (inVerses) {
         verseLines.push(line);
       }
     } else {
       // After reference, it's reflection
-      if (line.trim() && line.trim() !== 'Suan Lee') {
+      if (line.trim() !== 'Suan Lee') {
         reflectionLines.push(line);
       }
     }
@@ -251,8 +251,8 @@ function parseQTContent(filename: string, content: string): QTEntry {
     chapter,
     verses,
     bibleReference,
-    content: verseLines.join('\n'),
-    reflection: reflectionLines.join('\n'),
+    content: verseLines.join('\n').trim(),
+    reflection: reflectionLines.join('\n').trim(),
   };
 }
 

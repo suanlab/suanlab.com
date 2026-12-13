@@ -1,0 +1,91 @@
+.passage,
+.reflection {
+  color: hsl(var(--foreground));
+  font-size: clamp(1rem, 0.97rem + 0.28vw, 1.125rem);
+  line-height: 1.9;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.passage ol {
+  margin: 0;
+  padding-inline-start: 2em;
+  list-style: decimal;
+}
+
+.passage li {
+  padding-inline-start: 0.35em;
+}
+
+.passage li + li {
+  margin-top: 0.65em;
+}
+
+.passage li::marker {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.85em;
+  font-family: system-ui, sans-serif;
+  font-weight: 650;
+}
+
+.passage > ol + p {
+  margin-top: 1.25rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  font: 0.875rem/1.65 system-ui, sans-serif;
+}
+
+.passage > ol + p em {
+  font-style: normal;
+}
+
+.reflection p + p,
+.reflection ul,
+.reflection ol {
+  margin-top: 0.9em;
+}
+
+.reflection h2,
+.reflection h3 {
+  margin: 2em 0 0.65em;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.reflection h2 {
+  font-size: 1.22em;
+}
+
+.reflection h3 {
+  font-size: 1.1em;
+}
+
+.reflection > :first-child {
+  margin-top: 0;
+}
+
+.reflection blockquote {
+  margin: 1.1em 0;
+  padding: 0.8em 1em;
+  border-inline-start: 3px solid hsl(var(--muted-foreground));
+  border-radius: 0 0.45rem 0.45rem 0;
+  background: hsl(var(--muted) / 0.65);
+  font-style: normal;
+}
+
+.reflection ul,
+.reflection ol {
+  padding-inline-start: 1.45em;
+}
+
+.reflection ul { list-style: disc; }
+.reflection ol { list-style: decimal; }
+.reflection li + li { margin-top: 0.35em; }
+
+.passage a,
+.reflection a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

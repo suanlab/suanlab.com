@@ -1,3 +1,4 @@
+import styles from './reading.module.css';
 import SourceText from '@/components/source-text';
 import LocalizedContent, { OriginalLanguageNotice } from '@/components/localized-content';
 import { site } from '@/config/site';
@@ -112,13 +113,13 @@ export default async function QTEntryPage({ params }: Props) {
         {/* Bible Verses */}
         {entry.contentHtml && (
           <Card className="mb-8 bg-amber-50/50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-7">
               <div className="flex items-center gap-2 mb-4 text-amber-700 dark:text-amber-400">
                 <BookOpen className="h-5 w-5" />
                 <h2 className="font-semibold">본문 말씀</h2>
               </div>
               <div
-                className="prose prose-amber dark:prose-invert max-w-none leading-relaxed font-serif"
+                className={`${styles.passage} prose prose-amber dark:prose-invert max-w-none font-serif`}
                 lang="ko" data-original-language="ko" dangerouslySetInnerHTML={{ __html: entry.contentHtml }}
               />
             </CardContent>
@@ -127,13 +128,13 @@ export default async function QTEntryPage({ params }: Props) {
 
         {/* Reflection */}
         <Card className="mb-12">
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-7">
             <div className="flex items-center gap-2 mb-4 text-primary">
               <span className="text-lg">✍️</span>
               <h2 className="font-semibold">묵상</h2>
             </div>
             <div
-              className="prose prose-lg dark:prose-invert max-w-none leading-relaxed"
+              className={`${styles.reflection} prose dark:prose-invert max-w-none`}
               lang="ko" data-original-language="ko" dangerouslySetInnerHTML={{ __html: entry.reflectionHtml }}
             />
           </CardContent>
