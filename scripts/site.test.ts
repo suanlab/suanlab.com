@@ -213,13 +213,13 @@ test('homepage shows selected conference collections and keeps IEEE BigData dist
   const pinnbench = groups.find(g => g.id === 'neurips-2026')!.papers[0].publication;
   assert.equal(pinnbench.title, 'PINNBench: A Benchmark for Training Policy Selection in Hybrid PINN-Operator Solvers');
   assert.equal(pinnbench.authors, 'Suan Lee, Namhyeon Kim, and Dongmin Jin');
-  assert.equal(pinnbench.status, 'accepted');
+  assert.equal(pinnbench.status, undefined);
   const bigdata = groups.find(g => g.id === 'ieee-bigdata-2026')!;
   assert.equal(bigdata.papers.length, 1);
   const urbanReplay = bigdata.papers[0].publication;
   assert.equal(urbanReplay.title, 'UrbanReplayBench: Availability-Aware Runtime Evidence Verification for LLM-Planned Urban Data Systems');
   assert.equal(urbanReplay.authors, 'Su Ung Kim and Suan Lee');
-  assert.equal(urbanReplay.status, 'accepted');
+  assert.equal(urbanReplay.status, undefined);
   assert.ok(!groups.some(g => g.id === 'ieee-bigdata-2020'));
   assert.ok(groups.filter(g => g.conference.id === 'ieee-bigdata').every(g => g.papers.every(p => !/BigComp|Smart Computing/i.test(p.publication.venue))));
 });

@@ -13,6 +13,7 @@ export interface Publication {
   badge?: string;
   impact?: string;
   status?: 'accepted';
+  presentation?: 'Oral';
 }
 
 const typeLabels: Record<PublicationType, string> = {
@@ -344,8 +345,7 @@ export const publications: Publication[] = [
     "authors": "Su Ung Kim and Suan Lee",
     "venue": "2026 IEEE International Conference on Big Data (IEEE BigData 2026)",
     "date": "December 2026",
-    "badge": "IEEE BigData 2026",
-    "status": "accepted"
+    "badge": "IEEE BigData 2026"
   },
   {
     "id": 657,
@@ -354,8 +354,7 @@ export const publications: Publication[] = [
     "authors": "Suan Lee, Namhyeon Kim, and Dongmin Jin",
     "venue": "Conference on Neural Information Processing Systems (NeurIPS 2026)",
     "date": "December 2026",
-    "badge": "NeurIPS 2026",
-    "status": "accepted"
+    "badge": "NeurIPS 2026"
   },
   {
     "id": 648,
@@ -375,6 +374,7 @@ export const publications: Publication[] = [
     "venue": "Asian Conference on Computer Vision (ACCV 2026)",
     "date": "December 2026",
     "badge": "ACCV 2026",
+    "presentation": "Oral",
     "keywords": "text-to-image; evaluation; claim-level reporting; audit"
   },
   {
@@ -395,6 +395,7 @@ export const publications: Publication[] = [
     "venue": "Asian Conference on Computer Vision (ACCV 2026)",
     "date": "December 2026",
     "badge": "ACCV 2026",
+    "presentation": "Oral",
     "keywords": "binding problem; cross-attention; MM-DiT; diffusion; interpretability"
   },
   {

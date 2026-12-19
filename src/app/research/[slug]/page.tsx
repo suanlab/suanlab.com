@@ -375,13 +375,14 @@ export default function ResearchDetailPage({ params }: { params: { slug: string 
                                 <Badge variant="outline" className="shrink-0 text-xs">{pub.badge}</Badge>
                               )}
                               <div className="flex-1 min-w-0">
-                                <p className="font-medium text-sm leading-relaxed">
+                                <div className="font-medium text-sm leading-relaxed">
                                   {pub.url ? (
                                     <a href={pub.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline">
                                       <SourceText text={pub.title} />
                                     </a>
                                   ) : <SourceText text={pub.title} />}
-                                </p>
+                                  {pub.presentation && <Badge variant="outline" className="ml-2 text-xs">{pub.presentation}</Badge>}
+                                </div>
                                 <p className="text-xs text-muted-foreground mt-1"><SourceText text={pub.authors} /></p>
                                 <p className="text-xs text-muted-foreground"><SourceText text={pub.venue} />, {pub.date}</p>
                               </div>

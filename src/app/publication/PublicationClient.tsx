@@ -222,6 +222,7 @@ export default function PublicationClient({
                         </Badge>
                       )}
                       {pub.status === 'accepted' && <Badge variant="outline" className="text-xs">Accepted</Badge>}
+                      {pub.presentation && <Badge variant="outline" className="text-xs">{pub.presentation}</Badge>}
                       {pub.impact && (
                         <Badge
                           variant="outline"

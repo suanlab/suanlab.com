@@ -28,9 +28,9 @@ export const projects: Project[] = [
     "title": "지휘결심 지원 및 가상 시뮬레이션을 위한 온톨로지 및 에이전트 개발",
     "organization": "㈜네비웍스",
     "program": "연구용역과제",
-    "period": "2025.10.01-2026.03.31",
-    "budget": "55,000,000",
-    "completed": false,
+    "period": "2025.10.01-2026.12.31",
+    "budget": "60,000,000",
+    "completed": true,
     "items": [
       "지휘결심 지원 온톨로지 개발",
       "가상 시뮬레이션 에이전트 개발"

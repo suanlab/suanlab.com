@@ -90,6 +90,7 @@ export function HomepageContent({
                     {group.papers.map(({ publication, track }) => <li key={publication.id} data-publication-id={publication.id} className="py-3 first:pt-0">
                       {(track === 'findings' || group.papers.some(paper => paper.track === 'findings')) && <Badge variant="outline" className="mb-2 text-xs">{track === 'findings' ? 'Findings' : 'Main'}</Badge>}
                       {publication.status === 'accepted' && <Badge variant="outline" className="mb-2 text-xs">Accepted</Badge>}
+                      {publication.presentation && <Badge variant="outline" className="mb-2 text-xs">{publication.presentation}</Badge>}
                       <Link href={`/publication/#publication-${publication.id}`} className="block text-sm font-medium leading-6 hover:text-primary hover:underline">{publication.title}</Link>
                     </li>)}
                   </ul>
