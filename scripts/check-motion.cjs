@@ -77,7 +77,13 @@ const base = process.env.SUANLAB_TEST_BASE || 'http://127.0.0.1:4175';
     await go(page, '/suan/');
     await page.getByRole('img', { name: 'Visited countries world map', exact: true }).waitFor();
     const select = page.getByRole('combobox', { name: 'Trip / conference route', exact: true });
-    assert.equal(await select.inputValue(), '39');
+    assert.equal(await select.evaluate(node => node.selectedIndex), 0);
+    await select.selectOption('43'); // KSC 2026, Gyeongju
+    assert.equal(await page.locator('.map-pin-halo').count(), 1);
+    assert.equal(await page.locator('.map-route').count(), 0);
+    assert.match(await page.locator('.visited-map p').innerText(), /South Korea/);
+    await select.selectOption('39'); // UAI 2026, Netherlands and Belgium
+    assert.match(await page.locator('.visited-map p').innerText(), /Netherlands → Belgium/);
     assert.equal(await page.locator('.map-route').count(), 1);
     await select.selectOption('35');
     assert.equal(await page.locator('.map-route').count(), 0);

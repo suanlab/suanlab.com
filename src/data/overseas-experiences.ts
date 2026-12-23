@@ -8,6 +8,10 @@ export interface OverseasExperience {
 }
 
 export const overseasExperiences: OverseasExperience[] = [
+  { id: 43, purpose: 'KSC 2026', countries: ['한국'], cities: '경주', period: '2026.12', year: 2026 },
+  { id: 42, purpose: 'ACCV 2026', countries: ['일본'], cities: '오사카', period: '2026.12', year: 2026 },
+  { id: 41, purpose: 'NeurIPS 2026', countries: ['호주'], cities: '시드니', period: '2026.12', year: 2026 },
+  { id: 40, purpose: 'ICDM 2026', countries: ['중국'], cities: '선양', period: '2026.11', year: 2026 },
   { id: 39, purpose: 'UAI 2026', countries: ['네덜란드', '벨기에'], cities: '암스테르담, 로테르담, 안트베르펜, 헨트, 브뤼허, 브뤼셀', period: '2026.08', year: 2026 },
   { id: 38, purpose: 'KDD 2026', countries: ['한국'], cities: '제주도', period: '2026.08', year: 2026 },
   { id: 33, purpose: '캐나다 횡단 여행', countries: ['캐나다'], cities: '토론토, 몬트리올, 퀘벡, 캘거리, 밴프, 재스퍼, 벤쿠버, 빅토리아', period: '2026.07', year: 2026 },
@@ -52,6 +56,7 @@ export const overseasExperiences: OverseasExperience[] = [
 export const visitedCountries = [
   { name: '미국', code: 'US', iso: '840', flag: '🇺🇸', continent: 'America' },
   { name: '캐나다', code: 'CA', iso: '124', flag: '🇨🇦', continent: 'America' },
+  { name: '한국', code: 'KR', iso: '410', flag: '🇰🇷', continent: 'Asia' },
   { name: '일본', code: 'JP', iso: '392', flag: '🇯🇵', continent: 'Asia' },
   { name: '중국', code: 'CN', iso: '156', flag: '🇨🇳', continent: 'Asia' },
   { name: '태국', code: 'TH', iso: '764', flag: '🇹🇭', continent: 'Asia' },

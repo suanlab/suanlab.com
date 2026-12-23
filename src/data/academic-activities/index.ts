@@ -17,6 +17,11 @@ export interface AdvisoryActivity {
 // 국내외 학회, 워크샵, 포럼 활동
 export const academicActivities: AcademicActivity[] = [
   // 2026
+  { id: 58, period: '2026.12.21-23', organization: '2026 한국소프트웨어종합학술대회 (KSC 2026)', role: '참가', category: 'conference' },
+  { id: 57, period: '2026.12.14-18', organization: 'ACCV 2026', role: '참가', category: 'conference' },
+  { id: 56, period: '2026.12.06-12', organization: 'NeurIPS 2026', role: '참가', category: 'conference' },
+  { id: 55, period: '2026.11.12-15', organization: 'ICDM 2026', role: '참가', category: 'conference' },
+  { id: 54, period: '2026.08.17-21', organization: 'UAI 2026', role: '참가', category: 'conference' },
   { id: 1, period: '2026.08.09-13', organization: 'KDD 2026', role: 'Web Chair', category: 'conference' },
   { id: 2, period: '2026.06.23-26', organization: '2026 한국컴퓨터종합학술대회 (KCC 2026)', role: '평가위원', category: 'conference' },
   { id: 3, period: '2026.04.27-30', organization: 'DASFAA 2026', role: 'Web Chair', category: 'conference' },

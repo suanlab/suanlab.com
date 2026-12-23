@@ -173,7 +173,7 @@ export function VisitedCountriesMap() {
 
       <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">{language === 'ko'
         ? `${trip?.countries.join(' → ') ?? ''} · 국가 위치를 잇는 개략 경로입니다.`
-        : `${trip?.countries.join(' → ') ?? ''} · Schematic connections between country locations.`}</p>
+        : `${trip?.countries.map(displayText).join(' → ') ?? ''} · Schematic connections between country locations.`}</p>
 
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
         {Object.entries(CONTINENT_FILL).map(([c, color]) => (
