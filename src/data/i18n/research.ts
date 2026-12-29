@@ -1,5 +1,6 @@
 // Exact source-text keys keep translations independent of record order.
 export const researchEnglish: Record<string, string> = {
+  "데이터 사이언스와 초지능을 향한 연구": "Data Science and Superintelligence",
   "연구 분야": "Research Areas",
   "연구 과정": "Research process",
   "분산 처리 · 실시간 데이터 분석": "Distributed systems · Streaming",

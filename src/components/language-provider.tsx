@@ -176,7 +176,7 @@ const translations = {
     'nav.contact': 'Contact',
 
     'pageheader.suan.subtitle': 'Prof. Suan Lee Profile',
-    'pageheader.research.subtitle': 'Data Science and Superintelligence',
+    'pageheader.research.subtitle': 'Research in Data Science and Superintelligence',
     'pageheader.project.subtitle': 'Research and Industry Projects',
     'pageheader.publication.subtitle': 'Academic Publications',
     'pageheader.blog.subtitle': 'Data Science, AI, and Deep Learning',

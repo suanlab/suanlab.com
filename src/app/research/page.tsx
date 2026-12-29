@@ -39,7 +39,7 @@ export default function ResearchPage() {
       <PageHeader
         compact
         title="Research"
-        subtitleKey="pageheader.research.subtitle"
+        subtitle="데이터 사이언스와 초지능을 향한 연구"
         breadcrumbs={[{ label: 'Research' }]}
       />
 
