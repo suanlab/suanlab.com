@@ -57,7 +57,7 @@ test('Curated research and project descriptions have complete English translatio
   for (const project of projects) for (const text of [project.title, ...project.items]) {
     assert.ok(!korean.test(englishText(text, projectEnglish)), `Project ${project.id}: ${text}`);
   }
-  for (const area of researchAreas) for (const text of area.overview.split('\n\n')) {
+  for (const area of researchAreas) for (const text of [area.titleKo, area.highlights, ...area.overview.split('\n\n')]) {
     assert.ok(!korean.test(englishText(text, researchEnglish)), `Research ${area.slug}: ${text}`);
   }
   for (const course of courses) assert.ok(!korean.test(englishText(course.title, courseEnglish)), course.title);

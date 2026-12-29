@@ -20,6 +20,7 @@ main button[aria-pressed] { transition: background-color var(--motion-fast), bor
 }
 .research-story { background-image: radial-gradient(ellipse at 10% 15%, hsl(var(--primary) / .06), transparent 65%); }
 .story-step { scroll-margin-top: 7rem; transition: border-color var(--motion-layout), background-color var(--motion-layout); }
+.research-story[data-research-story="full"] .story-step { scroll-margin-block: max(5rem, 50vh - 3rem); }
 .story-step[data-active="true"] { border-color: hsl(var(--primary) / .5); background: hsl(var(--primary) / .04); }
 .story-node, .story-edge { transition: opacity var(--motion-layout), stroke-dashoffset var(--motion-enter) var(--motion-ease), fill var(--motion-layout); }
 .story-signal { animation: story-signal 3s linear infinite; }
@@ -52,6 +53,5 @@ main button[aria-pressed] { transition: background-color var(--motion-fast), bor
   .motion-card, .motion-button, .story-node, .story-edge, .story-step { transition: none !important; transform: none !important; }
 }
 @media print {
-  .research-story .sticky { position: static; }
   .story-signal, .map-route-signal, .map-pin-halo, .research-particle { display: none; }
 }

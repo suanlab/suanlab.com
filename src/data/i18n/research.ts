@@ -1,5 +1,14 @@
 // Exact source-text keys keep translations independent of record order.
 export const researchEnglish: Record<string, string> = {
+  "연구 분야": "Research Areas",
+  "연구 과정": "Research process",
+  "분산 처리 · 실시간 데이터 분석": "Distributed systems · Streaming",
+  "시계열 예측 · 이상 탐지": "Time series · Anomaly detection",
+  "Text-to-SQL · 검색 증강 생성": "Text-to-SQL · RAG",
+  "객체 추적 · 행동 인식": "Object tracking · Action recognition",
+  "지식 그래프 · 텐서 분해": "Knowledge graphs · Tensor factorization",
+  "실내 측위 · 군중 동선 분석": "Indoor positioning · Crowd flow",
+  "음성 합성 · 화자 인식": "Speech synthesis · Speaker ID",
   "데이터과학 & 빅데이터": "Data Science & Big Data",
   "데이터 과학은 대규모 데이터에서 의미 있는 통찰을 추출하는 융합 학문입니다. 본 연구실에서는 빅데이터 플랫폼 설계 및 구축, 분산 처리 시스템, 데이터 웨어하우스, OLAP(Online Analytical Processing), 데이터 마이닝 등 데이터 과학의 핵심 분야를 연구합니다.": "Data science is an interdisciplinary field that extracts meaningful insights from large datasets. Our lab studies big data platform design, distributed processing, data warehouses, online analytical processing (OLAP), and data mining.",
   "특히 Hadoop, Spark 기반의 대규모 분산 처리 시스템과 실시간 스트림 데이터 처리 엔진 개발에 17년 이상의 연구 경험을 보유하고 있으며, 인메모리 데이터베이스 엔진 개발 경력도 갖추고 있습니다.": "Our experience includes more than 17 years of research on Hadoop- and Spark-based distributed processing and real-time streaming engines, as well as the development of in-memory database engines.",

@@ -46,42 +46,94 @@ export function ResearchStory({ compact = false }: { compact?: boolean }) {
   const running = useSceneActivity(ref);
   useEffect(() => {
     if (compact || !ref.current || !('IntersectionObserver' in window)) return;
+    // Several steps fit on screen together. Only highlight the step crossing the middle.
     const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      const visible = entries.find(entry => entry.isIntersecting);
       if (visible) setActive(Number((visible.target as HTMLElement).dataset.storyStep));
-    }, { rootMargin: '-20% 0px -35% 0px', threshold: [0, .25, .5, .75] });
+    }, { rootMargin: '-49.75% 0px -49.75%' });
     ref.current.querySelectorAll('[data-story-step]').forEach(step => observer.observe(step));
     return () => observer.disconnect();
   }, [compact]);
-  const prefix = compact ? 'home-process' : 'research-process';
-  return <section ref={ref} data-motion={running ? 'running' : 'paused'} data-research-story={compact ? 'compact' : 'full'} aria-labelledby={`${prefix}-title`} className="research-story border-b py-16 md:py-20">
+
+  if (!compact) {
+    return (
+      <section ref={ref} id="research-process" aria-labelledby="research-process-title" data-research-story="full"
+        data-motion={running ? 'running' : 'paused'} className="research-story scroll-mt-[max(4rem,50vh-13rem)] border-y py-7 md:py-9 lg:scroll-mt-[max(4rem,50vh-9rem)]">
+        <div className="container max-sm:px-5">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
+            <h2 id="research-process-title" className="text-2xl font-bold tracking-tight md:text-3xl">
+              {language === 'ko' ? '연구 과정' : 'Research process'}
+            </h2>
+            <div className="flex gap-4 text-sm font-medium text-primary sm:gap-6">
+              <Link href="/project/" className="inline-flex items-center gap-1 py-2 hover:underline">
+                {language === 'ko' ? '프로젝트' : 'Projects'}<ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+              <Link href="/publication/" className="inline-flex items-center gap-1 py-2 hover:underline">
+                {language === 'ko' ? '논문' : 'Publications'}<ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          <div className="grid items-center gap-4 lg:grid-cols-[2fr_3fr] lg:gap-8">
+            <div>
+              <div className="mx-auto hidden max-w-sm lg:block">
+                <ProcessGraphic active={active} />
+              </div>
+              <nav aria-label={language === 'ko' ? '연구 단계' : 'Research stages'}
+                className="mx-auto flex max-w-sm items-center justify-between border-b">
+                {stages.map((stage, index) => (
+                  <a key={stage.id} href={`#research-process-${stage.id}`}
+                    onClick={() => setActive(index)} aria-current={active === index ? 'step' : undefined}
+                    className="-mb-px border-b-2 border-transparent px-1 py-3 font-mono text-xs font-medium tracking-wide text-muted-foreground hover:text-primary aria-[current=step]:border-primary aria-[current=step]:text-primary sm:px-3">
+                    {stage.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <div className="space-y-2.5">
+              {stages.map((stage, index) => (
+                <article key={stage.id} id={`research-process-${stage.id}`} data-story-step={index}
+                  data-active={active === index} data-motion-reveal
+                  className="story-step flex gap-3 rounded-xl border bg-card p-4 md:gap-5 md:px-5">
+                  <span className="pt-0.5 font-mono text-sm font-semibold text-primary">0{index + 1}</span>
+                  <div className="min-w-0 flex-1 break-keep [overflow-wrap:anywhere]">
+                    <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between">
+                      <h3 className="font-semibold sm:text-lg">{stage.title[lang]}</h3>
+                      <p className="text-xs text-primary">{stage.detail[lang]}</p>
+                    </div>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{stage.description[lang]}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return <section ref={ref} data-motion={running ? 'running' : 'paused'} data-research-story="compact" aria-labelledby="home-process-title" className="research-story border-b py-16 md:py-20">
     <div className="container">
       <div data-motion-reveal className="mb-10 max-w-2xl">
         <p className="mb-3 font-mono text-xs uppercase tracking-[.22em] text-primary">From data to intelligence</p>
-        <h2 id={`${prefix}-title`} className="text-3xl font-semibold tracking-tight md:text-4xl">{lang === 0 ? '데이터에서 시작해, 실제 가치로.' : 'From data to real-world value.'}</h2>
+        <h2 id="home-process-title" className="text-3xl font-semibold tracking-tight md:text-4xl">{lang === 0 ? '데이터에서 시작해, 실제 가치로.' : 'From data to real-world value.'}</h2>
         <p className="mt-4 leading-7 text-muted-foreground">{lang === 0 ? '질문을 세우고, 연결하고, 검증하고, 나누는 연구의 흐름입니다.' : 'A research process of asking, connecting, evaluating and sharing.'}</p>
       </div>
-      <div className={compact ? 'grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr]' : 'grid items-start gap-10 lg:grid-cols-2 lg:gap-20'}>
-        <div className={compact ? 'hidden lg:block' : 'lg:sticky lg:top-24'}>
+      <div className="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr]">
+        <div className="hidden lg:block">
           <ProcessGraphic active={active} />
-          {!compact && <nav aria-label={lang === 0 ? '연구 단계' : 'Research stages'} className="mt-2 flex flex-wrap justify-center gap-2">
-            {stages.map((stage, index) => <a key={stage.id} href={`#${prefix}-${stage.id}`} onClick={() => setActive(index)} aria-current={active === index ? 'step' : undefined}
-              className="rounded-full border px-3 py-2 font-mono text-[10px] tracking-wider transition-colors hover:border-primary hover:text-primary aria-[current=step]:border-primary aria-[current=step]:text-primary">0{index + 1} {stage.label}</a>)}
-          </nav>}
         </div>
-        <div className={compact ? 'grid gap-4 sm:grid-cols-2' : 'space-y-6'}>
-          {stages.map((stage, index) => <article key={stage.id} id={`${prefix}-${stage.id}`} data-story-step={index} data-active={active === index} data-motion-reveal
-            onMouseEnter={compact ? () => setActive(index) : undefined} className={`story-step rounded-2xl border bg-card p-6 ${compact ? '' : 'flex min-h-64 flex-col justify-center md:min-h-80 md:p-8'}`}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {stages.map((stage, index) => <article key={stage.id} id={`home-process-${stage.id}`} data-story-step={index} data-active={active === index} data-motion-reveal
+            onMouseEnter={() => setActive(index)} className="story-step rounded-2xl border bg-card p-6">
             <div className="mb-5 flex items-center justify-between text-primary"><stage.icon aria-hidden="true" className="h-5 w-5" /><span className="font-mono text-xs tracking-wider">0{index + 1} / {stage.label}</span></div>
             <h3 className="text-lg font-semibold md:text-xl">{stage.title[lang]}</h3>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">{stage.description[lang]}</p>
-            {!compact && <p className="mt-6 border-t pt-4 text-xs text-primary">{stage.detail[lang]}</p>}
           </article>)}
         </div>
       </div>
-      <Link href={compact ? '/research/' : '/publication/'} className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-        {compact ? (lang === 0 ? '연구의 흐름 살펴보기' : 'Explore the research process') : (lang === 0 ? '연구 성과 살펴보기' : 'Explore our publications')}<ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-      </Link>
+      <a href="/research/#research-process" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+        {lang === 0 ? '연구의 흐름 살펴보기' : 'Explore the research process'}<ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+      </a>
     </div>
   </section>;
 }

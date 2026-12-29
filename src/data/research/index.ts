@@ -7,6 +7,7 @@ export interface ResearchArea {
   slug: string;
   titleKo: string;
   titleEn: string;
+  highlights: string;
   image: string;
   description: string;
   icon: string;
@@ -25,6 +26,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'ds',
     titleKo: '데이터과학 & 빅데이터',
     titleEn: 'Data Science & Big Data',
+    highlights: '분산 처리 · 실시간 데이터 분석',
     image: '/assets/images/research/ds.jpg',
     description: 'Data science is an interdisciplinary field that uses scientific methods, processes, algorithms and systems to extract knowledge and insights from structured and unstructured data.',
     icon: 'et-gears',
@@ -87,6 +89,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'dl',
     titleKo: '딥러닝 & 머신러닝',
     titleEn: 'Deep Learning & Machine Learning',
+    highlights: '시계열 예측 · 이상 탐지',
     image: '/assets/images/research/dl.jpg',
     description: 'Deep learning is part of a broader family of machine learning methods based on artificial neural networks with representation learning.',
     icon: 'et-layers',
@@ -150,6 +153,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'nlp',
     titleKo: '자연어처리',
     titleEn: 'Natural Language Processing',
+    highlights: 'Text-to-SQL · 검색 증강 생성',
     image: '/assets/images/research/nlp.jpg',
     description: 'Natural language processing is a subfield of linguistics, computer science, and artificial intelligence concerned with the interactions between computers and human language.',
     icon: 'et-document',
@@ -211,6 +215,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'cv',
     titleKo: '컴퓨터 비전',
     titleEn: 'Computer Vision',
+    highlights: '객체 추적 · 행동 인식',
     image: '/assets/images/research/cv.jpg',
     description: 'Computer vision is an interdisciplinary scientific field that deals with how computers can gain high-level understanding from digital images or videos.',
     icon: 'et-pictures',
@@ -274,6 +279,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'graphs',
     titleKo: '그래프 & 텐서',
     titleEn: 'Graphs and Tensors',
+    highlights: '지식 그래프 · 텐서 분해',
     image: '/assets/images/research/graphs.jpg',
     description: 'A graph is an abstract data type that is meant to implement the undirected graph and directed graph concepts from the field of graph theory within mathematics.',
     icon: 'et-linegraph',
@@ -336,6 +342,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'st',
     titleKo: '시공간 데이터',
     titleEn: 'Spatio-Temporal',
+    highlights: '실내 측위 · 군중 동선 분석',
     image: '/assets/images/research/st.jpg',
     description: 'Spatiotemporal analysis deals with data that has both spatial and temporal components, enabling understanding of phenomena across space and time.',
     icon: 'et-map',
@@ -399,6 +406,7 @@ export const researchAreas: ResearchArea[] = [
     slug: 'asp',
     titleKo: '오디오 음성 처리',
     titleEn: 'Audio & Speech Processing',
+    highlights: '음성 합성 · 화자 인식',
     image: '/assets/images/research/asp.jpg',
     description: 'Audio and speech processing involves the analysis, synthesis, and recognition of audio signals and human speech using deep learning and signal processing techniques.',
     icon: 'et-music',

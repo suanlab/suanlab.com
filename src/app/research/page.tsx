@@ -5,32 +5,12 @@ import { site } from '@/config/site';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Database, Brain, BookOpen, Eye, Network, MapPin, Mic } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import PageHeader from '@/components/layout/PageHeader';
-import { Card, CardContent } from '@/components/ui/card';
 import { researchAreas } from '@/data/research';
+import styles from './research.module.css';
 
 const BASE_URL = site.url;
-
-const iconMap: Record<string, React.ElementType> = {
-  'et-gears': Database,
-  'et-layers': Brain,
-  'et-document': BookOpen,
-  'et-pictures': Eye,
-  'et-linegraph': Network,
-  'et-map': MapPin,
-  'et-music': Mic,
-};
-
-const colorMap: Record<string, string> = {
-  ds: 'from-blue-500 to-cyan-500',
-  dl: 'from-purple-500 to-pink-500',
-  nlp: 'from-green-500 to-emerald-500',
-  cv: 'from-orange-500 to-red-500',
-  graphs: 'from-indigo-500 to-violet-500',
-  st: 'from-teal-500 to-cyan-500',
-  asp: 'from-rose-500 to-pink-500',
-};
 
 export const metadata: Metadata = {
   title: 'Research',
@@ -54,65 +34,52 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
-  return <LocalizedContent translations={researchEnglish}>
-    <>
+  return (
+    <LocalizedContent translations={researchEnglish}>
       <PageHeader
+        compact
         title="Research"
         subtitleKey="pageheader.research.subtitle"
         breadcrumbs={[{ label: 'Research' }]}
       />
 
-      <ResearchStory />
+      <section aria-labelledby="research-areas" className="container pb-7 pt-5 max-sm:px-5 sm:py-8 lg:pb-10">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 sm:mb-5">
+          <h2 id="research-areas" className="text-2xl font-bold tracking-tight md:text-3xl">연구 분야</h2>
+          <a href="#research-process" className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-primary hover:underline">
+            연구 과정<ArrowDown aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </div>
 
-      <section className="py-16 md:py-20">
-        <div className="container">
-          <div className="mx-auto max-w-2xl text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              Research <span className="text-primary">Areas</span>
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              SuanLab explores data science and technologies for superintelligence
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {researchAreas.map((area) => {
-              const Icon = iconMap[area.icon] || Database;
-              const color = colorMap[area.slug] || 'from-blue-500 to-cyan-500';
-
-              return (
-                <Link key={area.slug} href={`/research/${area.slug}`}>
-                  <Card className="group h-full overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
-                    <div className="relative aspect-video overflow-hidden">
-                      <Image
-                        src={area.image}
-                        alt={area.titleEn}
-                        fill
-                        className="object-cover transition-transform group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <div className={`absolute top-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${color}`}>
-                        <Icon className="h-5 w-5 text-white" />
-                      </div>
-                    </div>
-                    <CardContent className="p-6">
-                      <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
-                        {area.titleEn}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {area.titleKo}
-                      </p>
-                      <p className="mt-3 text-sm text-muted-foreground line-clamp-2">
-                        {area.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              );
-            })}
-          </div>
+        <div className={styles.areas}>
+          {researchAreas.map((area, index) => (
+            <Link
+              key={area.slug}
+              href={`/research/${area.slug}/`}
+              data-motion-reveal
+              className="group relative flex items-center gap-3 max-sm:py-2.5 max-sm:first:pt-0 max-sm:last:pb-0 sm:isolate sm:items-end sm:overflow-hidden sm:rounded-xl sm:bg-slate-950 sm:px-4 sm:pb-4 sm:pt-12 sm:text-white xl:px-6 xl:pb-6"
+            >
+              <div className="relative h-[60px] w-[72px] shrink-0 overflow-hidden rounded-lg sm:absolute sm:inset-0 sm:-z-10 sm:h-full sm:w-full sm:rounded-none">
+                <Image
+                  src={area.image}
+                  alt=""
+                  fill
+                  priority={index < 3}
+                  className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                />
+                <div className="absolute inset-0 hidden bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent sm:block" />
+              </div>
+              <div className="min-w-0 break-keep [overflow-wrap:anywhere]">
+                <h3 className="font-semibold leading-snug tracking-tight sm:text-lg xl:text-xl">{area.titleKo}</h3>
+                <p className="mt-1 text-sm leading-5 text-muted-foreground sm:text-slate-200">{area.highlights}</p>
+              </div>
+              <ArrowUpRight aria-hidden="true" className="ml-auto h-5 w-5 shrink-0 text-muted-foreground sm:absolute sm:right-3 sm:top-3 sm:h-7 sm:w-7 sm:rounded-full sm:bg-slate-950/60 sm:p-1 sm:text-white" />
+            </Link>
+          ))}
         </div>
       </section>
-    </>
-  </LocalizedContent>;
+
+      <ResearchStory />
+    </LocalizedContent>
+  );
 }

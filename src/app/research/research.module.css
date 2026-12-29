@@ -1,0 +1,39 @@
+.areas {
+  display: grid;
+}
+
+@media (max-width: 639px) {
+  .areas > * + * {
+    border-top-width: 1px;
+  }
+}
+
+/* Seven areas form rows of 2 + 2 + 3 on tablets and 3 + 4 on wide screens. */
+@media (min-width: 640px) {
+  .areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .areas > * {
+    flex: 1 0 40%;
+    min-width: 0;
+    min-height: 11rem;
+  }
+
+  .areas > :nth-child(n + 5) {
+    flex-basis: 28%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .areas > * {
+    flex-basis: 28%;
+    min-height: clamp(11rem, 15vw, 13.5rem);
+  }
+
+  .areas > :nth-child(n + 4) {
+    flex-basis: 21%;
+  }
+}
