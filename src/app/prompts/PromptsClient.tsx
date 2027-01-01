@@ -278,8 +278,16 @@ export default function PromptsClient(_props: PromptsClientProps = {}) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const ko = language === 'ko';
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [tagQuery, setTagQuery] = useState('');
+  const visibleTags = showAllTags
+    ? allTags.filter(tag => tag.toLowerCase().includes(tagQuery.trim().toLowerCase()))
+    : Array.from(new Set([...selectedTags, ...allTags.slice(0, 5)]));
+
   const renderToolbar = () => (
     <>
+      <div className="mb-4 rounded-xl border bg-muted/20 p-3 md:p-4">
       <div className="relative mb-3">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
@@ -287,9 +295,14 @@ export default function PromptsClient(_props: PromptsClientProps = {}) {
           placeholder={language === 'ko' ? '제목·내용·태그 검색 (예: RAG 평가)' : 'Search titles, content or tags (e.g. RAG evaluation)'}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="pl-9"
+          type="search" className="h-11 bg-background pl-9"
         />
       </div>
+      <Button variant="outline" className="w-full sm:hidden" aria-expanded={filtersOpen} aria-controls="prompt-options" onClick={() => setFiltersOpen(v => !v)}>
+        {ko ? '분류·태그·정렬' : 'Categories, tags & sort'} · {filtersOpen ? (ko ? '접기' : 'Less') : (ko ? '펼치기' : 'More')}
+        {(selectedCats.size > 0 || selectedTags.size > 0 || sort !== 'default') && (ko ? ' (적용 중)' : ' (active)')}
+      </Button>
+      <div id="prompt-options" className={cn('mt-3 sm:block', !filtersOpen && 'hidden')}>
       <div className="flex flex-wrap gap-2 mb-3">
         {categories.map((c) => {
           const active = selectedCats.has(c.id);
@@ -299,8 +312,8 @@ export default function PromptsClient(_props: PromptsClientProps = {}) {
             </Button>
           );
         })}
-        {(query || selectedCats.size > 0 || selectedTags.size > 0) && (
-          <Button variant="ghost" size="sm" onClick={() => { setQuery(''); setSelectedCats(new Set()); setSelectedTags(new Set()); }}>
+        {(query || tagQuery || sort !== 'default' || selectedCats.size > 0 || selectedTags.size > 0) && (
+          <Button variant="ghost" size="sm" onClick={() => { setQuery(''); setSelectedCats(new Set()); setSelectedTags(new Set()); setTagQuery(''); setSort('default'); setShowAllTags(false); }}>
             <RotateCcw className="mr-1 h-3 w-3" />
             {language === 'ko' ? '초기화' : 'Reset'}
           </Button>
@@ -317,39 +330,43 @@ export default function PromptsClient(_props: PromptsClientProps = {}) {
         </select>
       </div>
       {allTags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {(showAllTags ? allTags : allTags.slice(0, 12)).map((t) => {
+        <div className="flex flex-wrap items-center gap-1.5 border-t pt-3">
+          {showAllTags && <Input type="search" className="mb-1 bg-background" aria-label={ko ? '태그 검색' : 'Search tags'} placeholder={ko ? '태그 검색' : 'Search tags'} value={tagQuery} onChange={e => setTagQuery(e.target.value)} />}
+          {visibleTags.map((t) => {
             const on = selectedTags.has(t);
             return (
-              <button key={t} type="button" onClick={() => toggleTag(t)} aria-pressed={on} className={cn('rounded-full border px-2 py-0.5 text-[11px] transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background hover:bg-accent text-muted-foreground')}>
+              <button key={t} type="button" onClick={() => toggleTag(t)} aria-pressed={on} className={cn('rounded-full border px-2.5 py-1.5 text-xs transition-colors', on ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-background hover:bg-accent text-muted-foreground')}>
                 #{t}
               </button>
             );
           })}
-          <button type="button" className="px-2 text-xs text-primary hover:underline" aria-expanded={showAllTags} onClick={() => setShowAllTags(v => !v)}>{language === 'ko' ? (showAllTags ? '태그 접기' : `모든 태그 (${allTags.length})`) : (showAllTags ? 'Fewer tags' : `All tags (${allTags.length})`)}</button>
+          <button type="button" className="px-2 text-xs text-primary hover:underline" aria-expanded={showAllTags} onClick={() => { setTagQuery(''); setShowAllTags(v => !v); }}>{language === 'ko' ? (showAllTags ? '태그 접기' : `모든 태그 (${allTags.length})`) : (showAllTags ? 'Fewer tags' : `All tags (${allTags.length})`)}</button>
         </div>
       )}
-      <p role="status" className="mb-4 text-xs text-muted-foreground">{language === 'ko' ? `${tab === 'library' ? filteredSnippets.length : tab === 'favorites' ? favBuilders.length + favSnippets.length : filteredBuilders.length}개 결과` : `${tab === 'library' ? filteredSnippets.length : tab === 'favorites' ? favBuilders.length + favSnippets.length : filteredBuilders.length} results`}</p>
+      </div>
+      </div>
+      <div className="mb-4 flex justify-between text-xs text-muted-foreground"><p role="status">{language === 'ko' ? `${tab === 'library' ? filteredSnippets.length : tab === 'favorites' ? favBuilders.length + favSnippets.length : filteredBuilders.length}개 결과` : `${tab === 'library' ? filteredSnippets.length : tab === 'favorites' ? favBuilders.length + favSnippets.length : filteredBuilders.length} results`}</p><span>{ko ? '업데이트' : 'Updated'} {promptsUpdatedAt}</span></div>
     </>
   );
 
   return <LocalizedContent>
     <>
-    <div className="mb-8 rounded-xl border bg-muted/30 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wider text-primary">Research Toolkit · {promptsUpdatedAt}</p>
-      <h2 className="mt-2 text-xl font-semibold">{language === 'ko' ? '연구에서 실제 시스템까지' : 'From research to working systems'}</h2>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{language === 'ko' ? 'RAG·에이전트·멀티모달·Text-to-SQL의 설계와 평가를 준비하세요. 폼으로 프롬프트를 만들고, 선호하는 AI 도구에서 실행한 결과를 워크플로우로 이어갈 수 있습니다.' : 'Prepare RAG, agents, multimodal systems and Text-to-SQL with design and evaluation templates. Build a prompt, run it in your preferred AI tool, then bring the result into a workflow.'}</p>
-      <div className="mt-3 flex flex-wrap gap-2 text-xs">{['RAG', 'Agents', 'Multimodal', 'Text-to-SQL', 'Evals'].map(tag => <button key={tag} type="button" aria-pressed={selectedTags.has(tag)} className={cn('rounded-full border px-3 py-1.5', selectedTags.has(tag) ? 'border-primary bg-primary text-primary-foreground' : 'bg-background hover:bg-accent')} onClick={() => { setTab('builders'); setActiveBuilder(null); setSelectedCats(new Set()); setSelectedTags(new Set([tag])); setQuery(''); }}>{tag}</button>)}</div>
-    </div>
     <Tabs value={tab} onValueChange={(v) => { clearPromptTarget(); setTab(v as typeof tab); setActiveBuilder(null); setPendingValues(null); setWorkflowCtx(null); }} className="w-full">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <TabsList className="flex-wrap h-auto">
-          <TabsTrigger value="builders"><Wand2 className="mr-1.5 h-4 w-4" />{language === 'ko' ? '빌더' : 'Builders'} ({builders.length})</TabsTrigger>
-          <TabsTrigger value="library"><Library className="mr-1.5 h-4 w-4" />{language === 'ko' ? '라이브러리' : 'Library'} ({snippets.length})</TabsTrigger>
-          <TabsTrigger value="workflows"><Workflow className="mr-1.5 h-4 w-4" />{language === 'ko' ? '워크플로우' : 'Workflows'} ({workflows.length})</TabsTrigger>
-          <TabsTrigger value="favorites"><Star className="mr-1.5 h-4 w-4" />{language === 'ko' ? '즐겨찾기' : 'Favorites'} ({favorites.length})</TabsTrigger>
-        </TabsList>
-      </div>
+      <TabsList aria-label={ko ? '프롬프트 도구' : 'Prompt tools'} className="mb-4 grid h-auto grid-cols-2 gap-2 bg-transparent p-0 md:grid-cols-4">
+        {[
+          { id: 'builders', icon: Wand2, name: ko ? '빌더' : 'Builders', hint: ko ? '입력폼으로 만들기' : 'Build from a form', count: filteredBuilders.length },
+          { id: 'library', icon: Library, name: ko ? '라이브러리' : 'Library', hint: ko ? '템플릿 복사·편집' : 'Copy or edit templates', count: filteredSnippets.length },
+          { id: 'workflows', icon: Workflow, name: ko ? '워크플로우' : 'Workflows', hint: ko ? '단계별 연구 진행' : 'Work step by step', count: workflows.length },
+          { id: 'favorites', icon: Star, name: ko ? '즐겨찾기' : 'Favorites', hint: ko ? '저장한 항목 보기' : 'Revisit saved items', count: favBuilders.length + favSnippets.length },
+        ].map(({ id, icon: Icon, name, hint, count }) => (
+          <TabsTrigger key={id} value={id} className="flex-col items-start gap-1 rounded-xl border p-2.5 text-foreground hover:bg-muted md:p-4 data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:text-primary">
+            <span className="flex w-full items-center gap-1.5 text-xs font-semibold sm:text-sm">
+              <Icon aria-hidden className="h-4 w-4" />{name}<span className="ml-auto tabular-nums">{count}</span>
+            </span>
+            <span className="whitespace-normal text-left text-xs font-normal text-muted-foreground">{hint}</span>
+          </TabsTrigger>
+        ))}
+      </TabsList>
 
       {!activeBuilder && (tab === 'builders' || tab === 'library' || tab === 'favorites') && renderToolbar()}
       {workflowSaveFailed && <p role="alert" className="mb-4 text-sm text-red-700 dark:text-red-300">{language === 'ko' ? '워크플로우 진행 기록을 저장하지 못했습니다. 결과를 복사해 보관하고 브라우저 저장 설정을 확인하세요.' : 'Workflow progress could not be saved. Copy your result and check browser storage settings.'}</p>}

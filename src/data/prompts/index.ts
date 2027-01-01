@@ -44,7 +44,7 @@ export interface PromptBuilder {
   icon: string;
   tags: string[];
   fields: PromptField[];
-  generate: (values: Record<string, string | string[]>) => string;
+  generate: (values: Record<string, string | string[]>, language?: 'ko' | 'en') => string;
   tips?: LocalizedText[];
   example?: string;
 }

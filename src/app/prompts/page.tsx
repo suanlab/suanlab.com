@@ -62,12 +62,12 @@ export default function PromptsPage() {
           }),
         }}
       />
-      <PageHeader
+      <PageHeader compact
         title="Superintelligence Research Prompts"
         subtitleKey="pageheader.prompts.subtitle"
         breadcrumbs={[{ label: 'Prompts' }]}
       />
-      <section className="py-12 md:py-16">
+      <section className="pt-5 pb-12 md:pt-7">
         <div className="container">
           <PromptsClient />
         </div>

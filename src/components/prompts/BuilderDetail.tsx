@@ -25,7 +25,7 @@ export default function BuilderDetail({
   language: 'ko' | 'en';
   L: (t: LocalizedText) => string;
 }) {
-  const draftKey = `suanlab-prompt-draft-${builder.id}`;
+  const draftKey = `suanlab-prompt-draft-${builder.id}${workflowCtx ? "-" + workflowCtx.wf.id : ""}`;
   const [draft] = useState(() => {
     try {
       const value = JSON.parse(localStorage.getItem(draftKey) ?? '{}');
@@ -47,11 +47,14 @@ export default function BuilderDetail({
 
   const prompt = useMemo(() => {
     try {
-      return builder.generate(values);
+      const generated = builder.generate(values, language);
+      const note = workflowCtx?.wf.steps[workflowCtx.step]?.note;
+      const lang = values.lang === 'ko' || values.lang === 'en' ? values.lang : language;
+      return note ? note[lang] + '\n\n' + generated : generated;
     } catch {
       return '';
     }
-  }, [builder, values]);
+  }, [builder, values, language, workflowCtx]);
 
   useEffect(() => { if (!edited) setOutput(prompt); }, [prompt, edited]);
   useEffect(() => {
@@ -143,7 +146,7 @@ export default function BuilderDetail({
             </div>
           )}
           <div className="space-y-4">
-            {builder.fields.map((f) => (
+            {builder.fields.filter(f => f.id !== 'previousResult' || workflowCtx?.step || values.previousResult).map((f) => (
               <FieldInput key={f.id} field={f} value={values[f.id]} onChange={(val) => setValue(f.id, val)} invalid={missing.has(f.id)} L={L} />
             ))}
           </div>

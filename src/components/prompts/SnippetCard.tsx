@@ -5,7 +5,6 @@ import { useState, useId } from 'react';
 import { detectPromptVariables as detectVariables, substitutePromptVariables as substitute } from '@/lib/prompt-state';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Copy, Check, Star, Trash2, Edit3 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { type PromptSnippet, type LocalizedText } from '@/data/prompts';
@@ -78,7 +77,7 @@ export default function SnippetCard({
               return (
                 <div key={name}>
                   <label htmlFor={`${contentId}-${name}`} className="text-xs font-medium">{meta ? L(meta.label) : name}</label>
-                  <Input id={`${contentId}-${name}`} value={values[name] ?? meta?.default ?? ''} onChange={(e) => onValueChange(name, e.target.value)} placeholder={name} className="mt-0.5 h-8 text-xs" />
+                  <textarea rows={name === 'context' || name === 'code' ? 5 : 2} id={`${contentId}-${name}`} value={values[name] ?? meta?.default ?? ''} onChange={(e) => onValueChange(name, e.target.value)} placeholder={name} className="mt-1 block w-full resize-y rounded-md border bg-background p-2 text-sm" />
                 </div>
               );
             })}

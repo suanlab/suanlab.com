@@ -15,8 +15,7 @@ export function asLocalized(s: string): LocalizedText {
 
 export function prefillBuilder(b: PromptBuilder, prevOutput: string, language: 'ko' | 'en'): Record<string, string | string[]> {
   const v = defaultPromptValues(b.fields, language);
-  const target = b.fields.find(f => f.id === 'context') ?? b.fields.find(f => f.type === 'textarea');
-  if (target) v[target.id] = prevOutput;
+  v.previousResult = prevOutput;
   return v;
 }
 

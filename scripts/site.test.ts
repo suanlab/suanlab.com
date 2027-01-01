@@ -114,20 +114,36 @@ test('calendar export excludes tentative dates and preserves UTF-8, escaping and
   assert.equal((timed.match(/BEGIN:VEVENT/g) ?? []).length, 1);
 });
 
-test('published conference records have valid dates and explicit uncertainty for previously invented placeholders', async () => {
+test('published conference schedules have official sources, valid ranges and separate track deadlines', async () => {
   const { isCalendarDate } = await import('../src/lib/content-date');
   assert.equal(new Set(conferences.map(c => c.id)).size, conferences.length);
   for (const conf of conferences) {
-    if (conf.verifiedAt) { assert.ok(isCalendarDate(conf.verifiedAt)); assert.ok(conf.sourceUrl?.startsWith('https://')); }
+    assert.ok(conf.verifiedAt && isCalendarDate(conf.verifiedAt), conf.id);
+    assert.ok(conf.sourceUrl?.startsWith('https://'), conf.id);
     for (const d of conf.deadlines) {
       assert.ok(d.date === null || isCalendarDate(d.date), `${conf.id}: ${d.type}`);
       if (d.endDate) { assert.ok(isCalendarDate(d.endDate)); assert.ok(d.date && d.endDate >= d.date); }
     }
   }
-  for (const id of ['icml-2027', 'ecmlpkdd-2027']) assert.equal(conferences.find(c => c.id === id)?.deadlines.find(d => d.type === 'Conference')?.date, null);
-  assert.equal(conferences.find(c => c.id === 'kdd-2027')?.deadlines.find(d => d.type === 'Full Paper (Cycle 2)')?.date, null);
+  const schedule = (id: string) => conferences.find(c => c.id === id)!.deadlines;
+  for (const [id, type, date] of [
+    ['icml-2027', 'Conference', '2027-07-31'],
+    ['ecmlpkdd-2027', 'Conference', '2027-08-30'],
+    ['kdd-2027', 'Abstract (Cycle 2)', '2027-01-18'],
+    ['kdd-2027', 'Full Paper (Cycle 2)', '2027-01-25'],
+    ['ijcai-2027', 'Paper Submission', '2027-01-11'],
+    ['acl-2027', 'Commitment', '2027-03-15'],
+    ['iccv-2027', 'Paper Enrollment', '2027-03-04'],
+    ['sigir-2027', 'Short Paper', '2027-02-04'],
+  ]) assert.equal(schedule(id).find(d => d.type === type)?.date, date, id);
+  const jan = new Date('2027-01-01T00:00:00Z');
+  const icdm = conferences.find(c => c.id === 'icdm-2027')!;
+  assert.equal(submissionStatus(icdm, jan), 'tba');
+  assert.doesNotMatch(conferenceCalendar([icdm], jan, 'schedule'), /BEGIN:VEVENT/);
+  const uist = conferences.find(c => c.id === 'uist-2027')!;
+  assert.equal(deadlineInstant(uist.deadlines[0], uist)?.toISOString(), '2027-03-31T15:00:00.000Z');
   const vldb = conferences.find(c => c.id === 'vldb-2027')!;
-  const papers = vldb.deadlines.filter(d => deadlineKind(d) === 'submission');
+  const papers = vldb.deadlines.filter(d => deadlineKind(d) === 'submission' && d.type.startsWith('PVLDB'));
   assert.equal(papers.length, 6);
   assert.ok(papers.every(d => d.date && d.date <= '2027-03-01'));
 });

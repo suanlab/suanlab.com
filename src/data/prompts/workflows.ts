@@ -5,17 +5,17 @@ export const promptWorkflows: PromptWorkflow[] = [
   {
     id: 'wf-rag', title: { ko: 'RAG 서비스 설계 → 평가 → 운영', en: 'RAG: Design → Evaluate → Operate' },
     description: { ko: '검색·근거 기반 답변을 설계하고 고정 평가셋과 운영 기준으로 연결합니다.', en: 'Connect grounded retrieval with held-out evaluation and operational criteria.' }, icon: 'database',
-    steps: [{ builderId: 'rag-system' }, { builderId: 'llm-evaluation' }, { builderId: 'llm-operations' }],
+    steps: [{ builderId: 'rag-system', note: { ko: '대표 질문별 검색 실패 지점과 근거 문서를 기록하세요.', en: 'Trace retrieval failures and sources per query.' } }, { builderId: 'llm-evaluation', note: { ko: '검색 성공과 답변 충실도를 따로 측정할 사례를 만드세요.', en: 'Test retrieval and answer faithfulness separately.' } }, { builderId: 'llm-operations', note: { ko: '평가 결과로 배포·복구 기준을 정하고 미측정 값은 남겨 두세요.', en: 'Derive release and rollback criteria and flag missing measurements.' } }],
   },
   {
     id: 'wf-agent', title: { ko: '에이전트 구현 → 검증 → 개선', en: 'Agents: Build → Verify → Improve' },
     description: { ko: '도구 계약과 완료 조건부터 실행 평가와 프롬프트 회귀 검증까지.', en: 'From tool contracts and completion criteria to evaluation and prompt regression.' }, icon: 'shield-check',
-    steps: [{ builderId: 'agent-system' }, { builderId: 'llm-evaluation' }, { builderId: 'prompt-evaluation' }],
+    steps: [{ builderId: 'agent-system', note: { ko: '도구 권한과 중단 조건을 명시하세요.', en: 'Specify tool permissions and stop rules.' } }, { builderId: 'llm-evaluation', note: { ko: '정상 실행과 오류 복구를 구분해 판정하세요.', en: 'Score successful execution and recovery separately.' } }, { builderId: 'prompt-evaluation', note: { ko: '실패한 사례로 지시문을 수정하고 통과 사례도 재검사하세요.', en: 'Revise instructions against failures and retest past successes.' } }],
   },
   {
     id: 'wf-sql', title: { ko: 'Text-to-SQL 설계 → 평가', en: 'Text-to-SQL: Design → Evaluate' },
     description: { ko: '스키마 기반 질의와 실행 검증 기준을 단계별로 준비합니다.', en: 'Prepare schema-grounded queries and execution validation step by step.' }, icon: 'database',
-    steps: [{ builderId: 'text-to-sql' }, { builderId: 'llm-evaluation' }],
+    steps: [{ builderId: 'text-to-sql', note: { ko: '스키마와 질문에서 읽기 전용 SQL을 도출하세요.', en: 'Derive read-only SQL from schema and question.' } }, { builderId: 'llm-evaluation', note: { ko: '결과 집합을 대조하고 중복과 빈 결과를 검사하세요.', en: 'Compare result sets and test duplicates and empty results.' } }],
   },
   {
     id: 'wf-paper',
@@ -28,7 +28,7 @@ export const promptWorkflows: PromptWorkflow[] = [
     steps: [
       { builderId: 'idea', note: { ko: '방향과 문헌으로 연구 기회를 좁힌다', en: 'Narrow the research opportunity' } },
       { builderId: 'experiment', note: { ko: '가설을 검증할 실험 플랜 설계', en: 'Design experiments for the hypothesis' } },
-      { builderId: 'writing', note: { ko: '결과를 학회 규격 LaTeX으로 작성', en: 'Write up in venue LaTeX style' } },
+      { builderId: 'writing', note: { ko: '실측 결과만 사용해 학회용 LaTeX 초안 작성', en: 'Draft venue LaTeX using measured results only' } },
       { builderId: 'paper-review', note: { ko: '제출 전 다중 페르소나로 자가 리뷰', en: 'Self-review with multi-persona before submission' } },
       { builderId: 'conference', note: { ko: '투고처·타이밍·포지셔닝 전략 수립', en: 'Decide venue, timing, positioning' } },
     ],
@@ -84,8 +84,8 @@ export const promptWorkflows: PromptWorkflow[] = [
     },
     icon: 'message-square-reply',
     steps: [
-      { builderId: 'paper-review', note: { ko: '리뷰어가 공격할 약점을 미리 파악', en: 'Anticipate reviewer attacks' } },
-      { builderId: 'rebuttal', note: { ko: '실제 리뷰에 대한 반박 전략 수립', en: 'Build the rebuttal strategy' } },
+      { builderId: 'paper-review', note: { ko: '모의 심사로 근거가 약한 주장 점검', en: 'Identify weak claims in a simulated review' } },
+      { builderId: 'rebuttal', note: { ko: '모의 심사와 실제 리뷰를 구분하고 실제 코멘트에만 답변', en: 'Respond only to actual comments, keeping simulated reviews separate' } },
     ],
   },
 ];
